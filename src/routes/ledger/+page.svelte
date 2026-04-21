@@ -15,8 +15,8 @@
 	function buildInitialBlocks() {
 		return Array.from({ length: 6 }, (_, i) => {
 			const tx = $transactions[i] ?? {
-				sender: 'Genesis Node',
-				receiver: 'Community Pool',
+				sender: 'Main Solar Hub',
+				receiver: 'You',
 				credits: 1
 			};
 
@@ -34,16 +34,9 @@
 	let blocks = $state(buildInitialBlocks());
 
 	function mineNewBlock() {
-		const candidates = [
-			'You',
-			...$sellers.map((seller: { name: string }) => seller.name),
-			'Community Pool'
-		];
-		const sender = candidates[Math.floor(Math.random() * candidates.length)];
-		let receiver = candidates[Math.floor(Math.random() * candidates.length)];
-		if (receiver === sender) {
-			receiver = 'You';
-		}
+		const sender = 'Main Solar Hub';
+		const receiverOptions = ['You', 'Main Solar Hub'];
+		const receiver = receiverOptions[Math.floor(Math.random() * receiverOptions.length)];
 
 		const newBlock = {
 			index: blocks.length + 1,
@@ -64,7 +57,7 @@
 			<div>
 				<h1 class="text-3xl font-extrabold sm:text-4xl">Blockchain Ledger View</h1>
 				<p class="mt-2 text-sm text-[var(--color-text-muted)]">
-					Tamper-resistant simulation of peer-to-peer credit records.
+					Tamper-resistant simulation of centralized hub credit records.
 				</p>
 			</div>
 			<button

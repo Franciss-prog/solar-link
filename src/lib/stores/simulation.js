@@ -37,33 +37,43 @@ export const walletCredits = createSessionStore('solarlink:walletCredits', 11);
 export const sellers = createSessionStore('solarlink:sellers', initialSellers);
 export const transactions = createSessionStore('solarlink:transactions', seedTransactions);
 
+const mainSolarHubId = 'seller-main';
+
 export function initializeSimulationStores() {
 	walletCredits.initialize();
 	sellers.initialize();
 	transactions.initialize();
 }
 
-export function buyCredits(sellerId, quantity) {
+function executeCreditPurchase(sellerId, quantity, receiverName) {
+	const amount = Number(quantity);
+	if (!Number.isFinite(amount) || amount <= 0) {
+		return { ok: false, reason: 'Quantity must be greater than zero.' };
+	}
+
 	let selectedSeller;
 	sellers.update((items) => {
-		const next = items.map((seller) => {
-			if (seller.id !== sellerId) return seller;
-			selectedSeller = seller;
+		const hub = items.find((seller) => seller.id === mainSolarHubId) ?? items[0] ?? null;
+		selectedSeller = hub;
 
-			if (seller.credits < quantity) {
-				return seller;
-			}
+		if (!hub || hub.credits < amount) {
+			return items;
+		}
 
-			return { ...seller, credits: seller.credits - quantity };
+		return items.map((seller) => {
+			if (seller.id !== hub.id) return seller;
+			return { ...seller, credits: +(seller.credits - amount).toFixed(1) };
 		});
-		return next;
 	});
 
-	if (!selectedSeller || selectedSeller.credits < quantity) {
+	if (!selectedSeller || selectedSeller.credits < amount) {
 		return { ok: false, reason: 'Not enough credits available from this seller.' };
 	}
 
-	walletCredits.update((credits) => +(credits + quantity).toFixed(1));
+	const receiver = receiverName?.trim() || 'You';
+	if (receiver === 'You') {
+		walletCredits.update((credits) => +(credits + amount).toFixed(1));
+	}
 
 	const newTransaction = {
 		id: `tx-${Math.floor(Math.random() * 1_000_000)}`,
@@ -76,11 +86,19 @@ export function buyCredits(sellerId, quantity) {
 		}),
 		type: 'BUY',
 		sender: selectedSeller.name,
-		receiver: 'You',
-		credits: quantity,
+		receiver,
+		credits: amount,
 		pricePerCredit: selectedSeller.price
 	};
 
 	transactions.update((history) => [newTransaction, ...history]);
 	return { ok: true, transaction: newTransaction };
+}
+
+export function buyCredits(sellerId, quantity) {
+	return executeCreditPurchase(sellerId, quantity, 'You');
+}
+
+export function buyCreditsForMember(sellerId, quantity, buyerName) {
+	return executeCreditPurchase(sellerId, quantity, buyerName);
 }

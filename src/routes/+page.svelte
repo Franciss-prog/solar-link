@@ -1,9 +1,11 @@
 <script>
+	// @ts-nocheck
 	import { onMount } from 'svelte';
 	import EnergyCard from '$components/EnergyCard.svelte';
 	import TransactionRow from '$components/TransactionRow.svelte';
 	import { baseEnergyState, getNextEnergyState } from '$data/mockEnergy';
-	import { transactions, walletCredits } from '$stores/simulation';
+	import { sampleUsers } from '$data/mockUsers';
+	import { transactions } from '$stores/simulation';
 
 	let energy = $state({ ...baseEnergyState });
 	let tickerTime = $state(new Date().toLocaleTimeString());
@@ -11,6 +13,15 @@
 	const solarProgress = $derived(Math.min(100, (energy.solarGenerated / 60) * 100));
 	const consumptionProgress = $derived(Math.min(100, (energy.householdConsumed / 60) * 100));
 	const creditProgress = $derived(Math.min(100, (energy.excessCredits / 25) * 100));
+	const dashboardTransactions = $derived(
+		$transactions.slice(0, 4).map((tx, index) => ({
+			...tx,
+			receiver:
+				tx.receiver === 'You'
+					? (sampleUsers[index % sampleUsers.length]?.name ?? 'Listed User')
+					: tx.receiver
+		}))
+	);
 
 	onMount(() => {
 		const interval = setInterval(() => {
@@ -33,7 +44,8 @@
 					Community Energy Dashboard
 				</h1>
 				<p class="mt-2 text-sm text-[var(--color-text-muted)]">
-					Real-time neighborhood simulation for renewable credit exchange.
+					Real-time neighborhood simulation for renewable credit exchange through the Main Solar
+					Hub.
 				</p>
 			</div>
 			<div
@@ -75,7 +87,7 @@
 			icon="⚡"
 			accent="#F59E0B"
 			progress={creditProgress}
-			subtitle="Share with neighbors via the marketplace"
+			subtitle="Route through the Main Solar Hub"
 		/>
 	</div>
 
@@ -83,24 +95,18 @@
 		<div class="card-surface p-5">
 			<div class="mb-3 flex items-center justify-between">
 				<h2 class="text-lg font-semibold">Community Transaction Feed</h2>
-				<a href="/marketplace" class="text-sm text-[var(--color-leaf)] hover:underline"
-					>Open marketplace</a
-				>
 			</div>
 			<div>
-				{#each $transactions.slice(0, 4) as tx (tx.id)}
+				{#each dashboardTransactions as tx (tx.id)}
 					<TransactionRow {tx} />
 				{/each}
 			</div>
 		</div>
 
 		<div class="card-surface p-5">
-			<h2 class="text-lg font-semibold">Your Wallet Snapshot</h2>
-			<p class="mt-3 text-3xl font-extrabold text-[var(--color-leaf)]">
-				{$walletCredits.toFixed(1)} credits
-			</p>
+			<h2 class="text-lg font-semibold">Hub Status</h2>
 			<p class="mt-2 text-sm text-[var(--color-text-muted)]">
-				Use credits for future consumption peaks or share back with the community pool.
+				The dashboard is now centered on the Main Solar Hub, so this view stays user-neutral.
 			</p>
 
 			{#if energy.householdConsumed > energy.solarGenerated}

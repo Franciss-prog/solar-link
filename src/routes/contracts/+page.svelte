@@ -38,7 +38,7 @@
 	<div class="card-surface p-6">
 		<h1 class="text-3xl font-extrabold sm:text-4xl">Smart Contract Status</h1>
 		<p class="mt-2 text-sm text-[var(--color-text-muted)]">
-			Monitor trust automation for local energy credit agreements.
+			Monitor trust automation for centralized energy credit agreements.
 		</p>
 	</div>
 
