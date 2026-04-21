@@ -19,6 +19,15 @@
 		receiver: string;
 	};
 
+	type PaymentMethod = 'coins' | 'gcash' | 'eth';
+	const creditToKwh = 0.85;
+
+	const paymentMethods: Array<{ value: PaymentMethod; label: string; hint: string }> = [
+		{ value: 'coins', label: 'Coins', hint: 'Simulated wallet balance' },
+		{ value: 'gcash', label: 'GCash', hint: 'Simulation only' },
+		{ value: 'eth', label: 'ETH', hint: 'Simulation only' }
+	];
+
 	const user = $derived(getUserBySlug(page.params.slug));
 	const recentUserTransactions = $derived(
 		($transactions as Transaction[]).filter((tx) => tx.receiver === user?.name).slice(0, 8)
@@ -27,21 +36,51 @@
 	let modalOpen = $state(false);
 	let selectedSeller = $state<Seller | null>(null);
 	let quantity = $state(1);
-	let feedback = $state('');
+	let successMessage = $state('');
+	let errorMessage = $state('');
+	let paymentMethod = $state<PaymentMethod>('coins');
+	const availableSolarKwh = $derived(
+		selectedSeller ? +(selectedSeller.credits * creditToKwh).toFixed(1) : 0
+	);
+	const maxCreditsBySolar = $derived(
+		selectedSeller ? Math.max(1, Math.floor(availableSolarKwh / creditToKwh)) : 1
+	);
+	const suggestedEnergyKwh = $derived(+(quantity * creditToKwh).toFixed(1));
+
+	$effect(() => {
+		if (quantity > maxCreditsBySolar) {
+			quantity = maxCreditsBySolar;
+		}
+	});
 
 	function openBuyModal(seller: Seller) {
 		selectedSeller = seller;
 		quantity = 1;
-		feedback = '';
+		paymentMethod = 'coins';
+		errorMessage = '';
 		modalOpen = true;
 	}
 
 	function confirmBuy() {
 		if (!selectedSeller || !user) return;
+		if (quantity > maxCreditsBySolar) {
+			errorMessage = `Purchase limit reached. You can only buy up to ${maxCreditsBySolar} credits with the current solar energy.`;
+			successMessage = '';
+			return;
+		}
+
 		const result = buyCreditsForMember(selectedSeller.id, quantity, user.name);
-		feedback = result.ok
-			? `${user.name} completed a centralized purchase: +${quantity} credits.`
-			: (result.reason ?? 'Purchase could not be completed.');
+		const methodLabel =
+			paymentMethods.find((entry) => entry.value === paymentMethod)?.label ?? 'Coins';
+
+		if (!result.ok) {
+			errorMessage = result.reason ?? 'Purchase could not be completed.';
+			successMessage = '';
+			return;
+		}
+
+		errorMessage = '';
+		successMessage = `Success: ${user.name} bought +${quantity} credits using ${methodLabel} (simulation only). Suggested energy top-up: ${suggestedEnergyKwh.toFixed(1)} kWh.`;
 		if (result.ok) {
 			modalOpen = false;
 		}
@@ -84,11 +123,19 @@
 			</div>
 		</div>
 
-		{#if feedback}
+		{#if successMessage}
 			<p
-				class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(30,41,59,0.7)] px-4 py-2 text-sm text-[var(--color-text-muted)]"
+				class="rounded-lg border border-[rgba(16,185,129,0.55)] bg-[rgba(16,185,129,0.15)] px-4 py-2 text-sm text-[var(--color-leaf)]"
 			>
-				{feedback}
+				{successMessage}
+			</p>
+		{/if}
+
+		{#if errorMessage}
+			<p
+				class="rounded-lg border border-[rgba(239,68,68,0.55)] bg-[rgba(239,68,68,0.14)] px-4 py-2 text-sm text-[var(--color-danger)]"
+			>
+				{errorMessage}
 			</p>
 		{/if}
 
@@ -151,11 +198,29 @@
 					<input
 						type="range"
 						min="1"
-						max={Math.max(1, Math.floor(selectedSeller.credits))}
+						max={maxCreditsBySolar}
 						bind:value={quantity}
 						class="w-full accent-[var(--color-leaf)]"
 					/>
 					<span class="mt-1 block text-[var(--color-text-primary)]">{quantity} credits</span>
+					<p class="mt-1 text-xs text-[var(--color-text-muted)]">
+						Solar limit: {availableSolarKwh.toFixed(1)} kWh available ({maxCreditsBySolar} credits max)
+					</p>
+				</label>
+
+				<label class="mt-4 block text-sm">
+					<span class="mb-1 block text-[var(--color-text-muted)]">Payment method</span>
+					<select
+						bind:value={paymentMethod}
+						class="w-full rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.65)] px-3 py-2"
+					>
+						{#each paymentMethods as method (method.value)}
+							<option value={method.value}>{method.label} - {method.hint}</option>
+						{/each}
+					</select>
+					<p class="mt-2 text-xs text-[var(--color-text-muted)]">
+						For simulation purposes only. No real payment is processed.
+					</p>
 				</label>
 
 				<p class="mt-3 text-sm text-[var(--color-text-muted)]">
@@ -163,6 +228,18 @@
 						>{formatPhp(quantity * selectedSeller.price)}</span
 					>
 				</p>
+
+				<div
+					class="mt-4 rounded-lg border border-[var(--color-muted-border)] bg-[rgba(16,185,129,0.08)] px-3 py-3 text-sm"
+				>
+					<p class="text-[var(--color-text-muted)]">Energy offer</p>
+					<p class="mt-1 font-semibold text-[var(--color-leaf)]">
+						Buy up to {suggestedEnergyKwh.toFixed(1)} kWh of energy using these credits.
+					</p>
+					<p class="mt-1 text-xs text-[var(--color-text-muted)]">
+						This suggestion updates live and is capped by available solar energy.
+					</p>
+				</div>
 
 				<div class="mt-6 flex gap-3">
 					<button

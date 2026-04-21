@@ -22,6 +22,8 @@
 		distanceKm: number;
 	};
 
+	const hubBasePrice = 1.3;
+
 	function randomDemand() {
 		return +(Math.random() * 3.2 + 0.8).toFixed(1);
 	}
@@ -77,6 +79,10 @@
 	const latestBuys = $derived(
 		$transactions.filter((tx: { type: string }) => tx.type === 'BUY').slice(0, 4)
 	);
+	const selectedSellerPrice = $derived(selectedSeller?.price ?? hubBasePrice);
+	const estimatedEnergyImpact = $derived(
+		+(buyQuantity * (selectedSellerPrice / hubBasePrice)).toFixed(1)
+	);
 
 	$effect(() => {
 		if (!selectedBuyerId && members[0]) {
@@ -94,6 +100,17 @@
 			const next = Math.max(0.6, Math.min(5.2, member.consumption + change));
 			return { ...member, consumption: +next.toFixed(1) };
 		});
+
+		sellers.update((items: Seller[]) =>
+			items.map((seller: Seller) => {
+				if (seller.id !== 'seller-main') return seller;
+
+				const priceSwing = Math.random() * 0.18 - 0.05;
+				const nextPrice = Math.max(1.05, Math.min(2.4, seller.price + priceSwing));
+				return { ...seller, price: +nextPrice.toFixed(2) };
+			})
+		);
+
 		lastUpdate = new Date().toLocaleTimeString();
 	}
 
@@ -119,14 +136,16 @@
 			return { ok: false, reason: result.reason ?? 'Purchase failed.' };
 		}
 
+		const priceAdjustedImpact = normalizedQuantity * (seller.price / hubBasePrice);
+
 		members = members.map((member) => {
 			if (member.id !== buyer.id) return member;
-			const reducedDemand = Math.max(0.6, member.consumption - normalizedQuantity * 0.22);
+			const reducedDemand = Math.max(0.6, member.consumption - priceAdjustedImpact * 0.22);
 			return { ...member, consumption: +reducedDemand.toFixed(1) };
 		});
 
 		if (withFeedback) {
-			demoFeedback = `${buyer.name} bought ${normalizedQuantity.toFixed(1)} credits from the Main Solar Hub.`;
+			demoFeedback = `${buyer.name} bought ${normalizedQuantity.toFixed(1)} credits at ${formatPhp(seller.price)} per credit, impacting about ${priceAdjustedImpact.toFixed(1)} kWh.`;
 		}
 
 		return { ok: true };
@@ -171,7 +190,7 @@
 		selectedBuyerId = demoBuyer.id;
 		selectedSellerId = firstSeller.id;
 		buyQuantity = +Math.min(2, Math.max(0.5, firstSeller.credits)).toFixed(1);
-		autoDemoStatus = `Step 1: ${demoBuyer.name} buying from the Main Solar Hub...`;
+		autoDemoStatus = `Step 1: ${demoBuyer.name} buying at ${formatPhp(firstSeller.price)} per credit...`;
 		const firstBuy = executePurchase(demoBuyer.id, firstSeller.id, buyQuantity, false);
 		if (!firstBuy.ok) {
 			demoFeedback = firstBuy.reason ?? 'Auto demo step 1 failed.';
@@ -184,7 +203,7 @@
 
 		selectedSellerId = firstSeller.id;
 		buyQuantity = +Math.min(1.5, Math.max(0.5, firstSeller.credits)).toFixed(1);
-		autoDemoStatus = `Step 2: ${demoBuyer.name} buying again from the Main Solar Hub...`;
+		autoDemoStatus = `Step 2: ${demoBuyer.name} buying again at ${formatPhp(firstSeller.price)} per credit...`;
 		const secondBuy = executePurchase(demoBuyer.id, firstSeller.id, buyQuantity, false);
 		if (!secondBuy.ok) {
 			demoFeedback = secondBuy.reason ?? 'Auto demo step 2 failed.';
@@ -302,6 +321,14 @@
 						</p>
 					</div>
 				</div>
+				<div
+					class="mt-4 rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.55)] p-3 text-sm"
+				>
+					<p class="text-[var(--color-text-muted)]">Live hub price</p>
+					<p class="mt-1 text-xl font-bold text-[var(--color-solar)]">
+						{formatPhp(selectedSellerPrice)} / credit
+					</p>
+				</div>
 				{#if highestConsumer}
 					<p class="mt-4 text-sm text-[var(--color-text-muted)]">
 						Current peak consumer:
@@ -367,6 +394,9 @@
 							bind:value={buyQuantity}
 							class="w-full accent-[var(--color-leaf)]"
 						/>
+						<p class="mt-2 text-xs text-[var(--color-text-muted)]">
+							Estimated energy consumed at current price: {estimatedEnergyImpact.toFixed(1)} kWh
+						</p>
 					</label>
 
 					<button
