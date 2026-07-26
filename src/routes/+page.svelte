@@ -1,6 +1,9 @@
 <script>
 	// @ts-nocheck
 	import { onMount } from 'svelte';
+	import Home from 'lucide-svelte/icons/home';
+	import Sun from 'lucide-svelte/icons/sun';
+	import Zap from 'lucide-svelte/icons/zap';
 	import EnergyCard from '$components/EnergyCard.svelte';
 	import TransactionRow from '$components/TransactionRow.svelte';
 	import { baseEnergyState, getNextEnergyState } from '$data/mockEnergy';
@@ -69,7 +72,7 @@
 			title="Solar Generated"
 			value={energy.solarGenerated.toFixed(1)}
 			unit="kWh"
-			icon="☀️"
+			icon={Sun}
 			accent="#F59E0B"
 			progress={solarProgress}
 			subtitle="Panel output across the last 60 minutes"
@@ -78,7 +81,7 @@
 			title="Household Consumed"
 			value={energy.householdConsumed.toFixed(1)}
 			unit="kWh"
-			icon="🏠"
+			icon={Home}
 			accent={energy.householdConsumed > energy.solarGenerated ? '#EF4444' : '#10B981'}
 			progress={consumptionProgress}
 			subtitle="Includes HVAC, appliances, and EV charging"
@@ -87,7 +90,7 @@
 			title="Excess Credits Available"
 			value={energy.excessCredits.toFixed(1)}
 			unit="credits"
-			icon="⚡"
+			icon={Zap}
 			accent="#F59E0B"
 			progress={creditProgress}
 			subtitle="Route through the Main Solar Hub"
@@ -133,7 +136,9 @@
 			{#each insights as insight (insight.id)}
 				<div class="rounded-xl border border-[var(--color-muted-border)] p-4">
 					<div class="mb-2 flex items-center gap-2">
-						<span class="text-xl">{insight.icon}</span>
+						<span style={`color: ${insight.accent}`}>
+							<insight.icon size={18} />
+						</span>
 						<p class="text-sm font-semibold text-[var(--color-text-primary)]">{insight.title}</p>
 					</div>
 					<p class="text-sm text-[var(--color-text-muted)]">{insight.text}</p>
