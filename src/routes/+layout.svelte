@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
+	import TriangleAlert from 'lucide-svelte/icons/triangle-alert';
 	import { page } from '$app/state';
 	import favicon from '$lib/assets/favicon.svg';
 	import Navbar from '$components/Navbar.svelte';
@@ -29,9 +30,10 @@
 
 	<div class="mx-auto mt-4 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
 		<div
-			class="rounded-xl border border-[var(--color-muted-border)] bg-[rgba(239,68,68,0.1)] px-4 py-2 text-xs text-[var(--color-text-muted)] sm:text-sm"
+			class="flex items-center gap-2 rounded-xl border border-[var(--color-muted-border)] bg-[rgba(239,68,68,0.1)] px-4 py-2 text-xs text-[var(--color-text-muted)] sm:text-sm"
 		>
-			⚠️ This is a frontend simulation. No real energy or blockchain data is used.
+			<TriangleAlert size={16} class="shrink-0 text-[var(--color-danger)]" />
+			This is a frontend simulation. No real energy or blockchain data is used.
 		</div>
 	</div>
 

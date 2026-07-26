@@ -1,9 +1,11 @@
 <script>
+	import Zap from 'lucide-svelte/icons/zap';
+
 	let {
 		title,
 		value,
 		unit = 'kWh',
-		icon = '⚡',
+		icon: Icon = Zap,
 		accent = '#F59E0B',
 		progress = 0,
 		subtitle = ''
@@ -18,8 +20,8 @@
 				{value} <span class="text-base font-medium">{unit}</span>
 			</p>
 		</div>
-		<div class="rounded-full p-3 text-xl" style={`background: ${accent}22; color: ${accent}`}>
-			{icon}
+		<div class="rounded-full p-3" style={`background: ${accent}22; color: ${accent}`}>
+			<Icon size={22} />
 		</div>
 	</div>
 
