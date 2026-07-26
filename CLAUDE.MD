@@ -106,7 +106,7 @@ that should survive navigation within a session:
   client-side, consistent with how the rest of the app fakes blockchain and
   smart contracts.
 - All buying currently routes through one centralized seller, `Main Solar
-  Hub` (`initialSellers` in `mockTransactions.js`). The product direction is
+Hub` (`initialSellers` in `mockTransactions.js`). The product direction is
   moving toward community/cooperative pooling instead of one central hub —
   don't add new features that hardcode "Main Solar Hub" as the only seller
   unless your task is specifically about the current single-hub model.
@@ -122,7 +122,7 @@ that should survive navigation within a session:
    project stays a frontend simulation unless told otherwise.
 2. Don't add new dependencies unless the task needs one that isn't already
    installed — check `package.json` first. Install with `bun add`, not `npm
-   install <pkg>`.
+install <pkg>`.
 3. Keep new pages/components visually consistent with the existing dark,
    solar/leaf-accented theme — don't introduce a new color palette.
 4. Every new interactive feature should read/write through a Svelte store if

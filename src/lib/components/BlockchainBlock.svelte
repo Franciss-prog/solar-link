@@ -10,7 +10,11 @@
 		</div>
 		<p class="text-sm text-[var(--color-text-primary)]">{block.sender} → {block.receiver}</p>
 		<p class="mt-1 text-sm text-[var(--color-text-muted)]">Credits: {block.credits}</p>
-		<p class="mt-2 break-all rounded bg-[rgba(59,130,246,0.08)] px-2 py-1 font-mono text-xs text-[var(--color-text-muted)]">{block.hash}</p>
+		<p
+			class="mt-2 rounded bg-[rgba(59,130,246,0.08)] px-2 py-1 font-mono text-xs break-all text-[var(--color-text-muted)]"
+		>
+			{block.hash}
+		</p>
 	</article>
 	{#if !isLast}
 		<div class="flex items-center justify-center text-2xl text-[var(--color-blockchain)]">→</div>
