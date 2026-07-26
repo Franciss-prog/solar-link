@@ -4,11 +4,13 @@
 	import EnergyCard from '$components/EnergyCard.svelte';
 	import TransactionRow from '$components/TransactionRow.svelte';
 	import { baseEnergyState, getNextEnergyState } from '$data/mockEnergy';
+	import { generateEnergyInsights } from '$data/mockInsights';
 	import { sampleUsers } from '$data/mockUsers';
 	import { transactions } from '$stores/simulation';
 
 	let energy = $state({ ...baseEnergyState });
 	let tickerTime = $state(new Date().toLocaleTimeString());
+	let insights = $state(generateEnergyInsights(baseEnergyState));
 
 	const solarProgress = $derived(Math.min(100, (energy.solarGenerated / 60) * 100));
 	const consumptionProgress = $derived(Math.min(100, (energy.householdConsumed / 60) * 100));
@@ -27,6 +29,7 @@
 		const interval = setInterval(() => {
 			energy = getNextEnergyState(energy);
 			tickerTime = new Date().toLocaleTimeString();
+			insights = generateEnergyInsights(energy);
 		}, 4000);
 
 		return () => clearInterval(interval);
@@ -116,6 +119,26 @@
 					Alert: Current consumption is above generation. Consider buying credits.
 				</p>
 			{/if}
+		</div>
+	</div>
+
+	<div class="card-surface p-5">
+		<div class="mb-3 flex items-center justify-between">
+			<h2 class="text-lg font-semibold">Energy Insights</h2>
+			<span class="text-xs tracking-wider text-[var(--color-text-muted)] uppercase"
+				>AI Simulated</span
+			>
+		</div>
+		<div class="grid gap-3 md:grid-cols-3">
+			{#each insights as insight (insight.id)}
+				<div class="rounded-xl border border-[var(--color-muted-border)] p-4">
+					<div class="mb-2 flex items-center gap-2">
+						<span class="text-xl">{insight.icon}</span>
+						<p class="text-sm font-semibold text-[var(--color-text-primary)]">{insight.title}</p>
+					</div>
+					<p class="text-sm text-[var(--color-text-muted)]">{insight.text}</p>
+				</div>
+			{/each}
 		</div>
 	</div>
 </section>
