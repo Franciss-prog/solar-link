@@ -37,8 +37,6 @@ export const walletCredits = createSessionStore('solarlink:walletCredits', 11);
 export const sellers = createSessionStore('solarlink:sellers', initialSellers);
 export const transactions = createSessionStore('solarlink:transactions', seedTransactions);
 
-const mainSolarHubId = 'seller-main';
-
 export function initializeSimulationStores() {
 	walletCredits.initialize();
 	sellers.initialize();
@@ -53,21 +51,21 @@ function executeCreditPurchase(sellerId, quantity, receiverName) {
 
 	let selectedSeller;
 	sellers.update((items) => {
-		const hub = items.find((seller) => seller.id === mainSolarHubId) ?? items[0] ?? null;
-		selectedSeller = hub;
+		const contributor = items.find((seller) => seller.id === sellerId) ?? null;
+		selectedSeller = contributor;
 
-		if (!hub || hub.credits < amount) {
+		if (!contributor || contributor.credits < amount) {
 			return items;
 		}
 
 		return items.map((seller) => {
-			if (seller.id !== hub.id) return seller;
+			if (seller.id !== contributor.id) return seller;
 			return { ...seller, credits: +(seller.credits - amount).toFixed(1) };
 		});
 	});
 
 	if (!selectedSeller || selectedSeller.credits < amount) {
-		return { ok: false, reason: 'Not enough credits available from this seller.' };
+		return { ok: false, reason: 'Not enough credits available from this pool contributor.' };
 	}
 
 	const receiver = receiverName?.trim() || 'You';

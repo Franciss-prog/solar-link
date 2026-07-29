@@ -2,17 +2,19 @@
 	let { tx } = $props();
 </script>
 
-<div class="flex items-center justify-between border-b border-[var(--color-muted-border)] py-3">
+<div
+	class="flex items-center justify-between border-b border-[var(--color-rule)] py-3 last:border-b-0"
+>
 	<div>
-		<p class="text-sm font-medium text-[var(--color-text-primary)]">{tx.sender} → {tx.receiver}</p>
-		<p class="text-xs text-[var(--color-text-muted)]">{tx.timestamp}</p>
+		<p class="text-sm font-medium text-[var(--color-ink)]">{tx.sender} → {tx.receiver}</p>
+		<p class="mono-font text-xs text-[var(--color-ink-soft)]">{tx.timestamp}</p>
 	</div>
 	<div class="text-right">
 		<p
-			class={`text-sm font-semibold ${tx.type === 'BUY' ? 'text-[var(--color-leaf)]' : 'text-[var(--color-solar)]'}`}
+			class={`ledger-font text-sm font-semibold ${tx.type === 'BUY' ? 'text-[var(--color-purple-accent)]' : 'text-[var(--color-brass)]'}`}
 		>
 			{tx.type === 'BUY' ? '+' : '-'}{tx.credits} credits
 		</p>
-		<p class="text-xs text-[var(--color-text-muted)]">{tx.type}</p>
+		<p class="text-xs text-[var(--color-ink-soft)]">{tx.type}</p>
 	</div>
 </div>

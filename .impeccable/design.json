@@ -1,0 +1,195 @@
+{
+	"schemaVersion": 2,
+	"generatedAt": "2026-07-29T02:00:00Z",
+	"title": "Design System: SolarLink",
+	"extensions": {
+		"colorMeta": {
+			"brass": {
+				"role": "primary",
+				"displayName": "Brass Foil (logo gold)",
+				"canonical": "#FCA921"
+			},
+			"brass-bright": {
+				"role": "primary",
+				"displayName": "Brass Bright (logo yellow)",
+				"canonical": "#FBC832"
+			},
+			"purple-accent": {
+				"role": "secondary",
+				"displayName": "Swoosh Purple (logo)",
+				"canonical": "#7951D8"
+			},
+			"purple-accent-light": {
+				"role": "secondary",
+				"displayName": "Swoosh Purple Light",
+				"canonical": "#916DE1"
+			},
+			"cover-deep": { "role": "neutral", "displayName": "Cover Deep", "canonical": "#170A38" },
+			"cover": {
+				"role": "neutral",
+				"displayName": "Cover (logo swoosh dark)",
+				"canonical": "#2A0C6D"
+			},
+			"cover-raised": { "role": "neutral", "displayName": "Cover Raised", "canonical": "#4C2A9E" },
+			"page": { "role": "neutral", "displayName": "Ledger Page", "canonical": "#FDFBFF" },
+			"page-muted": {
+				"role": "neutral",
+				"displayName": "Ledger Page Muted",
+				"canonical": "#F1ECFB"
+			},
+			"ink": { "role": "neutral", "displayName": "Ledger Ink", "canonical": "#211342" },
+			"ink-soft": { "role": "neutral", "displayName": "Ledger Ink Soft", "canonical": "#6B6290" },
+			"rule": { "role": "neutral", "displayName": "Rule Line", "canonical": "#E2DBF3" },
+			"cream-text": { "role": "neutral", "displayName": "Cream Text", "canonical": "#F4F0FF" },
+			"cream-muted": { "role": "neutral", "displayName": "Cream Muted", "canonical": "#B7A9DE" },
+			"danger": { "role": "neutral", "displayName": "Danger Red", "canonical": "#B3261E" }
+		},
+		"typographyMeta": {
+			"ui": {
+				"displayName": "UI (Public Sans)",
+				"purpose": "All labels, nav, buttons, body copy."
+			},
+			"ledger": {
+				"displayName": "Ledger (Source Serif 4)",
+				"purpose": "Credit/peso totals, block indices, any value number."
+			},
+			"mono": {
+				"displayName": "Mono (Fragment Mono)",
+				"purpose": "Hashes, transaction/contract IDs, raw timestamps."
+			}
+		},
+		"shadows": [
+			{
+				"name": "paper",
+				"value": "0 1px 0 rgba(255,255,255,0.4) inset, 0 6px 16px rgba(23,10,56,0.16)",
+				"purpose": "Soft warm-toned lift + inner highlight for ledger page cards on the dark cover background."
+			}
+		],
+		"motion": [
+			{
+				"name": "seal-impress",
+				"value": "scale(0.6)->scale(1.08)->scale(1), rotate -8deg->2deg->0, 420ms ease-out",
+				"purpose": "Signature confirmation motion: purchase success, block mined, contract confirmed/executed."
+			}
+		],
+		"breakpoints": [
+			{ "name": "sm", "value": "640px" },
+			{ "name": "lg", "value": "1024px" }
+		]
+	},
+	"components": [
+		{
+			"name": "Primary Button",
+			"kind": "button",
+			"refersTo": "button-primary",
+			"description": "Gold call-to-action button used for Buy Credits, Confirm Buy, Simulate Purchase.",
+			"html": "<button class=\"ds-btn-primary\">Buy Credits</button>",
+			"css": ".ds-btn-primary { background: #FCA921; color: #170A38; padding: 10px 18px; border-radius: 6px; font-family: 'Public Sans', system-ui, sans-serif; font-weight: 600; font-size: 0.875rem; border: none; transition: background 0.15s ease; } .ds-btn-primary:hover { background: #FBC832; } .ds-btn-primary:focus-visible { outline: 2px solid #FCA921; outline-offset: 2px; } .ds-btn-primary:disabled { background: #F1ECFB; color: #6B6290; cursor: not-allowed; }"
+		},
+		{
+			"name": "Ledger Card",
+			"kind": "card",
+			"refersTo": "card-surface",
+			"description": "Plain, near-white content surface used for every card, table, and form throughout the app — no decorative texture.",
+			"html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Credits</p><p class=\"ds-card-value\">32.0</p></div>",
+			"css": ".ds-card { background: #FDFBFF; border: 1px solid #E2DBF3; border-radius: 10px; padding: 20px; box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 6px 16px rgba(23,10,56,0.16); } .ds-card-title { color: #6B6290; font-family: 'Public Sans', system-ui, sans-serif; font-size: 0.875rem; } .ds-card-value { color: #211342; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 1.5rem; font-variant-numeric: tabular-nums; }"
+		},
+		{
+			"name": "Navigation Bar",
+			"kind": "nav",
+			"refersTo": "navbar",
+			"description": "Sticky deep-purple cover nav; active route renders as a brass ribbon-tab underline, not a filled pill.",
+			"html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-nav-item--active\" href=\"#\">Dashboard</a><a class=\"ds-nav-item\" href=\"#\">Simulation</a></nav>",
+			"css": ".ds-nav { background: rgba(42,12,109,0.94); border-bottom: 1px solid #4C2A9E; padding: 12px 16px; display: flex; gap: 4px; } .ds-nav-item { color: #B7A9DE; font-family: 'Public Sans', system-ui, sans-serif; font-size: 0.875rem; padding: 6px 12px; border-bottom: 2px solid transparent; text-decoration: none; } .ds-nav-item--active { border-bottom-color: #FCA921; color: #FCA921; font-weight: 600; }"
+		},
+		{
+			"name": "Seal Badge",
+			"kind": "custom",
+			"refersTo": "seal",
+			"description": "Signature confirmation mark used for Confirmed/Executed contracts and successful purchases.",
+			"html": "<span class=\"ds-seal\">✓</span>",
+			"css": ".ds-seal { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9999px; background: radial-gradient(circle at 35% 30%, #FBC832, #FCA921 70%); color: #170A38; font-weight: 700; font-family: 'Public Sans', system-ui, sans-serif; box-shadow: 0 1px 3px rgba(23,10,56,0.4); }"
+		},
+		{
+			"name": "Ledger Row",
+			"kind": "custom",
+			"refersTo": "ledger-row",
+			"description": "Ruled transaction/block row: sender/receiver in UI font, amount in tabular ledger serif, timestamp in mono.",
+			"html": "<div class=\"ds-row\"><span class=\"ds-row-parties\">Mendoza Rooftop Array → You</span><span class=\"ds-row-amount\">+4.0</span></div>",
+			"css": ".ds-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #E2DBF3; } .ds-row-parties { font-family: 'Public Sans', system-ui, sans-serif; font-size: 0.875rem; color: #211342; } .ds-row-amount { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; color: #FCA921; font-variant-numeric: tabular-nums; }"
+		},
+		{
+			"name": "Icon Badge",
+			"kind": "custom",
+			"refersTo": "icon-badge",
+			"description": "Bordered square icon tile (EnergyCard etc.) — replaces the generic soft-tinted-circle icon pattern.",
+			"html": "<span class=\"ds-icon-badge\">☀</span>",
+			"css": ".ds-icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 6px; border: 1px solid rgba(252,169,33,0.35); background: #F1ECFB; color: #FCA921; }"
+		}
+	],
+	"narrative": {
+		"northStar": "The Cooperative Passbook",
+		"overview": "SolarLink is not a trading floor and not a crypto dashboard — it's a physical object every co-op member already trusts: the passbook. A deep, cloth-bound cover (the logo's own purple) holds the chrome; opening it reveals plain, near-white ledger pages where every credit is entered in ink and closed with a stamp. Every accent color is sampled directly from the SolarLink logo — gold/yellow from the sun, purple from the swoosh.",
+		"keyCharacteristics": [
+			"Cloth-cover chrome (logo purple) wrapping plain, near-white content pages — the cover/page split is structural.",
+			"Every accent hue traces back to the logo: gold/yellow sun, purple swoosh. Danger red is the one documented exception.",
+			"Three-family type system: civic UI sans, ledger-numeral serif, typewriter mono.",
+			"One authored motion signature — the ink-stamp impress — used only at real confirmation moments.",
+			"Surfaces stay flat and textureless by design — no tiled hairline-gradient backgrounds; depth comes from a border and a soft paper shadow."
+		],
+		"rules": [
+			{
+				"name": "The Logo-Sourced Rule",
+				"body": "Every non-neutral color traces back to a pixel in the SolarLink logo — gold/yellow from the sun, purple from the swoosh. No invented off-palette accent.",
+				"section": "colors"
+			},
+			{
+				"name": "The Two-Register Rule",
+				"body": "Every surface is either cover (deep purple, chrome only) or page (near-white, all readable content). No third in-between tone.",
+				"section": "colors"
+			},
+			{
+				"name": "The Foil Rarity Rule",
+				"body": "Brass appears on primary actions, active nav, credit amounts, and seals — never as a full-surface wash or glow.",
+				"section": "colors"
+			},
+			{
+				"name": "No Red Confirmation Rule",
+				"body": "Danger red is reserved for real errors only. Confirmed/Verified/Executed states always use brass + the seal motif.",
+				"section": "colors"
+			},
+			{
+				"name": "The One Eyebrow Rule",
+				"body": "The tracked-uppercase kicker is reserved for the 'AI Simulated' disclosure badge only, never generic section decoration or page sub-headers.",
+				"section": "typography"
+			},
+			{
+				"name": "The Paper Shadow Rule",
+				"body": "Shadows are warm and soft, never a saturated color glow — they say 'this page sits above the cover,' nothing more.",
+				"section": "elevation"
+			},
+			{
+				"name": "The No Tiled Texture Rule",
+				"body": "Surfaces never carry a repeating hairline-gradient background (grid, ruled-line, or dot-field) — that reads as generated-UI chrome, not this product's structure. Depth comes from a border and a soft shadow only.",
+				"section": "elevation"
+			}
+		],
+		"dos": [
+			"Do derive every accent color from the SolarLink logo (gold/yellow sun, purple swoosh).",
+			"Do keep every page's hero band on cover and every content surface on page.",
+			"Do render credit/peso amounts in Source Serif 4 with tabular figures, everywhere.",
+			"Do keep page surfaces flat and textureless — plain fill, real border, soft shadow.",
+			"Do reuse the Seal motion only at genuine confirmation moments.",
+			"Do keep the 'AI Simulated' badge as the single reserved eyebrow use."
+		],
+		"donts": [
+			"Don't invent a color not traceable to the logo (danger red is the sole exception).",
+			"Don't default to a full-page white/cream ground with no dark cover chrome framing it.",
+			"Don't color-code 'Confirmed'/'Executed' as red or green traffic-light style.",
+			"Don't add a tracked-uppercase eyebrow above every card section or page sub-header.",
+			"Don't render the stat cards as three identical bordered boxes.",
+			"Don't use a filled pill for active nav or a soft color-tinted circle for icon badges.",
+			"Don't add a tiled hairline-gradient background (grid, ruled-line, dot-field) to any page/card surface — the network diagram's SVG guide-rings are the sole exception, being a real map surface."
+		]
+	}
+}

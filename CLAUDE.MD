@@ -15,6 +15,9 @@ unless a task explicitly says to add a real backend.
 - Tailwind CSS 4 (via `@tailwindcss/vite`, config in `src/app.css` using `@import`, not a JS config)
 - TypeScript is used in some files (`lang="ts"`), plain JS in others — match
   whatever the file you're editing already uses, don't force-convert files
+- Icons: `lucide-svelte`, imported per-icon (e.g.
+  `import Zap from 'lucide-svelte/icons/zap'`), never the barrel import. Do
+  not reintroduce emoji icons in UI markup — they were deliberately replaced.
 - Deploy target: Vercel adapter (`@sveltejs/adapter-vercel`)
 - Package manager: **bun**. Use `bun`, not `npm` or `yarn` — this repo tracks
   `bun.lock`, not `package-lock.json`. Don't run `npm install` (it will
@@ -46,9 +49,10 @@ src/
     contracts/+page.svelte   simulated smart contract status
     users/+page.svelte       list of sample households
     users/[slug]/+page.svelte  one household's buy page
+    community/+page.svelte   community-wide cooperative analytics
   lib/
     components/            shared .svelte components (EnergyCard, TransactionRow, etc.)
-    data/                   mock data + mock data generators (mockEnergy.js, mockUsers.js, mockTransactions.js)
+    data/                   mock data + mock data generators (mockEnergy.js, mockUsers.js, mockTransactions.js, mockInsights.js)
     stores/                 svelte stores, currently just simulation.js
     utils/                  small pure helpers (currency.js)
 ```
@@ -86,35 +90,66 @@ that should survive navigation within a session:
 
 ## Styling conventions
 
-- Tailwind utility classes for layout/spacing. Colors and recurring visual
-  patterns go through CSS variables defined in `src/app.css`
-  (`--color-solar`, `--color-leaf`, `--color-night`, `--color-surface`,
-  `--color-muted-border`, `--color-text-primary`, `--color-text-muted`,
-  `--color-danger`, `--color-blockchain`). Use these vars instead of raw hex
-  values in new markup.
-- Cards use the existing `.card-surface` class (defined in `app.css`) — reuse
-  it, don't redefine card styling per component.
+The design system is documented in full in `DESIGN.md` (source of truth —
+read it before any visual work) with the token/component sidecar at
+`.impeccable/design.json`. Summary:
+
+- **"The Cooperative Passbook"**: a two-register system, colored entirely
+  from the SolarLink logo (gold/yellow sun, deep purple swoosh) — no
+  invented off-palette hues. Chrome (nav, page hero bands, footer) is the
+  logo's deep purple "cloth cover" (`--color-cover`, `--color-cover-deep`,
+  `--color-cover-raised`). All readable content (cards, tables, forms) sits
+  on near-white "ledger page" surfaces (`--color-page`, `--color-page-muted`)
+  with `--color-ink` / `--color-ink-soft` text and `--color-rule` hairlines.
+  Page surfaces carry a faint ruled-paper texture — never a flat, textureless
+  card. Never introduce a third in-between tone between cover and page.
+- Accent is `--color-brass` / `--color-brass-bright` (the logo's gold/yellow
+  — credits, primary CTAs, active nav, seals) plus `--color-purple-accent`
+  (the logo's purple, aliased from the legacy `--color-teal` name) for
+  secondary/positive data only. `--color-danger` is reserved for real errors
+  — "Confirmed"/"Executed" states use brass + the `.seal` motif, never red or
+  green traffic-light coding.
+- Three type families, each with an in-world reason: `Public Sans` (all UI
+  text), `Source Serif 4` via the `.ledger-font` class (credit/peso amounts
+  and other value numbers, tabular figures), `Fragment Mono` via
+  `.mono-font` (hashes, IDs, raw timestamps). All three load in
+  `+layout.svelte`'s `<svelte:head>`.
+- Page headers use `.hero-band` (cover-colored); content uses `.card-surface`
+  (ivory ledger card) — reuse both, don't redefine per component. Stat rows
+  (dashboard/community totals) use `.ledger-strip` wrapping bare
+  `EnergyCard`s as ruled ledger-line items, not three identical bordered
+  cards.
+- Legacy variable names (`--color-solar`, `--color-leaf`, `--color-night`,
+  `--color-surface`, `--color-muted-border`, `--color-text-primary`,
+  `--color-text-muted`, `--color-blockchain`) still exist as aliases onto the
+  new tokens so old markup keeps working, but write new markup against the
+  named tokens above, not the legacy aliases.
 - Component props follow the `EnergyCard.svelte` pattern: plain `$props()`
-  destructuring with sensible defaults (e.g. `unit = 'kWh'`, `accent = '#F59E0B'`).
+  destructuring with sensible defaults (e.g. `unit = 'kWh'`, `accent = '#C9A227'`).
 
 ## Current known gaps (context, not necessarily your task)
 
-- No AI features exist yet anywhere in the code — no forecasting, no
-  matching, no insights generation. Any "AI" feature is a simulated/rule-based
-  computation done in the browser, not a real model call. Don't wire up a
-  real LLM/API call unless a task explicitly asks for it — fake it
-  client-side, consistent with how the rest of the app fakes blockchain and
-  smart contracts.
-- All buying currently routes through one centralized seller, `Main Solar
-Hub` (`initialSellers` in `mockTransactions.js`). The product direction is
-  moving toward community/cooperative pooling instead of one central hub —
-  don't add new features that hardcode "Main Solar Hub" as the only seller
-  unless your task is specifically about the current single-hub model.
-- Only households exist as users (`mockUsers.js`). Schools, barangays, and
-  small businesses as buyer/seller types don't exist yet.
-- `mockUsers.js` and `currency.js` currently have implicit-`any` type errors
-  under `bun run check`. Fix these if you touch either file; don't introduce
-  new ones elsewhere.
+- AI-labeled features (`src/lib/data/mockInsights.js` — household and
+  community insights) are rule-based text generated from the current mock
+  energy state, not a real model call. Follow this same pattern for any new
+  "AI" feature — e.g. smart credit matching is still `🔜 Planned` per the
+  README. Don't wire up a real LLM/API call unless a task explicitly asks for
+  it — fake it client-side, consistent with how the rest of the app fakes
+  blockchain and smart contracts.
+- Buying routes through a Community Energy Pool of multiple contributors
+  (`initialSellers` in `mockTransactions.js`, exposed via the `sellers`
+  store), not a single centralized hub. Each contributor has a `type`
+  (`household` | `cooperative` | `school` | `business`) used for the badge
+  in `CreditListing.svelte`. Don't reintroduce a single hardcoded "Main Solar
+  Hub" seller — add new contributors to `initialSellers` instead.
+- `sampleUsers` in `mockUsers.js` now covers the buyer-side multi-type model:
+  each entry has a `type` (`household` | `school` | `barangay` | `business` |
+  `boarding_house`), surfaced as a badge on `/users`, the user POV hero band,
+  and the community leaderboard. Add new sample members with a `type` rather
+  than reintroducing an untyped, households-only list.
+- `currency.js` currently has an implicit-`any` type error under
+  `bun run check`. Fix it if you touch the file; don't introduce new ones
+  elsewhere.
 
 ## Rules
 
@@ -123,8 +158,9 @@ Hub` (`initialSellers` in `mockTransactions.js`). The product direction is
 2. Don't add new dependencies unless the task needs one that isn't already
    installed — check `package.json` first. Install with `bun add`, not `npm
 install <pkg>`.
-3. Keep new pages/components visually consistent with the existing dark,
-   solar/leaf-accented theme — don't introduce a new color palette.
+3. Keep new pages/components visually consistent with the Cooperative
+   Passbook system in `DESIGN.md` (dark maroon chrome, ivory ledger-page
+   content, brass/teal accents) — don't introduce a new color palette.
 4. Every new interactive feature should read/write through a Svelte store if
    its value needs to persist across navigation, following the
    `simulation.js` pattern.
