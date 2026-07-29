@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { writable } from 'svelte/store';
+import { get, writable } from 'svelte/store';
 import { initialSellers, seedTransactions } from '$data/mockTransactions';
 
 const storage = {
@@ -36,11 +36,38 @@ function createSessionStore(key, initialValue) {
 export const walletCredits = createSessionStore('solarlink:walletCredits', 11);
 export const sellers = createSessionStore('solarlink:sellers', initialSellers);
 export const transactions = createSessionStore('solarlink:transactions', seedTransactions);
+export const reservedCredits = createSessionStore('solarlink:reservedCredits', 0);
 
 export function initializeSimulationStores() {
 	walletCredits.initialize();
 	sellers.initialize();
 	transactions.initialize();
+	reservedCredits.initialize();
+}
+
+/**
+ * Earmarks a portion of the current wallet balance as "reserved" ahead of a
+ * forecasted peak period. This is advisory only — it does not remove
+ * credits from the wallet or lock them from being spent, consistent with
+ * this project staying a frontend simulation.
+ */
+export function reserveCredits(amount) {
+	const value = +Number(amount).toFixed(1);
+	if (!Number.isFinite(value) || value <= 0) {
+		return { ok: false, reason: 'Reservation amount must be greater than zero.' };
+	}
+
+	const available = get(walletCredits);
+	if (value > available) {
+		return { ok: false, reason: 'Not enough wallet credits to reserve that amount.' };
+	}
+
+	reservedCredits.set(value);
+	return { ok: true };
+}
+
+export function releaseReservation() {
+	reservedCredits.set(0);
 }
 
 function executeCreditPurchase(sellerId, quantity, receiverName) {

@@ -1,57 +1,34 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
+	import Coins from 'lucide-svelte/icons/coins';
 	import BlockchainBlock from '$components/BlockchainBlock.svelte';
+	import { buildInitialLedger, mineLedgerBlock } from '$data/mockLedger';
+	import {
+		generateHourlyForecast,
+		recommendReservation,
+		summarizePeriods
+	} from '$data/mockForecast';
 	import { sellers, transactions } from '$stores/simulation';
 
-	const hashChars = 'abcdef0123456789';
+	const hourlyForecast = generateHourlyForecast();
+	const periods = summarizePeriods(hourlyForecast);
+	const recommendation = recommendReservation(periods[0] ?? null);
+	const aiRecommendationText = periods[0]
+		? `Recommended reserving ${recommendation.recommendedCredits} credits ahead of the ${periods[0].label} window (avg ${periods[0].avgKwh} kWh/hr).`
+		: 'No peak period detected in this forecast cycle.';
 
-	function fakeHash() {
-		return Array.from(
-			{ length: 40 },
-			() => hashChars[Math.floor(Math.random() * hashChars.length)]
-		).join('');
-	}
-
-	function buildInitialBlocks() {
-		return Array.from({ length: 6 }, (_, i) => {
-			const tx = $transactions[i] ?? {
-				sender: $sellers[0]?.name ?? 'Community Energy Pool',
-				receiver: 'You',
-				credits: 1
-			};
-
-			return {
-				index: i + 1,
-				timestamp: new Date(Date.now() - (6 - i) * 60_000).toLocaleTimeString(),
-				sender: tx.sender,
-				receiver: tx.receiver,
-				credits: tx.credits,
-				hash: fakeHash()
-			};
-		});
-	}
-
-	let blocks = $state(buildInitialBlocks());
+	let blocks = $state(buildInitialLedger($transactions, $sellers, aiRecommendationText));
 	let justMined = $state(false);
 	let mineTimeout: ReturnType<typeof setTimeout> | undefined;
 
+	const typeCounts = $derived({
+		transaction: blocks.filter((block) => block.type === 'transaction').length,
+		allocation: blocks.filter((block) => block.type === 'allocation').length,
+		'ai-log': blocks.filter((block) => block.type === 'ai-log').length
+	});
+
 	function mineNewBlock() {
-		const contributors = $sellers.length
-			? $sellers.map((seller: { name: string }) => seller.name)
-			: ['Community Energy Pool'];
-		const sender = contributors[Math.floor(Math.random() * contributors.length)];
-		const receiverOptions = ['You', ...contributors];
-		const receiver = receiverOptions[Math.floor(Math.random() * receiverOptions.length)];
-
-		const newBlock = {
-			index: blocks.length + 1,
-			timestamp: new Date().toLocaleTimeString(),
-			sender,
-			receiver,
-			credits: +(Math.random() * 9 + 1).toFixed(1),
-			hash: fakeHash()
-		};
-
+		const newBlock = mineLedgerBlock(blocks.length + 1, $sellers, aiRecommendationText);
 		blocks = [...blocks, newBlock];
 
 		clearTimeout(mineTimeout);
@@ -68,7 +45,8 @@
 			<div>
 				<h1 class="ledger-font text-3xl font-semibold sm:text-4xl">Blockchain Ledger View</h1>
 				<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
-					Tamper-resistant simulation of Community Energy Pool credit records.
+					Tamper-resistant simulation of Community Energy Pool records — shared credit transactions,
+					community allocations, and logged AI recommendations.
 				</p>
 			</div>
 			<button
@@ -80,11 +58,28 @@
 		</div>
 	</div>
 
+	<div class="grid grid-cols-3 gap-3">
+		<div class="card-surface p-4 text-center">
+			<p class="ledger-font text-2xl font-bold text-[var(--color-ink)]">{typeCounts.transaction}</p>
+			<p class="mt-1 text-xs text-[var(--color-ink-soft)]">Shared Transactions</p>
+		</div>
+		<div class="card-surface p-4 text-center">
+			<p class="ledger-font text-2xl font-bold text-[var(--color-purple-accent)]">
+				{typeCounts.allocation}
+			</p>
+			<p class="mt-1 text-xs text-[var(--color-ink-soft)]">Community Allocations</p>
+		</div>
+		<div class="card-surface p-4 text-center">
+			<p class="ledger-font text-2xl font-bold text-[var(--color-brass)]">{typeCounts['ai-log']}</p>
+			<p class="mt-1 text-xs text-[var(--color-ink-soft)]">AI Recommendation Logs</p>
+		</div>
+	</div>
+
 	<div class="card-surface p-5">
 		<p class="mb-3 flex items-center gap-2 text-sm text-[var(--color-ink-soft)]">
-			Chain depth: <span class="ledger-font font-semibold text-[var(--color-ink)]"
-				>{blocks.length} blocks</span
-			>
+			<Coins size={14} class="text-[var(--color-brass)]" />
+			Chain depth:
+			<span class="ledger-font font-semibold text-[var(--color-ink)]">{blocks.length} blocks</span>
 			{#if justMined}
 				<span class="seal h-5 w-5 text-[0.6rem]">✓</span>
 			{/if}

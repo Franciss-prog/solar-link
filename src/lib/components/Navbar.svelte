@@ -1,12 +1,13 @@
 <script>
 	import { page } from '$app/state';
 	import Zap from 'lucide-svelte/icons/zap';
-	import { walletCredits } from '$stores/simulation';
+	import { reservedCredits, walletCredits } from '$stores/simulation';
 	import logo from '$lib/assets/logo.png';
 
 	const navItems = [
 		{ href: '/', label: 'Dashboard' },
 		{ href: '/simulation', label: 'Simulation' },
+		{ href: '/forecast', label: 'Forecast' },
 		{ href: '/community', label: 'Community' },
 		{ href: '/users', label: 'Users' },
 		{ href: '/ledger', label: 'Ledger' },
@@ -51,6 +52,11 @@
 				<Zap size={16} />
 				{$walletCredits.toFixed(1)} credits
 			</p>
+			{#if $reservedCredits > 0}
+				<p class="mt-0.5 text-[0.65rem] text-[var(--color-purple-accent-light)]">
+					{$reservedCredits.toFixed(1)} reserved
+				</p>
+			{/if}
 		</div>
 	</div>
 </header>

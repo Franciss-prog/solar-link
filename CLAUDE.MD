@@ -45,14 +45,15 @@ src/
   routes/                 one folder per page, SvelteKit file-based routing
     +page.svelte           dashboard (home)
     simulation/+page.svelte  marketplace (buy/sell credits)
+    forecast/+page.svelte    demand forecasting (peak windows, credit reservation)
     ledger/+page.svelte      simulated blockchain ledger
     contracts/+page.svelte   simulated smart contract status
-    users/+page.svelte       list of sample households
-    users/[slug]/+page.svelte  one household's buy page
+    users/+page.svelte       list of sample community members (multi-type)
+    users/[slug]/+page.svelte  one member's buy page
     community/+page.svelte   community-wide cooperative analytics
   lib/
     components/            shared .svelte components (EnergyCard, TransactionRow, etc.)
-    data/                   mock data + mock data generators (mockEnergy.js, mockUsers.js, mockTransactions.js, mockInsights.js)
+    data/                   mock data + mock data generators (mockEnergy.js, mockUsers.js, mockTransactions.js, mockInsights.js, mockForecast.js, mockLedger.js)
     stores/                 svelte stores, currently just simulation.js
     utils/                  small pure helpers (currency.js)
 ```
@@ -130,12 +131,22 @@ read it before any visual work) with the token/component sidecar at
 ## Current known gaps (context, not necessarily your task)
 
 - AI-labeled features (`src/lib/data/mockInsights.js` — household and
-  community insights) are rule-based text generated from the current mock
-  energy state, not a real model call. Follow this same pattern for any new
-  "AI" feature — e.g. smart credit matching is still `🔜 Planned` per the
-  README. Don't wire up a real LLM/API call unless a task explicitly asks for
-  it — fake it client-side, consistent with how the rest of the app fakes
-  blockchain and smart contracts.
+  community insights; `src/lib/data/mockForecast.js` — demand forecasting,
+  peak periods, reservation recommendation) are rule-based, generated from
+  the current mock state, not a real model call. Follow this same pattern
+  for any new "AI" feature — e.g. smart credit matching is still
+  `🔜 Planned` per the README. Don't wire up a real LLM/API call unless a
+  task explicitly asks for it — fake it client-side, consistent with how the
+  rest of the app fakes blockchain and smart contracts.
+- `reservedCredits` in `simulation.js` is an advisory-only session store (set
+  via `reserveCredits()` / `releaseReservation()`) used by the Forecast
+  page's "Reserve These Credits" action. It earmarks a display amount; it
+  never deducts from `walletCredits` or blocks a purchase.
+- The Ledger page's blocks come from `src/lib/data/mockLedger.js`
+  (`buildInitialLedger()` / `mineLedgerBlock()`), not inline generation in
+  the route. Each block has a `type` (`transaction` | `allocation` |
+  `ai-log`) rendered distinctly by `BlockchainBlock.svelte`. Add new ledger
+  record kinds there, not as one-off markup in the page.
 - Buying routes through a Community Energy Pool of multiple contributors
   (`initialSellers` in `mockTransactions.js`, exposed via the `sellers`
   store), not a single centralized hub. Each contributor has a `type`
