@@ -102,6 +102,26 @@ export function recommendReservation(peakPeriod) {
 }
 
 /**
+ * Classifies the current hour's projected demand relative to today's peak,
+ * for a compact "Community Demand Level" readout (Low / Moderate / High /
+ * Peak) rather than a raw kWh figure.
+ * @param {HourlyEntry[]} hourlyForecast
+ * @param {number} [hour]
+ */
+export function classifyDemandLevel(hourlyForecast, hour = new Date().getHours()) {
+	const current = hourlyForecast.find((entry) => entry.hour === hour) ?? hourlyForecast[0];
+	const maxKwh = Math.max(...hourlyForecast.map((entry) => entry.projectedKwh), 1);
+	const ratio = current.projectedKwh / maxKwh;
+
+	let label = 'Low';
+	if (ratio >= 0.85) label = 'Peak';
+	else if (ratio >= 0.6) label = 'High';
+	else if (ratio >= 0.35) label = 'Moderate';
+
+	return { label, ratio, projectedKwh: current.projectedKwh, hourLabel: current.label };
+}
+
+/**
  * A simulated 7-day community demand outlook, in total kWh per day.
  */
 export function generateWeeklyOutlook() {
