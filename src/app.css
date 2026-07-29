@@ -3,23 +3,31 @@
 @plugin '@tailwindcss/typography';
 
 :root {
-	--color-solar: #f59e0b;
-	--color-leaf: #10b981;
-	--color-night: #0f172a;
-	--color-surface: #1e293b;
-	--color-muted-border: #334155;
-	--color-text-primary: #f1f5f9;
-	--color-text-muted: #94a3b8;
+	--color-gold: #fca921;
+	--color-yellow: #fbc832;
+	--color-gold-light: #f4ce86;
+	--color-purple: #7951d8;
+	--color-purple-light: #916de1;
+	--color-purple-dark: #5735a8;
+	--color-purple-deep: #2a0c6d;
+
+	--color-solar: var(--color-gold);
+	--color-leaf: var(--color-purple);
+	--color-night: #170b36;
+	--color-surface: #26134a;
+	--color-muted-border: #4a3580;
+	--color-text-primary: #f5f1ff;
+	--color-text-muted: #b6a8d9;
 	--color-danger: #ef4444;
-	--color-blockchain: #3b82f6;
+	--color-blockchain: var(--color-purple-light);
 }
 
 html,
 body {
 	min-height: 100%;
 	background:
-		radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.18), transparent 30%),
-		radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.14), transparent 25%),
+		radial-gradient(circle at 20% 0%, rgba(252, 169, 33, 0.18), transparent 30%),
+		radial-gradient(circle at 90% 10%, rgba(121, 81, 216, 0.18), transparent 25%),
 		var(--color-night);
 	color: var(--color-text-primary);
 	font-family: 'Space Grotesk', 'Outfit', 'Manrope', sans-serif;
@@ -55,9 +63,9 @@ body {
 }
 
 .card-surface {
-	background: rgba(30, 41, 59, 0.9);
+	background: rgba(38, 19, 74, 0.9);
 	border: 1px solid var(--color-muted-border);
-	box-shadow: 0 10px 40px rgba(15, 23, 42, 0.45);
+	box-shadow: 0 10px 40px rgba(23, 11, 54, 0.45);
 	border-radius: 1rem;
 }
 

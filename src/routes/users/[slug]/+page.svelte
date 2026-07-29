@@ -115,7 +115,7 @@
 					</p>
 				</div>
 				<div
-					class="rounded-xl border border-[var(--color-muted-border)] bg-[rgba(245,158,11,0.08)] px-4 py-3 text-right"
+					class="rounded-xl border border-[var(--color-muted-border)] bg-[rgba(252,169,33,0.08)] px-4 py-3 text-right"
 				>
 					<p class="text-xs text-[var(--color-text-muted)]">Area</p>
 					<p class="text-sm font-semibold text-[var(--color-text-primary)]">{user.area}</p>
@@ -125,7 +125,7 @@
 
 		{#if successMessage}
 			<p
-				class="rounded-lg border border-[rgba(16,185,129,0.55)] bg-[rgba(16,185,129,0.15)] px-4 py-2 text-sm text-[var(--color-leaf)]"
+				class="rounded-lg border border-[rgba(121,81,216,0.55)] bg-[rgba(121,81,216,0.15)] px-4 py-2 text-sm text-[var(--color-leaf)]"
 			>
 				{successMessage}
 			</p>
@@ -170,7 +170,7 @@
 
 	{#if modalOpen && selectedSeller}
 		<div
-			class="fixed inset-0 z-30 flex items-center justify-center bg-[rgba(15,23,42,0.75)] px-4"
+			class="fixed inset-0 z-30 flex items-center justify-center bg-[rgba(23,11,54,0.75)] px-4"
 			role="presentation"
 		>
 			<div
@@ -212,10 +212,14 @@
 					<span class="mb-1 block text-[var(--color-text-muted)]">Payment method</span>
 					<select
 						bind:value={paymentMethod}
-						class="w-full rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.65)] px-3 py-2"
+						class="w-full rounded-lg border border-[var(--color-muted-border)] bg-[rgba(23,11,54,0.65)] px-3 py-2 text-[var(--color-text-primary)]"
 					>
 						{#each paymentMethods as method (method.value)}
-							<option value={method.value}>{method.label} - {method.hint}</option>
+							<option
+								value={method.value}
+								class="bg-[var(--color-surface)] text-[var(--color-text-primary)]"
+								>{method.label} - {method.hint}</option
+							>
 						{/each}
 					</select>
 					<p class="mt-2 text-xs text-[var(--color-text-muted)]">
@@ -230,7 +234,7 @@
 				</p>
 
 				<div
-					class="mt-4 rounded-lg border border-[var(--color-muted-border)] bg-[rgba(16,185,129,0.08)] px-3 py-3 text-sm"
+					class="mt-4 rounded-lg border border-[var(--color-muted-border)] bg-[rgba(121,81,216,0.08)] px-3 py-3 text-sm"
 				>
 					<p class="text-[var(--color-text-muted)]">Energy offer</p>
 					<p class="mt-1 font-semibold text-[var(--color-leaf)]">

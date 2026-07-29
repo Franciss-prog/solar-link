@@ -46,7 +46,7 @@
 	</main>
 
 	<footer
-		class="border-t border-[var(--color-muted-border)] bg-[rgba(30,41,59,0.7)] px-4 py-4 text-center text-xs text-[var(--color-text-muted)] sm:text-sm"
+		class="border-t border-[var(--color-muted-border)] bg-[rgba(38,19,74,0.7)] px-4 py-4 text-center text-xs text-[var(--color-text-muted)] sm:text-sm"
 	>
 		SolarLink © 2025 — Powering Communities Through Clean Energy
 	</footer>

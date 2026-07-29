@@ -55,7 +55,7 @@
 				</p>
 			</div>
 			<div
-				class="rounded-xl border border-[var(--color-muted-border)] bg-[rgba(16,185,129,0.08)] px-4 py-3 text-sm"
+				class="rounded-xl border border-[var(--color-muted-border)] bg-[rgba(121,81,216,0.08)] px-4 py-3 text-sm"
 			>
 				<p class="flex items-center gap-2 text-[var(--color-text-muted)]">
 					<span class="live-dot"></span> Live feed update: {tickerTime}
@@ -73,7 +73,7 @@
 			value={energy.solarGenerated.toFixed(1)}
 			unit="kWh"
 			icon={Sun}
-			accent="#F59E0B"
+			accent="#FCA921"
 			progress={solarProgress}
 			subtitle="Panel output across the last 60 minutes"
 		/>
@@ -82,7 +82,7 @@
 			value={energy.householdConsumed.toFixed(1)}
 			unit="kWh"
 			icon={Home}
-			accent={energy.householdConsumed > energy.solarGenerated ? '#EF4444' : '#10B981'}
+			accent={energy.householdConsumed > energy.solarGenerated ? '#EF4444' : '#7951D8'}
 			progress={consumptionProgress}
 			subtitle="Includes HVAC, appliances, and EV charging"
 		/>
@@ -91,7 +91,7 @@
 			value={energy.excessCredits.toFixed(1)}
 			unit="credits"
 			icon={Zap}
-			accent="#F59E0B"
+			accent="#FCA921"
 			progress={creditProgress}
 			subtitle="Route through the Main Solar Hub"
 		/>

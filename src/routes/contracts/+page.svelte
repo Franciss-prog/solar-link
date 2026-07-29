@@ -6,11 +6,11 @@
 
 	function statusClasses(status: string) {
 		if (status === 'Confirmed') {
-			return 'border-[rgba(16,185,129,0.5)] bg-[rgba(16,185,129,0.1)] text-[var(--color-leaf)] shadow-[0_0_20px_rgba(16,185,129,0.18)]';
+			return 'border-[rgba(121,81,216,0.5)] bg-[rgba(121,81,216,0.1)] text-[var(--color-leaf)] shadow-[0_0_20px_rgba(121,81,216,0.18)]';
 		}
 
 		if (status === 'Pending') {
-			return 'border-[rgba(245,158,11,0.5)] bg-[rgba(245,158,11,0.1)] text-[var(--color-solar)]';
+			return 'border-[rgba(252,169,33,0.5)] bg-[rgba(252,169,33,0.1)] text-[var(--color-solar)]';
 		}
 
 		return 'border-[var(--color-muted-border)] bg-[rgba(148,163,184,0.08)] text-[var(--color-text-muted)]';
@@ -54,7 +54,7 @@
 					</span>
 				</div>
 				<p class="text-sm font-medium text-[var(--color-text-primary)]">{contract.parties}</p>
-				<div class="mt-4 h-2.5 w-full rounded-full bg-[rgba(51,65,85,0.75)]">
+				<div class="mt-4 h-2.5 w-full rounded-full bg-[rgba(74,53,128,0.75)]">
 					<div
 						class="h-full rounded-full bg-[var(--color-leaf)] transition-all duration-500"
 						style={`width: ${contract.progress}%`}
@@ -69,13 +69,13 @@
 		<h2 class="text-lg font-semibold">Contract Flow</h2>
 		<div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2">
 			<div
-				class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(245,158,11,0.12)] px-4 py-2 text-sm"
+				class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(252,169,33,0.12)] px-4 py-2 text-sm"
 			>
 				Initiate
 			</div>
 			<div class="text-center text-[var(--color-text-muted)]">→</div>
 			<div
-				class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(59,130,246,0.12)] px-4 py-2 text-sm"
+				class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(145,109,225,0.12)] px-4 py-2 text-sm"
 			>
 				Validate
 			</div>
@@ -87,7 +87,7 @@
 			</div>
 			<div class="text-center text-[var(--color-text-muted)]">→</div>
 			<div
-				class="rounded-lg border border-[rgba(16,185,129,0.5)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm text-[var(--color-leaf)]"
+				class="rounded-lg border border-[rgba(121,81,216,0.5)] bg-[rgba(121,81,216,0.12)] px-4 py-2 text-sm text-[var(--color-leaf)]"
 			>
 				Confirmed
 			</div>

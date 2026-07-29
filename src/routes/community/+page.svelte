@@ -84,7 +84,7 @@
 			value={totalCommunityCredits.toFixed(1)}
 			unit="credits"
 			icon={Globe}
-			accent="#10B981"
+			accent="#7951D8"
 			progress={circulationProgress}
 			subtitle="Household wallets plus remaining hub supply"
 		/>
@@ -93,7 +93,7 @@
 			value={totalTradedCredits.toFixed(1)}
 			unit="credits"
 			icon={RefreshCw}
-			accent="#F59E0B"
+			accent="#FCA921"
 			progress={tradeProgress}
 			subtitle={`${totalTradeCount} transactions worth ${formatPhp(totalTradedValue)}`}
 		/>
@@ -102,7 +102,7 @@
 			value={renewableUtilizationRate.toFixed(1)}
 			unit="%"
 			icon={BarChart3}
-			accent="#3B82F6"
+			accent="#916DE1"
 			progress={renewableUtilizationRate}
 			subtitle="Share of circulating credits already traded"
 		/>
@@ -145,13 +145,13 @@
 			<div class="mt-3 space-y-2">
 				{#each leaderboard as user, index (user.slug)}
 					<div
-						class="flex items-center justify-between rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.55)] px-3 py-2"
+						class="flex items-center justify-between rounded-lg border border-[var(--color-muted-border)] bg-[rgba(23,11,54,0.55)] px-3 py-2"
 					>
 						<div class="flex items-center gap-3">
 							<span
 								class="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold {index ===
 								0
-									? 'bg-[rgba(245,158,11,0.2)] text-[var(--color-solar)]'
+									? 'bg-[rgba(252,169,33,0.2)] text-[var(--color-solar)]'
 									: 'bg-[rgba(148,163,184,0.14)] text-[var(--color-text-muted)]'}"
 							>
 								{index + 1}

@@ -233,7 +233,7 @@
 				</p>
 			</div>
 			<div
-				class="rounded-xl border border-[var(--color-muted-border)] bg-[rgba(16,185,129,0.08)] px-4 py-3 text-sm"
+				class="rounded-xl border border-[var(--color-muted-border)] bg-[rgba(121,81,216,0.08)] px-4 py-3 text-sm"
 			>
 				<p class="text-[var(--color-text-muted)]">Last update</p>
 				<p class="font-semibold text-[var(--color-leaf)]">{lastUpdate}</p>
@@ -244,10 +244,10 @@
 	<div class="grid gap-4 lg:grid-cols-[1.35fr,0.85fr]">
 		<div class="card-surface relative overflow-hidden p-4 sm:p-6">
 			<div
-				class="absolute -top-18 -left-16 h-56 w-56 rounded-full bg-[rgba(245,158,11,0.1)] blur-3xl"
+				class="absolute -top-18 -left-16 h-56 w-56 rounded-full bg-[rgba(252,169,33,0.1)] blur-3xl"
 			></div>
 			<div
-				class="absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-[rgba(16,185,129,0.08)] blur-3xl"
+				class="absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-[rgba(121,81,216,0.08)] blur-3xl"
 			></div>
 
 			<div class="relative mx-auto h-[520px] w-full max-w-[760px]">
@@ -267,7 +267,7 @@
 							marker-end="url(#flowArrow)"
 							class="consumption-path"
 						></line>
-						<circle r="0.9" fill="rgba(16,185,129,0.95)">
+						<circle r="0.9" fill="rgba(121,81,216,0.95)">
 							<animateMotion
 								dur="2.3s"
 								repeatCount="indefinite"
@@ -313,7 +313,7 @@
 						</p>
 					</div>
 					<div
-						class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(245,158,11,0.1)] p-3"
+						class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(252,169,33,0.1)] p-3"
 					>
 						<p class="text-[var(--color-text-muted)]">Average/member</p>
 						<p class="mt-1 text-xl font-bold text-[var(--color-solar)]">
@@ -322,7 +322,7 @@
 					</div>
 				</div>
 				<div
-					class="mt-4 rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.55)] p-3 text-sm"
+					class="mt-4 rounded-lg border border-[var(--color-muted-border)] bg-[rgba(23,11,54,0.55)] p-3 text-sm"
 				>
 					<p class="text-[var(--color-text-muted)]">Live hub price</p>
 					<p class="mt-1 text-xl font-bold text-[var(--color-solar)]">
@@ -357,10 +357,12 @@
 						<span class="mb-1 block text-[var(--color-text-muted)]">Buyer</span>
 						<select
 							bind:value={selectedBuyerId}
-							class="w-full rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.65)] px-3 py-2"
+							class="w-full rounded-lg border border-[var(--color-muted-border)] bg-[rgba(23,11,54,0.65)] px-3 py-2 text-[var(--color-text-primary)]"
 						>
 							{#each members as member (member.id)}
-								<option value={member.id}>{member.name}</option>
+								<option value={member.id} class="bg-[var(--color-surface)] text-[var(--color-text-primary)]"
+									>{member.name}</option
+								>
 							{/each}
 						</select>
 					</label>
@@ -369,10 +371,13 @@
 						<span class="mb-1 block text-[var(--color-text-muted)]">Main Solar Hub</span>
 						<select
 							bind:value={selectedSellerId}
-							class="w-full rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.65)] px-3 py-2"
+							class="w-full rounded-lg border border-[var(--color-muted-border)] bg-[rgba(23,11,54,0.65)] px-3 py-2 text-[var(--color-text-primary)]"
 						>
 							{#each $sellers as seller (seller.id)}
-								<option value={seller.id}>
+								<option
+									value={seller.id}
+									class="bg-[var(--color-surface)] text-[var(--color-text-primary)]"
+								>
 									{seller.name} ({seller.credits.toFixed(1)} credits @ {formatPhp(seller.price)})
 								</option>
 							{/each}
@@ -412,14 +417,14 @@
 						type="button"
 						onclick={runAutoDemo}
 						disabled={autoDemoRunning}
-						class="w-full rounded-lg border border-[var(--color-muted-border)] bg-[rgba(59,130,246,0.16)] px-4 py-2 text-sm font-semibold text-[var(--color-text-primary)] hover:brightness-110 disabled:opacity-60"
+						class="w-full rounded-lg border border-[var(--color-muted-border)] bg-[rgba(145,109,225,0.16)] px-4 py-2 text-sm font-semibold text-[var(--color-text-primary)] hover:brightness-110 disabled:opacity-60"
 					>
 						{autoDemoRunning ? 'Running Auto Demo...' : 'Run Auto Demo'}
 					</button>
 
 					{#if autoDemoStatus}
 						<p
-							class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(59,130,246,0.1)] px-3 py-2 text-sm text-[var(--color-text-muted)]"
+							class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(145,109,225,0.1)] px-3 py-2 text-sm text-[var(--color-text-muted)]"
 						>
 							{autoDemoStatus}
 						</p>
@@ -427,7 +432,7 @@
 
 					{#if demoFeedback}
 						<p
-							class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.5)] px-3 py-2 text-sm text-[var(--color-text-muted)]"
+							class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(23,11,54,0.5)] px-3 py-2 text-sm text-[var(--color-text-muted)]"
 						>
 							{demoFeedback}
 						</p>
@@ -440,7 +445,7 @@
 				<p class="mt-2 text-sm text-[var(--color-text-muted)]">
 					How much of this cycle's demand your current credits can support.
 				</p>
-				<div class="mt-4 h-3 w-full rounded-full bg-[rgba(51,65,85,0.8)]">
+				<div class="mt-4 h-3 w-full rounded-full bg-[rgba(74,53,128,0.8)]">
 					<div
 						class="h-full rounded-full bg-[var(--color-leaf)] transition-all duration-500"
 						style={`width:${walletCoverage.toFixed(1)}%`}
@@ -466,7 +471,7 @@
 					{:else}
 						{#each latestBuys as tx (tx.id)}
 							<div
-								class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.55)] px-3 py-2"
+								class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(23,11,54,0.55)] px-3 py-2"
 							>
 								<p class="text-sm text-[var(--color-text-primary)]">{tx.sender} -> {tx.receiver}</p>
 								<p class="text-xs text-[var(--color-text-muted)]">
@@ -483,7 +488,7 @@
 
 <style>
 	.consumption-path {
-		stroke: rgba(148, 163, 184, 0.75);
+		stroke: rgba(148,163,184, 0.75);
 		stroke-width: 0.35;
 		stroke-dasharray: 1.5 1.8;
 		animation: flowPulse 2.4s linear infinite;
@@ -497,10 +502,10 @@
 		border: 1px solid var(--color-muted-border);
 		border-radius: 1rem;
 		padding: 0.9rem 1.2rem;
-		background: rgba(15, 23, 42, 0.94);
+		background: rgba(23,11,54, 0.94);
 		min-width: 8.6rem;
 		text-align: center;
-		box-shadow: 0 14px 36px rgba(15, 23, 42, 0.6);
+		box-shadow: 0 14px 36px rgba(23,11,54, 0.6);
 	}
 
 	.member-node {
@@ -521,16 +526,16 @@
 		font-size: 0.72rem;
 		font-weight: 700;
 		color: var(--color-text-primary);
-		border: 1px solid rgba(148, 163, 184, 0.75);
-		background: rgba(15, 23, 42, 0.92);
-		box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.46);
+		border: 1px solid rgba(148,163,184, 0.75);
+		background: rgba(23,11,54, 0.92);
+		box-shadow: 0 0 0 6px rgba(23,11,54, 0.46);
 	}
 
 	.member-label {
 		border-radius: 0.8rem;
 		border: 1px solid var(--color-muted-border);
 		padding: 0.4rem 0.62rem;
-		background: rgba(30, 41, 59, 0.9);
+		background: rgba(38,19,74, 0.9);
 		min-width: 5.4rem;
 		text-align: center;
 	}

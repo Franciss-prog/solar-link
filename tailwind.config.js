@@ -4,15 +4,23 @@ const config = {
 	theme: {
 		extend: {
 			colors: {
-				solar: '#F59E0B',
-				leaf: '#10B981',
-				night: '#0F172A',
-				surface: '#1E293B',
-				mutedborder: '#334155',
-				textprimary: '#F1F5F9',
-				textmuted: '#94A3B8',
+				gold: '#FCA921',
+				yellow: '#FBC832',
+				goldLight: '#F4CE86',
+				purple: '#7951D8',
+				purpleLight: '#916DE1',
+				purpleDark: '#5735A8',
+				purpleDeep: '#2A0C6D',
+
+				solar: '#FCA921',
+				leaf: '#7951D8',
+				night: '#170B36',
+				surface: '#26134A',
+				mutedborder: '#4A3580',
+				textprimary: '#F5F1FF',
+				textmuted: '#B6A8D9',
 				danger: '#EF4444',
-				blockchain: '#3B82F6'
+				blockchain: '#916DE1'
 			}
 		}
 	}

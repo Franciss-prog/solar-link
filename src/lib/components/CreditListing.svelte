@@ -15,17 +15,17 @@
 			</p>
 		</div>
 		<span
-			class="rounded-full border border-[rgba(16,185,129,0.4)] bg-[rgba(16,185,129,0.14)] px-2 py-1 text-xs text-[var(--color-leaf)]"
+			class="rounded-full border border-[rgba(121,81,216,0.4)] bg-[rgba(121,81,216,0.14)] px-2 py-1 text-xs text-[var(--color-leaf)]"
 			>Centralized</span
 		>
 	</div>
 
 	<div class="grid grid-cols-2 gap-3 text-sm">
-		<div class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.4)] p-3">
+		<div class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(23,11,54,0.4)] p-3">
 			<p class="text-xs text-[var(--color-text-muted)]">Credits</p>
 			<p class="font-semibold text-[var(--color-text-primary)]">{seller.credits.toFixed(1)}</p>
 		</div>
-		<div class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(15,23,42,0.4)] p-3">
+		<div class="rounded-lg border border-[var(--color-muted-border)] bg-[rgba(23,11,54,0.4)] p-3">
 			<p class="text-xs text-[var(--color-text-muted)]">Price / credit</p>
 			<p class="font-semibold text-[var(--color-text-primary)]">{formatPhp(seller.price)}</p>
 		</div>

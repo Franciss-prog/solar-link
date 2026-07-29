@@ -6,7 +6,7 @@
 		value,
 		unit = 'kWh',
 		icon: Icon = Zap,
-		accent = '#F59E0B',
+		accent = '#FCA921',
 		progress = 0,
 		subtitle = ''
 	} = $props();
@@ -25,7 +25,7 @@
 		</div>
 	</div>
 
-	<div class="h-2.5 w-full rounded-full bg-[rgba(51,65,85,0.7)]">
+	<div class="h-2.5 w-full rounded-full bg-[rgba(74,53,128,0.7)]">
 		<div
 			class="h-full rounded-full transition-all duration-700"
 			style={`width: ${Math.min(progress, 100)}%; background: ${accent};`}
