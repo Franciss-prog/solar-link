@@ -122,13 +122,14 @@ demand this week"_) instead of leaving credits unsold.
 
 ## 🤖 AI Features
 
-Kept intentionally minimal — three features, not a feature-dump:
+Kept intentionally minimal — not a feature-dump:
 
-| Feature                           | What it does                                                                                          | Example                                                                       |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| **Smart Credit Matching**         | Recommends nearby users needing credits and optimal allocation across available community supply      | _"15 available energy credits can supply three nearby households this week."_ |
-| **Renewable Energy Insights**     | Surfaces consumption patterns, utilization rates, and energy-saving recommendations                   | _"Your household saved 18% more renewable energy this month."_                |
-| **Energy Optimization Dashboard** | Displays credits earned, credits used, renewable energy contributions, and projected community demand | Community-wide view of supply vs. demand                                      |
+| Feature                           | What it does                                                                                                 | Example                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| **Smart Credit Matching**         | Recommends nearby users needing credits and optimal allocation across available community supply             | _"15 available energy credits can supply three nearby households this week."_ |
+| **Demand Forecasting**            | Projects hourly/weekly community demand, flags peak consumption windows, and recommends a credit reservation | _"Evening is projected to be the highest-demand window — reserve 8 credits."_ |
+| **Renewable Energy Insights**     | Surfaces consumption patterns, utilization rates, and energy-saving recommendations                          | _"Your household saved 18% more renewable energy this month."_                |
+| **Energy Optimization Dashboard** | Displays credits earned, credits used, renewable energy contributions, and projected community demand        | Community-wide view of supply vs. demand                                      |
 
 ---
 
@@ -158,6 +159,7 @@ power grid — that's what keeps this technically feasible.
 | **Renewable Energy Insights**            | Simulated AI insights on usage, savings, and recommendations                                                   | 🚧 In progress |
 | **Community Analytics**                  | Aggregated, community-wide credit and utilization stats                                                        | 🚧 In progress |
 | **Smart Credit Matching**                | Simulated AI recommendation of buyer/seller matches                                                            | 🔜 Planned     |
+| **Demand Forecasting**                   | Simulated hourly/weekly demand projection, peak-window detection, and recommended credit reservation           | ✅ Built       |
 | **Cooperative / multi-buyer-type model** | Households, schools, barangays, small businesses, and boarding houses as distinct buyer-side participant types | ✅ Built       |
 
 ---
