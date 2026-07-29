@@ -136,12 +136,15 @@ Kept intentionally minimal — not a feature-dump:
 ## 🔗 Blockchain — Simulated but Realistic
 
 Blockchain here manages **credits and transactions**, not electricity or the
-power grid — that's what keeps this technically feasible.
+power grid — that's what keeps this technically feasible. The ledger records
+three kinds of entries: shared credit transactions, community credit
+allocations (how the pool distributes supply across contributors), and AI
+recommendation logs (forecast output recorded for transparency).
 
-- **Transparency** — All transactions are immutable and publicly verifiable.
+- **Transparency** — All records are immutable and publicly verifiable.
 - **Smart Contracts** — Automatically validate and finalize energy credit
   exchanges.
-- **Security** — Prevents tampering of transaction records.
+- **Security** — Prevents tampering of ledger records.
 - **Decentralization** — Removes the need for a centralized intermediary for
   credit transfers.
 

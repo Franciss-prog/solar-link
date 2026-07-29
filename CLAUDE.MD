@@ -53,7 +53,7 @@ src/
     community/+page.svelte   community-wide cooperative analytics
   lib/
     components/            shared .svelte components (EnergyCard, TransactionRow, etc.)
-    data/                   mock data + mock data generators (mockEnergy.js, mockUsers.js, mockTransactions.js, mockInsights.js, mockForecast.js)
+    data/                   mock data + mock data generators (mockEnergy.js, mockUsers.js, mockTransactions.js, mockInsights.js, mockForecast.js, mockLedger.js)
     stores/                 svelte stores, currently just simulation.js
     utils/                  small pure helpers (currency.js)
 ```
@@ -142,6 +142,11 @@ read it before any visual work) with the token/component sidecar at
   via `reserveCredits()` / `releaseReservation()`) used by the Forecast
   page's "Reserve These Credits" action. It earmarks a display amount; it
   never deducts from `walletCredits` or blocks a purchase.
+- The Ledger page's blocks come from `src/lib/data/mockLedger.js`
+  (`buildInitialLedger()` / `mineLedgerBlock()`), not inline generation in
+  the route. Each block has a `type` (`transaction` | `allocation` |
+  `ai-log`) rendered distinctly by `BlockchainBlock.svelte`. Add new ledger
+  record kinds there, not as one-off markup in the page.
 - Buying routes through a Community Energy Pool of multiple contributors
   (`initialSellers` in `mockTransactions.js`, exposed via the `sellers`
   store), not a single centralized hub. Each contributor has a `type`
