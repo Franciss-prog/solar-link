@@ -15,7 +15,7 @@
 	function buildInitialBlocks() {
 		return Array.from({ length: 6 }, (_, i) => {
 			const tx = $transactions[i] ?? {
-				sender: 'Main Solar Hub',
+				sender: $sellers[0]?.name ?? 'Community Energy Pool',
 				receiver: 'You',
 				credits: 1
 			};
@@ -32,10 +32,15 @@
 	}
 
 	let blocks = $state(buildInitialBlocks());
+	let justMined = $state(false);
+	let mineTimeout: ReturnType<typeof setTimeout> | undefined;
 
 	function mineNewBlock() {
-		const sender = 'Main Solar Hub';
-		const receiverOptions = ['You', 'Main Solar Hub'];
+		const contributors = $sellers.length
+			? $sellers.map((seller: { name: string }) => seller.name)
+			: ['Community Energy Pool'];
+		const sender = contributors[Math.floor(Math.random() * contributors.length)];
+		const receiverOptions = ['You', ...contributors];
 		const receiver = receiverOptions[Math.floor(Math.random() * receiverOptions.length)];
 
 		const newBlock = {
@@ -48,20 +53,26 @@
 		};
 
 		blocks = [...blocks, newBlock];
+
+		clearTimeout(mineTimeout);
+		justMined = true;
+		mineTimeout = setTimeout(() => {
+			justMined = false;
+		}, 1400);
 	}
 </script>
 
 <section class="space-y-6">
-	<div class="card-surface p-6">
+	<div class="hero-band p-6">
 		<div class="flex flex-wrap items-center justify-between gap-4">
 			<div>
-				<h1 class="text-3xl font-extrabold sm:text-4xl">Blockchain Ledger View</h1>
-				<p class="mt-2 text-sm text-[var(--color-text-muted)]">
-					Tamper-resistant simulation of centralized hub credit records.
+				<h1 class="ledger-font text-3xl font-semibold sm:text-4xl">Blockchain Ledger View</h1>
+				<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
+					Tamper-resistant simulation of Community Energy Pool credit records.
 				</p>
 			</div>
 			<button
-				class="rounded-lg bg-[var(--color-blockchain)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110"
+				class="rounded-md bg-[var(--color-brass)] px-4 py-2 text-sm font-semibold text-[var(--color-cover-deep)] transition hover:bg-[var(--color-brass-bright)]"
 				onclick={mineNewBlock}
 			>
 				Mine New Block
@@ -70,10 +81,13 @@
 	</div>
 
 	<div class="card-surface p-5">
-		<p class="mb-3 text-sm text-[var(--color-text-muted)]">
-			Chain depth: <span class="font-semibold text-[var(--color-blockchain)]"
+		<p class="mb-3 flex items-center gap-2 text-sm text-[var(--color-ink-soft)]">
+			Chain depth: <span class="ledger-font font-semibold text-[var(--color-ink)]"
 				>{blocks.length} blocks</span
 			>
+			{#if justMined}
+				<span class="seal h-5 w-5 text-[0.6rem]">✓</span>
+			{/if}
 		</p>
 		<div class="space-y-4 overflow-x-auto pb-2">
 			{#each blocks as block, i (block.hash)}

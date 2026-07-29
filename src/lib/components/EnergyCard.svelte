@@ -12,20 +12,30 @@
 	} = $props();
 </script>
 
-<article class="card-surface p-5">
+<article>
 	<div class="mb-4 flex items-center justify-between">
 		<div>
-			<p class="text-sm text-[var(--color-text-muted)]">{title}</p>
-			<p class="text-2xl font-bold text-[var(--color-text-primary)]">
+			<p class="text-sm text-[var(--color-ink-soft)]">{title}</p>
+			<p class="ledger-font text-2xl font-semibold text-[var(--color-ink)]">
 				{value} <span class="text-base font-medium">{unit}</span>
 			</p>
 		</div>
-		<div class="rounded-full p-3" style={`background: ${accent}22; color: ${accent}`}>
-			<Icon size={22} />
+		<div
+			class="rounded-md border p-2"
+			style={`border-color: ${accent}55; color: ${accent}; background: var(--color-page-muted);`}
+		>
+			<Icon size={18} strokeWidth={2.25} />
 		</div>
 	</div>
 
-	<div class="h-2.5 w-full rounded-full bg-[rgba(74,53,128,0.7)]">
+	<div
+		class="h-2 w-full rounded-full bg-[var(--color-page-muted)]"
+		role="progressbar"
+		aria-label={title}
+		aria-valuenow={Math.round(Math.min(progress, 100))}
+		aria-valuemin="0"
+		aria-valuemax="100"
+	>
 		<div
 			class="h-full rounded-full transition-all duration-700"
 			style={`width: ${Math.min(progress, 100)}%; background: ${accent};`}
@@ -33,6 +43,6 @@
 	</div>
 
 	{#if subtitle}
-		<p class="mt-3 text-xs text-[var(--color-text-muted)]">{subtitle}</p>
+		<p class="mt-3 text-xs text-[var(--color-ink-soft)]">{subtitle}</p>
 	{/if}
 </article>

@@ -3,34 +3,50 @@
 @plugin '@tailwindcss/typography';
 
 :root {
-	--color-gold: #fca921;
-	--color-yellow: #fbc832;
-	--color-gold-light: #f4ce86;
-	--color-purple: #7951d8;
-	--color-purple-light: #916de1;
-	--color-purple-dark: #5735a8;
-	--color-purple-deep: #2a0c6d;
+	/* Cover: cloth-bound chrome (nav, hero bands, footer) — the logo's deep purple */
+	--color-cover-deep: #170a38;
+	--color-cover: #2a0c6d;
+	--color-cover-raised: #4c2a9e;
 
-	--color-solar: var(--color-gold);
-	--color-leaf: var(--color-purple);
-	--color-night: #170b36;
-	--color-surface: #26134a;
-	--color-muted-border: #4a3580;
-	--color-text-primary: #f5f1ff;
-	--color-text-muted: #b6a8d9;
-	--color-danger: #ef4444;
-	--color-blockchain: var(--color-purple-light);
+	/* Page: the ruled ledger surface (every card, table, form) — near-white, matching the logo's ground */
+	--color-page: #fdfbff;
+	--color-page-muted: #f1ecfb;
+
+	/* Ink: text on page surfaces */
+	--color-ink: #211342;
+	--color-ink-soft: #6b6290;
+	--color-rule: #e2dbf3;
+
+	/* Text on cover surfaces */
+	--color-cream-text: #f4f0ff;
+	--color-cream-muted: #b7a9de;
+
+	/* Accents — sampled straight from the SolarLink logo's sun and swoosh */
+	--color-brass: #fca921;
+	--color-brass-bright: #fbc832;
+	--color-purple-accent: #7951d8;
+	--color-purple-accent-light: #916de1;
+	--color-teal: var(--color-purple-accent);
+	--color-danger: #b3261e;
+
+	/* Legacy aliases kept for any untouched markup */
+	--color-solar: var(--color-brass);
+	--color-leaf: var(--color-purple-accent);
+	--color-night: var(--color-cover-deep);
+	--color-surface: var(--color-page);
+	--color-muted-border: var(--color-rule);
+	--color-text-primary: var(--color-ink);
+	--color-text-muted: var(--color-ink-soft);
+	--color-blockchain: var(--color-purple-accent);
 }
 
 html,
 body {
 	min-height: 100%;
-	background:
-		radial-gradient(circle at 20% 0%, rgba(252, 169, 33, 0.18), transparent 30%),
-		radial-gradient(circle at 90% 10%, rgba(121, 81, 216, 0.18), transparent 25%),
-		var(--color-night);
-	color: var(--color-text-primary);
-	font-family: 'Space Grotesk', 'Outfit', 'Manrope', sans-serif;
+	background: var(--color-cover-deep);
+	color: var(--color-cream-text);
+	font-family: 'Public Sans', system-ui, sans-serif;
+	font-feature-settings: 'tnum' 1;
 }
 
 @keyframes pulse-soft {
@@ -56,21 +72,151 @@ body {
 	}
 }
 
+@keyframes seal-impress {
+	0% {
+		opacity: 0;
+		transform: scale(0.6) rotate(-8deg);
+	}
+
+	60% {
+		opacity: 1;
+		transform: scale(1.08) rotate(2deg);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1) rotate(0deg);
+	}
+}
+
 .app-shell {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
 }
 
+.ledger-font {
+	font-family: 'Source Serif 4', Georgia, serif;
+	font-variant-numeric: tabular-nums;
+}
+
+.mono-font {
+	font-family: 'Fragment Mono', ui-monospace, monospace;
+}
+
 .card-surface {
-	background: rgba(38, 19, 74, 0.9);
-	border: 1px solid var(--color-muted-border);
-	box-shadow: 0 10px 40px rgba(23, 11, 54, 0.45);
-	border-radius: 1rem;
+	position: relative;
+	background:
+		repeating-linear-gradient(
+			to bottom,
+			rgba(226, 219, 243, 0.7) 0,
+			rgba(226, 219, 243, 0.7) 1px,
+			transparent 1px,
+			transparent 1.75rem
+		),
+		var(--color-page);
+	background-position: 0 2.6rem;
+	border: 1px solid var(--color-rule);
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.4) inset,
+		0 6px 16px rgba(23, 10, 56, 0.16);
+	border-radius: 0.625rem;
+	color: var(--color-ink);
+}
+
+.hero-band {
+	position: relative;
+	background: var(--color-cover);
+	border: 1px solid var(--color-cover-raised);
+	border-radius: 0.625rem;
+	box-shadow: 0 8px 24px rgba(23, 10, 56, 0.4);
+	color: var(--color-cream-text);
+}
+
+.hero-band::after {
+	content: '';
+	position: absolute;
+	left: 1.25rem;
+	right: 1.25rem;
+	bottom: -1px;
+	height: 1px;
+	background-image: linear-gradient(
+		to right,
+		rgba(252, 169, 33, 0.55) 0,
+		rgba(252, 169, 33, 0.55) 6px,
+		transparent 6px,
+		transparent 12px
+	);
+	background-size: 12px 1px;
+}
+
+.cover-chip {
+	background: var(--color-cover-raised);
+	border: 1px solid rgba(252, 169, 33, 0.28);
+	border-radius: 0.625rem;
+	color: var(--color-cream-text);
 }
 
 .soft-entrance {
 	animation: rise-in 420ms ease-out;
+}
+
+.seal {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 9999px;
+	background: radial-gradient(circle at 35% 30%, var(--color-brass-bright), var(--color-brass) 70%);
+	color: var(--color-cover-deep);
+	font-weight: 700;
+	box-shadow: 0 1px 3px rgba(23, 10, 56, 0.4);
+	animation: seal-impress 420ms ease-out;
+}
+
+.ledger-strip {
+	background:
+		repeating-linear-gradient(
+			to bottom,
+			rgba(226, 219, 243, 0.7) 0,
+			rgba(226, 219, 243, 0.7) 1px,
+			transparent 1px,
+			transparent 1.75rem
+		),
+		var(--color-page);
+	background-position: 0 2.6rem;
+	border: 1px solid var(--color-rule);
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.4) inset,
+		0 6px 16px rgba(23, 10, 56, 0.16);
+	border-radius: 0.625rem;
+	color: var(--color-ink);
+	display: flex;
+	flex-direction: column;
+}
+
+.ledger-strip > * {
+	flex: 1;
+	padding: 1.25rem;
+	border-top: 1px solid var(--color-rule);
+}
+
+.ledger-strip > *:first-child {
+	border-top: none;
+}
+
+@media (min-width: 640px) {
+	.ledger-strip {
+		flex-direction: row;
+	}
+
+	.ledger-strip > * {
+		border-top: none;
+		border-left: 1px solid var(--color-rule);
+	}
+
+	.ledger-strip > *:first-child {
+		border-left: none;
+	}
 }
 
 .live-dot {
@@ -78,6 +224,6 @@ body {
 	width: 0.55rem;
 	height: 0.55rem;
 	border-radius: 9999px;
-	background: var(--color-leaf);
+	background: var(--color-brass);
 	animation: pulse-soft 1.6s ease-in-out infinite;
 }

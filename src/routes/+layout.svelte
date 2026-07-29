@@ -20,7 +20,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link
-		href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+		href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Fragment+Mono&display=swap"
 		rel="stylesheet"
 	/>
 </svelte:head>
@@ -30,9 +30,9 @@
 
 	<div class="mx-auto mt-4 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
 		<div
-			class="flex items-center gap-2 rounded-xl border border-[var(--color-muted-border)] bg-[rgba(239,68,68,0.1)] px-4 py-2 text-xs text-[var(--color-text-muted)] sm:text-sm"
+			class="flex items-center gap-2 rounded-lg border border-[rgba(252,169,33,0.3)] bg-[var(--color-cover-raised)] px-4 py-2 text-xs text-[var(--color-cream-muted)] sm:text-sm"
 		>
-			<TriangleAlert size={16} class="shrink-0 text-[var(--color-danger)]" />
+			<TriangleAlert size={16} class="shrink-0 text-[var(--color-brass)]" />
 			This is a frontend simulation. No real energy or blockchain data is used.
 		</div>
 	</div>
@@ -46,8 +46,8 @@
 	</main>
 
 	<footer
-		class="border-t border-[var(--color-muted-border)] bg-[rgba(38,19,74,0.7)] px-4 py-4 text-center text-xs text-[var(--color-text-muted)] sm:text-sm"
+		class="border-t border-[var(--color-cover-raised)] bg-[var(--color-cover)] px-4 py-4 text-center text-xs text-[var(--color-cream-muted)] sm:text-sm"
 	>
-		SolarLink © 2025 — Powering Communities Through Clean Energy
+		SolarLink © 2026 — Powering Communities Through Clean Energy
 	</footer>
 </div>

@@ -65,20 +65,16 @@
 </script>
 
 <section class="space-y-6">
-	<div class="card-surface p-6">
-		<p class="text-xs tracking-wider text-[var(--color-text-muted)] uppercase">
-			Community Cooperative Overview
-		</p>
-		<h1 class="mt-2 text-3xl font-extrabold text-[var(--color-text-primary)] sm:text-4xl">
-			Community Analytics
-		</h1>
-		<p class="mt-2 text-sm text-[var(--color-text-muted)]">
-			Aggregated stats across all {sampleUsers.length} sample households and the Main Solar Hub, simulating
-			the community-wide view of the network.
+	<div class="hero-band p-6">
+		<p class="text-sm text-[var(--color-cream-muted)]">Community Cooperative Overview</p>
+		<h1 class="ledger-font mt-2 text-3xl font-semibold sm:text-4xl">Community Analytics</h1>
+		<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
+			Aggregated stats across all {sampleUsers.length} sample households and the {$sellers.length}
+			contributors feeding the Community Energy Pool, simulating the community-wide view of the network.
 		</p>
 	</div>
 
-	<div class="grid gap-4 md:grid-cols-3">
+	<div class="ledger-strip">
 		<EnergyCard
 			title="Credits in Circulation"
 			value={totalCommunityCredits.toFixed(1)}
@@ -86,7 +82,7 @@
 			icon={Globe}
 			accent="#7951D8"
 			progress={circulationProgress}
-			subtitle="Household wallets plus remaining hub supply"
+			subtitle="Household wallets plus remaining pool supply"
 		/>
 		<EnergyCard
 			title="Credits Traded"
@@ -102,7 +98,7 @@
 			value={renewableUtilizationRate.toFixed(1)}
 			unit="%"
 			icon={BarChart3}
-			accent="#916DE1"
+			accent="#FBC832"
 			progress={renewableUtilizationRate}
 			subtitle="Share of circulating credits already traded"
 		/>
@@ -111,23 +107,22 @@
 	<div class="grid gap-4 lg:grid-cols-[0.9fr,1.1fr]">
 		<div class="card-surface space-y-4 p-5">
 			<div>
-				<h2 class="text-lg font-semibold">Top Contributor</h2>
+				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Top Contributor</h2>
 				{#if topContributor}
-					<p class="mt-2 text-sm text-[var(--color-text-muted)]">
-						<span class="font-semibold text-[var(--color-text-primary)]">{topContributor.name}</span
-						>
+					<p class="mt-2 text-sm text-[var(--color-ink-soft)]">
+						<span class="font-semibold text-[var(--color-ink)]">{topContributor.name}</span>
 						from {topContributor.area} is supplying the most excess solar credit in the network.
 					</p>
-					<p class="mt-2 text-xl font-bold text-[var(--color-leaf)]">
+					<p class="ledger-font mt-2 text-xl font-bold text-[var(--color-brass)]">
 						{topContributor.walletCredits.toFixed(1)} credits
 					</p>
 				{/if}
 			</div>
 
-			<div class="border-t border-[var(--color-muted-border)] pt-4">
-				<h2 class="text-lg font-semibold">Most Active</h2>
-				<p class="mt-2 text-sm text-[var(--color-text-muted)]">
-					<span class="font-semibold text-[var(--color-text-primary)]">{mostActiveUser.name}</span>
+			<div class="border-t border-[var(--color-rule)] pt-4">
+				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Most Active</h2>
+				<p class="mt-2 text-sm text-[var(--color-ink-soft)]">
+					<span class="font-semibold text-[var(--color-ink)]">{mostActiveUser.name}</span>
 					{#if mostActiveUser.fallback}
 						has the most starting credits — no community trades recorded yet this session.
 					{:else}
@@ -141,27 +136,27 @@
 		</div>
 
 		<div class="card-surface p-5">
-			<h2 class="text-lg font-semibold">Household Leaderboard</h2>
+			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Household Leaderboard</h2>
 			<div class="mt-3 space-y-2">
 				{#each leaderboard as user, index (user.slug)}
 					<div
-						class="flex items-center justify-between rounded-lg border border-[var(--color-muted-border)] bg-[rgba(23,11,54,0.55)] px-3 py-2"
+						class="flex items-center justify-between rounded-lg border border-[var(--color-rule)] bg-[var(--color-page-muted)] px-3 py-2"
 					>
 						<div class="flex items-center gap-3">
 							<span
-								class="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold {index ===
+								class="ledger-font flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold {index ===
 								0
-									? 'bg-[rgba(252,169,33,0.2)] text-[var(--color-solar)]'
-									: 'bg-[rgba(148,163,184,0.14)] text-[var(--color-text-muted)]'}"
+									? 'bg-[rgba(252,169,33,0.2)] text-[var(--color-brass)]'
+									: 'bg-[var(--color-page)] text-[var(--color-ink-soft)]'}"
 							>
 								{index + 1}
 							</span>
 							<div>
-								<p class="text-sm font-medium text-[var(--color-text-primary)]">{user.name}</p>
-								<p class="text-xs text-[var(--color-text-muted)]">{user.area}</p>
+								<p class="text-sm font-medium text-[var(--color-ink)]">{user.name}</p>
+								<p class="text-xs text-[var(--color-ink-soft)]">{user.area}</p>
 							</div>
 						</div>
-						<p class="text-sm font-semibold text-[var(--color-leaf)]">
+						<p class="ledger-font text-sm font-semibold text-[var(--color-brass)]">
 							{user.walletCredits.toFixed(1)} credits
 						</p>
 					</div>
@@ -171,22 +166,23 @@
 	</div>
 
 	<div class="card-surface p-5">
-		<div class="mb-3 flex items-center justify-between">
-			<h2 class="text-lg font-semibold">Community Insights</h2>
-			<span class="text-xs tracking-wider text-[var(--color-text-muted)] uppercase"
+		<div class="mb-3 flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
+			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Community Insights</h2>
+			<span
+				class="rounded-full border border-[var(--color-rule)] px-2 py-0.5 text-xs tracking-wider text-[var(--color-ink-soft)] uppercase"
 				>AI Simulated</span
 			>
 		</div>
 		<div class="grid gap-3 md:grid-cols-2">
 			{#each insights as insight (insight.id)}
-				<div class="rounded-xl border border-[var(--color-muted-border)] p-4">
+				<div class="rounded-lg border border-[var(--color-rule)] bg-[var(--color-page-muted)] p-4">
 					<div class="mb-2 flex items-center gap-2">
 						<span style={`color: ${insight.accent}`}>
 							<insight.icon size={18} />
 						</span>
-						<p class="text-sm font-semibold text-[var(--color-text-primary)]">{insight.title}</p>
+						<p class="text-sm font-semibold text-[var(--color-ink)]">{insight.title}</p>
 					</div>
-					<p class="text-sm text-[var(--color-text-muted)]">{insight.text}</p>
+					<p class="text-sm text-[var(--color-ink-soft)]">{insight.text}</p>
 				</div>
 			{/each}
 		</div>
