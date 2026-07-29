@@ -142,12 +142,14 @@ read it before any visual work) with the token/component sidecar at
   (`household` | `cooperative` | `school` | `business`) used for the badge
   in `CreditListing.svelte`. Don't reintroduce a single hardcoded "Main Solar
   Hub" seller — add new contributors to `initialSellers` instead.
-- Only households exist as full users with a POV page (`mockUsers.js`).
-  Schools, barangays, and small businesses currently only exist as pool
-  contributors (sellers), not as buyer-side users with their own page.
-- `mockUsers.js` and `currency.js` currently have implicit-`any` type errors
-  under `bun run check`. Fix these if you touch either file; don't introduce
-  new ones elsewhere.
+- `sampleUsers` in `mockUsers.js` now covers the buyer-side multi-type model:
+  each entry has a `type` (`household` | `school` | `barangay` | `business` |
+  `boarding_house`), surfaced as a badge on `/users`, the user POV hero band,
+  and the community leaderboard. Add new sample members with a `type` rather
+  than reintroducing an untyped, households-only list.
+- `currency.js` currently has an implicit-`any` type error under
+  `bun run check`. Fix it if you touch the file; don't introduce new ones
+  elsewhere.
 
 ## Rules
 

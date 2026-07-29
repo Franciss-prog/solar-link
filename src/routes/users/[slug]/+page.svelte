@@ -22,13 +22,21 @@
 	type PaymentMethod = 'coins' | 'gcash' | 'eth';
 	const creditToKwh = 0.85;
 
+	const typeLabels: Record<string, string> = {
+		household: 'Household',
+		school: 'School',
+		barangay: 'Barangay',
+		business: 'Small Business',
+		boarding_house: 'Boarding House'
+	};
+
 	const paymentMethods: Array<{ value: PaymentMethod; label: string; hint: string }> = [
 		{ value: 'coins', label: 'Coins', hint: 'Simulated wallet balance' },
 		{ value: 'gcash', label: 'GCash', hint: 'Simulation only' },
 		{ value: 'eth', label: 'ETH', hint: 'Simulation only' }
 	];
 
-	const user = $derived(getUserBySlug(page.params.slug));
+	const user = $derived(getUserBySlug(page.params.slug ?? ''));
 	const recentUserTransactions = $derived(
 		($transactions as Transaction[]).filter((tx) => tx.receiver === user?.name).slice(0, 8)
 	);
@@ -158,6 +166,9 @@
 				<div class="cover-chip px-4 py-3 text-right">
 					<p class="text-xs text-[var(--color-cream-muted)]">Area</p>
 					<p class="text-sm font-semibold text-[var(--color-cream-text)]">{user.area}</p>
+					<p class="mt-1 text-xs text-[var(--color-brass)]">
+						{typeLabels[user.type] ?? 'Household'}
+					</p>
 				</div>
 			</div>
 		</div>

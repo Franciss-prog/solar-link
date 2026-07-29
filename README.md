@@ -148,17 +148,17 @@ power grid — that's what keeps this technically feasible.
 
 ## 🖥️ What the Simulation Includes
 
-| Feature                                  | Description                                                                | Status         |
-| ---------------------------------------- | -------------------------------------------------------------------------- | -------------- |
-| **Energy Dashboard**                     | Simulated solar production, household consumption, and live credit balance | ✅ Built       |
-| **Credit Marketplace**                   | Browse and "purchase" energy credits from other simulated users            | ✅ Built       |
-| **Transaction History**                  | Log of all simulated credit exchanges                                      | ✅ Built       |
-| **Blockchain Ledger View**               | Visual representation of how transactions would be recorded                | ✅ Built       |
-| **Smart Contract Status**                | Confirmation flow of a simulated credit transfer                           | ✅ Built       |
-| **Renewable Energy Insights**            | Simulated AI insights on usage, savings, and recommendations               | 🚧 In progress |
-| **Community Analytics**                  | Aggregated, community-wide credit and utilization stats                    | 🚧 In progress |
-| **Smart Credit Matching**                | Simulated AI recommendation of buyer/seller matches                        | 🔜 Planned     |
-| **Cooperative / multi-buyer-type model** | Households, schools, barangays, and MSMEs as distinct participant types    | 🔜 Planned     |
+| Feature                                  | Description                                                                                                    | Status         |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------- |
+| **Energy Dashboard**                     | Simulated solar production, household consumption, and live credit balance                                     | ✅ Built       |
+| **Credit Marketplace**                   | Browse and "purchase" energy credits from other simulated users                                                | ✅ Built       |
+| **Transaction History**                  | Log of all simulated credit exchanges                                                                          | ✅ Built       |
+| **Blockchain Ledger View**               | Visual representation of how transactions would be recorded                                                    | ✅ Built       |
+| **Smart Contract Status**                | Confirmation flow of a simulated credit transfer                                                               | ✅ Built       |
+| **Renewable Energy Insights**            | Simulated AI insights on usage, savings, and recommendations                                                   | 🚧 In progress |
+| **Community Analytics**                  | Aggregated, community-wide credit and utilization stats                                                        | 🚧 In progress |
+| **Smart Credit Matching**                | Simulated AI recommendation of buyer/seller matches                                                            | 🔜 Planned     |
+| **Cooperative / multi-buyer-type model** | Households, schools, barangays, small businesses, and boarding houses as distinct buyer-side participant types | ✅ Built       |
 
 ---
 

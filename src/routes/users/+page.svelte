@@ -1,5 +1,14 @@
 <script>
 	import { sampleUsers } from '$data/mockUsers';
+
+	/** @type {Record<string, string>} */
+	const typeLabels = {
+		household: 'Household',
+		school: 'School',
+		barangay: 'Barangay',
+		business: 'Small Business',
+		boarding_house: 'Boarding House'
+	};
 </script>
 
 <section class="space-y-6">
@@ -8,7 +17,8 @@
 		<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
 			Open a user POV path like <span class="mono-font text-[var(--color-cream-text)]"
 				>/users/amina-khan</span
-			> and buy credits from the Community Energy Pool.
+			> and buy credits from the Community Energy Pool. Households, schools, barangays, small businesses,
+			and boarding houses are all represented here for MVP demonstrations.
 		</p>
 	</div>
 
@@ -18,7 +28,13 @@
 				href={`/users/${user.slug}`}
 				class="card-surface block p-5 transition hover:-translate-y-0.5 hover:border-[var(--color-brass)]"
 			>
-				<p class="text-lg font-semibold text-[var(--color-ink)]">{user.name}</p>
+				<div class="flex items-start justify-between gap-3">
+					<p class="text-lg font-semibold text-[var(--color-ink)]">{user.name}</p>
+					<span
+						class="shrink-0 rounded-full border border-[var(--color-rule)] bg-[var(--color-page-muted)] px-2 py-0.5 text-xs text-[var(--color-ink-soft)]"
+						>{typeLabels[user.type] ?? 'Household'}</span
+					>
+				</div>
 				<p class="mt-1 text-xs text-[var(--color-ink-soft)]">{user.area}</p>
 				<p class="mt-3 text-sm text-[var(--color-ink-soft)]">
 					Starting wallet: <span class="ledger-font font-semibold text-[var(--color-purple-accent)]"

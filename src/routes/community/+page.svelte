@@ -9,6 +9,14 @@
 	import { generateCommunityInsights } from '$data/mockInsights';
 	import { sellers, transactions } from '$stores/simulation';
 
+	const typeLabels = {
+		household: 'Household',
+		school: 'School',
+		barangay: 'Barangay',
+		business: 'Small Business',
+		boarding_house: 'Boarding House'
+	};
+
 	const totalUserCredits = $derived(sampleUsers.reduce((sum, user) => sum + user.walletCredits, 0));
 	const totalSellerCredits = $derived($sellers.reduce((sum, seller) => sum + seller.credits, 0));
 	const totalCommunityCredits = $derived(totalUserCredits + totalSellerCredits);
@@ -69,7 +77,8 @@
 		<p class="text-sm text-[var(--color-cream-muted)]">Community Cooperative Overview</p>
 		<h1 class="ledger-font mt-2 text-3xl font-semibold sm:text-4xl">Community Analytics</h1>
 		<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
-			Aggregated stats across all {sampleUsers.length} sample households and the {$sellers.length}
+			Aggregated stats across all {sampleUsers.length} sample community members — households, schools,
+			barangays, small businesses, and boarding houses — and the {$sellers.length}
 			contributors feeding the Community Energy Pool, simulating the community-wide view of the network.
 		</p>
 	</div>
@@ -136,7 +145,7 @@
 		</div>
 
 		<div class="card-surface p-5">
-			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Household Leaderboard</h2>
+			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Community Leaderboard</h2>
 			<div class="mt-3 space-y-2">
 				{#each leaderboard as user, index (user.slug)}
 					<div
@@ -153,7 +162,9 @@
 							</span>
 							<div>
 								<p class="text-sm font-medium text-[var(--color-ink)]">{user.name}</p>
-								<p class="text-xs text-[var(--color-ink-soft)]">{user.area}</p>
+								<p class="text-xs text-[var(--color-ink-soft)]">
+									{user.area} · {typeLabels[user.type] ?? 'Household'}
+								</p>
 							</div>
 						</div>
 						<p class="ledger-font text-sm font-semibold text-[var(--color-brass)]">

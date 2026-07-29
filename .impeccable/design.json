@@ -90,9 +90,9 @@
 			"name": "Ledger Card",
 			"kind": "card",
 			"refersTo": "card-surface",
-			"description": "Ruled, near-white content surface used for every card, table, and form throughout the app.",
+			"description": "Plain, near-white content surface used for every card, table, and form throughout the app — no decorative texture.",
 			"html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Credits</p><p class=\"ds-card-value\">32.0</p></div>",
-			"css": ".ds-card { background: repeating-linear-gradient(to bottom, rgba(226,219,243,0.7) 0, rgba(226,219,243,0.7) 1px, transparent 1px, transparent 28px), #FDFBFF; border: 1px solid #E2DBF3; border-radius: 10px; padding: 20px; box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 6px 16px rgba(23,10,56,0.16); } .ds-card-title { color: #6B6290; font-family: 'Public Sans', system-ui, sans-serif; font-size: 0.875rem; } .ds-card-value { color: #211342; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 1.5rem; font-variant-numeric: tabular-nums; }"
+			"css": ".ds-card { background: #FDFBFF; border: 1px solid #E2DBF3; border-radius: 10px; padding: 20px; box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 6px 16px rgba(23,10,56,0.16); } .ds-card-title { color: #6B6290; font-family: 'Public Sans', system-ui, sans-serif; font-size: 0.875rem; } .ds-card-value { color: #211342; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 1.5rem; font-variant-numeric: tabular-nums; }"
 		},
 		{
 			"name": "Navigation Bar",
@@ -129,13 +129,13 @@
 	],
 	"narrative": {
 		"northStar": "The Cooperative Passbook",
-		"overview": "SolarLink is not a trading floor and not a crypto dashboard — it's a physical object every co-op member already trusts: the passbook. A deep, cloth-bound cover (the logo's own purple) holds the chrome; opening it reveals ruled, near-white ledger pages where every credit is entered in ink and closed with a stamp. Every accent color is sampled directly from the SolarLink logo — gold/yellow from the sun, purple from the swoosh.",
+		"overview": "SolarLink is not a trading floor and not a crypto dashboard — it's a physical object every co-op member already trusts: the passbook. A deep, cloth-bound cover (the logo's own purple) holds the chrome; opening it reveals plain, near-white ledger pages where every credit is entered in ink and closed with a stamp. Every accent color is sampled directly from the SolarLink logo — gold/yellow from the sun, purple from the swoosh.",
 		"keyCharacteristics": [
-			"Cloth-cover chrome (logo purple) wrapping ruled, near-white content pages — the cover/page split is structural.",
+			"Cloth-cover chrome (logo purple) wrapping plain, near-white content pages — the cover/page split is structural.",
 			"Every accent hue traces back to the logo: gold/yellow sun, purple swoosh. Danger red is the one documented exception.",
 			"Three-family type system: civic UI sans, ledger-numeral serif, typewriter mono.",
 			"One authored motion signature — the ink-stamp impress — used only at real confirmation moments.",
-			"Ledger surfaces show a literal ruled-paper texture instead of sitting as flat, generic rounded rectangles."
+			"Surfaces stay flat and textureless by design — no tiled hairline-gradient backgrounds; depth comes from a border and a soft paper shadow."
 		],
 		"rules": [
 			{
@@ -169,8 +169,8 @@
 				"section": "elevation"
 			},
 			{
-				"name": "The Ruled Surface Rule",
-				"body": "Every ledger page surface shows its ruling — a card is never a flat, textureless rounded rectangle.",
+				"name": "The No Tiled Texture Rule",
+				"body": "Surfaces never carry a repeating hairline-gradient background (grid, ruled-line, or dot-field) — that reads as generated-UI chrome, not this product's structure. Depth comes from a border and a soft shadow only.",
 				"section": "elevation"
 			}
 		],
@@ -178,7 +178,7 @@
 			"Do derive every accent color from the SolarLink logo (gold/yellow sun, purple swoosh).",
 			"Do keep every page's hero band on cover and every content surface on page.",
 			"Do render credit/peso amounts in Source Serif 4 with tabular figures, everywhere.",
-			"Do show the ruled-paper texture on every ledger page surface.",
+			"Do keep page surfaces flat and textureless — plain fill, real border, soft shadow.",
 			"Do reuse the Seal motion only at genuine confirmation moments.",
 			"Do keep the 'AI Simulated' badge as the single reserved eyebrow use."
 		],
@@ -188,7 +188,8 @@
 			"Don't color-code 'Confirmed'/'Executed' as red or green traffic-light style.",
 			"Don't add a tracked-uppercase eyebrow above every card section or page sub-header.",
 			"Don't render the stat cards as three identical bordered boxes.",
-			"Don't use a filled pill for active nav or a soft color-tinted circle for icon badges."
+			"Don't use a filled pill for active nav or a soft color-tinted circle for icon badges.",
+			"Don't add a tiled hairline-gradient background (grid, ruled-line, dot-field) to any page/card surface — the network diagram's SVG guide-rings are the sole exception, being a real map surface."
 		]
 	}
 }

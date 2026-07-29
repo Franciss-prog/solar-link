@@ -1,6 +1,6 @@
 ---
 name: SolarLink
-description: A cooperative passbook for community solar credits — deep purple cloth-cover chrome, ruled ledger pages, gold-foil and stamp-seal accents drawn from the SolarLink logo.
+description: A cooperative passbook for community solar credits — deep purple cloth-cover chrome, plain ledger pages, gold-foil and stamp-seal accents drawn from the SolarLink logo.
 colors:
   cover-deep: '#170A38'
   cover: '#2A0C6D'
@@ -53,17 +53,17 @@ components:
 
 **Creative North Star: "The Cooperative Passbook"**
 
-SolarLink is not a trading floor and not a crypto dashboard — it's a physical object every co-op member already trusts: the passbook. A deep, cloth-bound cover holds the chrome (navigation, page headers, the wallet chip); opening it reveals ruled ledger pages where every credit earned, sent, and confirmed is entered in ink and closed with a stamp. Every color in the system is sampled directly from the SolarLink logo itself — the sun's gold-to-yellow gradient and the swoosh's deep purple — so the product's own mark is the palette's source of truth, not an invented mood. The system's structural language (cover/page split, ruled surfaces, ledger typography, the seal motif) is built from three objects a Filipino barangay/cooperative audience reads fluently without translation: the cooperative passbook, the household electric bill, and the engraved security print of the peso banknote. It deliberately refuses the two ruts a community-energy dashboard falls into by default — the dark neon "crypto trading floor" (glowing glass cards, saturated fills everywhere) and the pastel-green "solar startup" SaaS landing look.
+SolarLink is not a trading floor and not a crypto dashboard — it's a physical object every co-op member already trusts: the passbook. A deep, cloth-bound cover holds the chrome (navigation, page headers, the wallet chip); opening it reveals plain ledger pages where every credit earned, sent, and confirmed is entered in ink and closed with a stamp. Every color in the system is sampled directly from the SolarLink logo itself — the sun's gold-to-yellow gradient and the swoosh's deep purple — so the product's own mark is the palette's source of truth, not an invented mood. The system's structural language (cover/page split, ledger typography, the seal motif) is built from three objects a Filipino barangay/cooperative audience reads fluently without translation: the cooperative passbook, the household electric bill, and the engraved security print of the peso banknote. It deliberately refuses the ruts a community-energy dashboard falls into by default — the dark neon "crypto trading floor" (glowing glass cards, saturated fills everywhere), the pastel-green "solar startup" SaaS landing look, and the tiled hairline-grid texture that generated UI reaches for by reflex.
 
 Density is real but calm: this is a ledger, not a feed. Numbers are precise and tabular. Confirmation is dramatized once, with a stamp, not scattered across every hover state.
 
 **Key Characteristics:**
 
-- Cloth-cover chrome (the logo's deep purple) wrapping ruled, near-white ledger pages — the cover/page split is structural, not decorative.
+- Cloth-cover chrome (the logo's deep purple) wrapping plain, near-white ledger pages — the cover/page split is structural, not decorative.
 - Every accent hue is lifted straight from the SolarLink mark: gold/yellow from the sun, purple from the swoosh. Nothing is invented off-palette.
 - Three-family type system, each with an in-world reason: civic-grade UI sans, ledger-numeral serif, typewriter-mono for hashes and IDs.
 - One authored motion signature — the ink-stamp impress — used at every real confirmation moment (buy, mine block, contract confirms).
-- Ledger pages carry a literal ruled-paper texture (faint horizontal rules) rather than sitting as flat, generic rounded rectangles.
+- Surfaces stay flat and textureless by design — no tiled hairline-gradient patterns (grid, ruled-line, or otherwise); depth comes from a soft paper shadow and a real border, not a repeating decorative background.
 
 ## Colors
 
@@ -125,7 +125,7 @@ A two-register palette: the logo's deep purple for structural chrome, a near-whi
 
 ## Layout
 
-Container stays centered, `max-w-6xl`, with consistent `px-4 sm:px-6 lg:px-8` gutters carried over from the existing shell. Every page opens with a cover-colored hero band (the passbook's "cover page") containing the H1 and any live status chip, marked with a dashed gold stitch line along its bottom edge (the binding seam), then drops onto the page canvas for all content below.
+Container stays centered, `max-w-6xl`, with consistent `px-4 sm:px-6 lg:px-8` gutters carried over from the existing shell. Every page opens with a cover-colored hero band (the passbook's "cover page") containing the H1 and any live status chip, marked with a solid 2px gold border along its bottom edge (the binding seam), then drops onto the page canvas for all content below.
 
 Stat rows (dashboard energy summary, community totals) render as one ruled ledger strip — a single page-surface container with rule dividers between entries — rather than three separate bordered cards of equal size. Contributor/seller listings and household cards remain individual cards where the content is genuinely discrete (each is a different real entity), styled as ledger cards with a rule border, never as glass or gradient tiles.
 
@@ -133,13 +133,13 @@ Spacing rhythm: `space-y-6` between major sections, `p-5`/`p-6` internal card pa
 
 ## Elevation & Depth
 
-Flat by default, with real paper texture rather than a flat tint standing in for "card." Every page surface (`.card-surface`, `.ledger-strip`) carries a faint repeating horizontal rule pattern (ruled ledger paper) behind its content, plus a soft warm-toned shadow (`0 6px 16px rgba(23,10,56,0.16)` with a 1px inner highlight) — never a colored glow. Depth on the cover surfaces (nav, hero) comes from a 1px rule in low-opacity gold, not a shadow. The one elevation exception is the stamp-impress motion itself, which very briefly lifts and presses a seal mark onto a card at a real confirmation moment.
+Flat by default. Every page surface (`.card-surface`, `.ledger-strip`) is a plain `page`-colored fill with a 1px `rule` border and a soft warm-toned shadow (`0 6px 16px rgba(23,10,56,0.16)` with a 1px inner highlight) — never a colored glow and never a repeating decorative background pattern (no tiled grid or line-field texture; that reads as generated-UI chrome, not as this product's structure). Depth on the cover surfaces (nav, hero) comes from a 1px rule in low-opacity gold, not a shadow. The one elevation exception is the stamp-impress motion itself, which very briefly lifts and presses a seal mark onto a card at a real confirmation moment.
 
 ### Named Rules
 
 **The Paper Shadow Rule.** Any shadow used is warm and soft (never a saturated color glow). Its job is to say "this page sits slightly above the cover," nothing more.
 
-**The Ruled Surface Rule.** Every ledger page surface shows its ruling — a card is never a flat, textureless rounded rectangle; the faint horizontal rule pattern is what separates this system from a generic light-mode dashboard template.
+**The No Tiled Texture Rule.** Surfaces never carry a repeating hairline-gradient background (grid, ruled-line, dot-field, or otherwise) — depth and character come from the border, the shadow, and real content, not a decorative tiled pattern.
 
 ## Shapes
 
@@ -160,7 +160,7 @@ Corners are gently rounded on page content (`rounded-lg`, ~10px) — passbook pa
 ### Cards / Containers ("Ledger Page")
 
 - **Corner Style:** `rounded-lg` (~10px).
-- **Background:** `page` (#FDFBFF) with a faint repeating ruled-line texture behind content.
+- **Background:** plain `page` (#FDFBFF) fill, no decorative texture.
 - **Border:** 1px solid `rule` (#E2DBF3).
 - **Shadow:** the Paper Shadow (see Elevation) — soft, warm, with a subtle inner top highlight.
 - **Internal Padding:** `p-5` to `p-6`.
@@ -198,7 +198,7 @@ Track in `page-muted` (on page) or `cover-raised` (on cover), fill in `brass` fo
 - **Do** derive every accent color from the SolarLink logo (gold/yellow sun, purple swoosh) — never invent an off-palette hue.
 - **Do** keep every page's hero band on `cover` and every content surface on `page` — the two-register split is the whole thesis.
 - **Do** render credit/peso amounts in Source Serif 4 with tabular figures, everywhere they appear.
-- **Do** show the ruled-paper texture on every ledger page surface — it's what keeps a card from reading as a generic flat rounded rectangle.
+- **Do** keep page surfaces flat and textureless — plain fill, real border, soft shadow; no repeating decorative background pattern.
 - **Do** reuse the Seal motion only at genuine confirmation moments (purchase success, block mined, contract confirmed/executed) — one signature, not decoration.
 - **Do** keep the "AI Simulated" tracked-uppercase badge as the single reserved eyebrow use.
 
@@ -210,3 +210,4 @@ Track in `page-muted` (on page) or `cover-raised` (on cover), fill in `brass` fo
 - **Don't** add a tracked-uppercase eyebrow above every card section or page sub-header; section titles are plain text with a brass rule.
 - **Don't** render the three energy/community stat cards as three identical bordered boxes — they share one ruled ledger strip.
 - **Don't** use a filled pill for the active nav state or a soft color-tinted circle for icon badges — both read as generic dashboard chrome; use the ribbon-tab underline and the bordered icon tile instead.
+- **Don't** add a tiled hairline-gradient background (grid, ruled-line, or dot-field) to a page/card surface — that's a known generated-UI signature, not this system's structure. The exception is the Simulation page's network diagram, a genuine map/canvas surface where guide-rings are drawn as real SVG strokes, not a tiled CSS background.
