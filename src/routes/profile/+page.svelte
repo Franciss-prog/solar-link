@@ -37,7 +37,7 @@
 				<UserRound size={30} />
 			</div>
 			<div>
-				<h1 class="ledger-font text-2xl font-semibold sm:text-3xl">Juan Dela Cruz</h1>
+				<h1 class="text-hero">Juan Dela Cruz</h1>
 				<span
 					class="mt-2 inline-block rounded-full border border-[rgba(252,169,33,0.35)] bg-[var(--color-cover-raised)] px-3 py-0.5 text-xs font-semibold text-[var(--color-brass)]"
 					>Solar Producer</span
@@ -84,7 +84,7 @@
 
 	<div class="card-surface overflow-hidden">
 		<div class="border-b border-[var(--color-rule)] px-5 py-3">
-			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Account</h2>
+			<h2 class="text-card-title text-[var(--color-ink)]">Account</h2>
 			<p class="text-xs text-[var(--color-ink-soft)]">
 				Settings are illustrative — this is a frontend simulation with no real account.
 			</p>

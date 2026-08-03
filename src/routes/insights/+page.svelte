@@ -35,7 +35,7 @@
 <section class="space-y-6">
 	<div class="hero-band p-6">
 		<p class="text-xs tracking-wider text-[var(--color-brass)] uppercase">AI Simulated</p>
-		<h1 class="ledger-font mt-2 text-3xl font-semibold sm:text-4xl">Renewable Energy Insights</h1>
+		<h1 class="text-hero mt-2">Renewable Energy Insights</h1>
 		<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
 			A rule-based read on your household's clean-energy footprint — how much you saved, contributed
 			to the community pool, and offset in carbon this month. Built from the current mock state, not
@@ -74,7 +74,7 @@
 		<div class="mb-3 flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
 			<div class="flex items-center gap-2">
 				<Sparkles size={18} class="text-[var(--color-brass)]" />
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">AI Suggestions</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">AI Suggestions</h2>
 			</div>
 			<span
 				class="rounded-full border border-[var(--color-rule)] px-2 py-0.5 text-xs tracking-wider text-[var(--color-ink-soft)] uppercase"

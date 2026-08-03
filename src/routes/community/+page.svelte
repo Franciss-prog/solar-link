@@ -121,7 +121,7 @@
 <section class="space-y-6">
 	<div class="hero-band p-6">
 		<p class="text-sm text-[var(--color-cream-muted)]">Community Cooperative Overview</p>
-		<h1 class="ledger-font mt-2 text-3xl font-semibold sm:text-4xl">Community Analytics</h1>
+		<h1 class="text-hero mt-2">Community Analytics</h1>
 		<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
 			Aggregated stats across all {$communityMembers.length} sample community members — households, schools,
 			barangays, small businesses, and boarding houses — and the {$sellers.length}
@@ -192,13 +192,13 @@
 	<div class="grid gap-4 lg:grid-cols-2">
 		<div class="card-surface p-5">
 			<div class="mb-4 flex items-center justify-between">
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Credit Distribution</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">Credit Distribution</h2>
 				<span class="text-xs text-[var(--color-ink-soft)]">Credits available per contributor</span>
 			</div>
 			<MiniBarChart data={distribution} caption="Credits available per pool contributor" />
 		</div>
 		<div class="card-surface p-5">
-			<h2 class="mb-4 text-lg font-semibold text-[var(--color-ink)]">Consumer Types</h2>
+			<h2 class="text-card-title mb-4 text-[var(--color-ink)]">Consumer Types</h2>
 			<DonutChart segments={consumerTypes} caption="Community members by consumer type" />
 		</div>
 	</div>
@@ -206,7 +206,7 @@
 	<div class="grid gap-4 lg:grid-cols-[0.9fr,1.1fr]">
 		<div class="card-surface space-y-4 p-5">
 			<div>
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Top Contributor</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">Top Contributor</h2>
 				{#if topContributor}
 					<p class="mt-2 text-sm text-[var(--color-ink-soft)]">
 						<span class="font-semibold text-[var(--color-ink)]">{topContributor.name}</span>
@@ -219,7 +219,7 @@
 			</div>
 
 			<div class="border-t border-[var(--color-rule)] pt-4">
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Most Active</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">Most Active</h2>
 				<p class="mt-2 text-sm text-[var(--color-ink-soft)]">
 					<span class="font-semibold text-[var(--color-ink)]">{mostActiveUser.name}</span>
 					{#if mostActiveUser.fallback}
@@ -235,7 +235,7 @@
 		</div>
 
 		<div class="card-surface p-5">
-			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Community Leaderboard</h2>
+			<h2 class="text-card-title text-[var(--color-ink)]">Community Leaderboard</h2>
 			<div class="mt-3 space-y-2">
 				{#each leaderboard as user, index (user.slug)}
 					<div
@@ -268,7 +268,7 @@
 
 	<div class="card-surface p-5">
 		<div class="mb-3 flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
-			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Community Insights</h2>
+			<h2 class="text-card-title text-[var(--color-ink)]">Community Insights</h2>
 			<span
 				class="rounded-full border border-[var(--color-rule)] px-2 py-0.5 text-xs tracking-wider text-[var(--color-ink-soft)] uppercase"
 				>AI Simulated</span

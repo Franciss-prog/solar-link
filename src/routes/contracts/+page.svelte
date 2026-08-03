@@ -62,7 +62,7 @@
 
 <section class="space-y-6">
 	<div class="hero-band p-6">
-		<h1 class="ledger-font text-3xl font-semibold sm:text-4xl">Smart Contract Status</h1>
+		<h1 class="text-hero">Smart Contract Status</h1>
 		<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
 			Monitor trust automation for Community Energy Pool credit agreements.
 		</p>
@@ -108,7 +108,7 @@
 	{#if activeContract}
 		<div class="card-surface p-5">
 			<div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Executing Smart Contract</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">Executing Smart Contract</h2>
 				<span class="mono-font text-xs text-[var(--color-ink-soft)]">{activeContract.id}</span>
 			</div>
 			<p class="mb-4 text-sm text-[var(--color-ink)]">{activeContract.parties}</p>
@@ -159,7 +159,7 @@
 	{/if}
 
 	<div class="card-surface p-5">
-		<h2 class="text-lg font-semibold text-[var(--color-ink)]">Contract Flow</h2>
+		<h2 class="text-card-title text-[var(--color-ink)]">Contract Flow</h2>
 		<div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2">
 			<div
 				class="rounded-lg border border-[var(--color-rule)] bg-[var(--color-page-muted)] px-4 py-2 text-sm text-[var(--color-ink)]"

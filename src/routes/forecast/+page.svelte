@@ -63,7 +63,7 @@
 		<div class="flex flex-wrap items-center justify-between gap-4">
 			<div>
 				<p class="text-xs tracking-wider text-[var(--color-brass)] uppercase">AI Simulated</p>
-				<h1 class="ledger-font mt-2 text-3xl font-semibold sm:text-4xl">Demand Forecasting</h1>
+				<h1 class="text-hero mt-2">Demand Forecasting</h1>
 				<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
 					A rule-based projection of community demand, peak consumption windows, and a recommended
 					credit reservation — built from the current mock community state, not a real forecasting
@@ -86,7 +86,7 @@
 
 	<div class="card-surface p-5">
 		<div class="mb-4 flex items-center justify-between">
-			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Today's Projected Demand</h2>
+			<h2 class="text-card-title text-[var(--color-ink)]">Today's Projected Demand</h2>
 			<p class="text-xs text-[var(--color-ink-soft)]">kWh per hour, community-wide</p>
 		</div>
 
@@ -129,7 +129,7 @@
 			<div class="card-surface p-5">
 				<div class="mb-3 flex items-center gap-2">
 					<TrendingUp size={18} class="text-[var(--color-brass)]" />
-					<h2 class="text-lg font-semibold text-[var(--color-ink)]">Peak Consumption Periods</h2>
+					<h2 class="text-card-title text-[var(--color-ink)]">Peak Consumption Periods</h2>
 				</div>
 				<div class="grid gap-3 sm:grid-cols-2">
 					{#each peakPeriods as period, index (period.id)}
@@ -159,7 +159,7 @@
 			</div>
 
 			<div class="card-surface p-5">
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">7-Day Outlook</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">7-Day Outlook</h2>
 				<p class="mt-1 mb-4 text-xs text-[var(--color-ink-soft)]">
 					Simulated total community demand per day, in kWh.
 				</p>
@@ -189,7 +189,7 @@
 		</div>
 
 		<div class="card-surface h-fit p-5">
-			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Recommended Credit Reservation</h2>
+			<h2 class="text-card-title text-[var(--color-ink)]">Recommended Credit Reservation</h2>
 			<p class="mt-2 text-sm text-[var(--color-ink-soft)]">{recommendation.reason}</p>
 
 			<p class="ledger-font mt-4 text-3xl font-bold text-[var(--color-brass)]">

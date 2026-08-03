@@ -184,7 +184,7 @@
 			<div class="flex flex-wrap items-center justify-between gap-4">
 				<div>
 					<p class="text-sm text-[var(--color-cream-muted)]">User POV Hub</p>
-					<h1 class="ledger-font mt-2 text-3xl font-semibold sm:text-4xl">
+					<h1 class="text-hero mt-2">
 						{user.name}
 					</h1>
 					<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
@@ -281,7 +281,7 @@
 			</div>
 
 			<div class="card-surface h-fit p-5">
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">
+				<h2 class="text-card-title text-[var(--color-ink)]">
 					{user.name}'s Recent Purchases
 				</h2>
 				<p class="mt-1 mb-3 text-xs text-[var(--color-ink-soft)]">

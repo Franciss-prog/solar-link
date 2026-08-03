@@ -18,7 +18,7 @@
 >
 	<div class="mb-4 flex items-start justify-between gap-3">
 		<div>
-			<p class="text-lg font-semibold text-[var(--color-ink)]">{seller.name}</p>
+			<p class="text-card-title text-[var(--color-ink)]">{seller.name}</p>
 			<p class="text-xs text-[var(--color-ink-soft)]">{seller.distanceKm} km away</p>
 		</div>
 		<span
