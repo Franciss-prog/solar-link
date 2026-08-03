@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
 	import Coins from 'lucide-svelte/icons/coins';
+	import ShieldCheck from 'lucide-svelte/icons/shield-check';
 	import BlockchainBlock from '$components/BlockchainBlock.svelte';
 	import { buildInitialLedger, mineLedgerBlock } from '$data/mockLedger';
 	import {
@@ -84,12 +85,19 @@
 				<span class="seal h-5 w-5 text-[0.6rem]">✓</span>
 			{/if}
 		</p>
-		<div class="space-y-4 overflow-x-auto pb-2">
+		<div class="overflow-x-auto pb-2">
 			{#each blocks as block, i (block.hash)}
 				<div in:fly={{ y: 12, duration: 320 }}>
 					<BlockchainBlock {block} isLast={i === blocks.length - 1} />
 				</div>
 			{/each}
 		</div>
+
+		<p
+			class="mt-4 flex items-center gap-2 border-t border-[var(--color-rule)] pt-4 text-xs text-[var(--color-ink-soft)]"
+		>
+			<ShieldCheck size={14} class="text-[var(--color-brass)]" />
+			All transactions are immutable and recorded on the blockchain (simulated).
+		</p>
 	</div>
 </section>

@@ -3,10 +3,19 @@
 	import BarChart3 from 'lucide-svelte/icons/bar-chart-3';
 	import Globe from 'lucide-svelte/icons/globe';
 	import RefreshCw from 'lucide-svelte/icons/refresh-cw';
+	import Share2 from 'lucide-svelte/icons/share-2';
+	import Sun from 'lucide-svelte/icons/sun';
+	import Home from 'lucide-svelte/icons/home';
+	import Leaf from 'lucide-svelte/icons/leaf';
 	import EnergyCard from '$components/EnergyCard.svelte';
+	import StatTile from '$components/StatTile.svelte';
+	import MiniBarChart from '$components/MiniBarChart.svelte';
+	import DonutChart from '$components/DonutChart.svelte';
 	import { formatPhp } from '$lib/utils/currency';
 	import { generateCommunityInsights } from '$data/mockInsights';
 	import { communityMembers, sellers, transactions } from '$stores/simulation';
+
+	const creditToKwh = 0.85;
 
 	const typeLabels = {
 		household: 'Household',
@@ -14,6 +23,14 @@
 		barangay: 'Barangay',
 		business: 'Small Business',
 		boarding_house: 'Boarding House'
+	};
+
+	const typeColors = {
+		household: 'var(--color-brass)',
+		school: 'var(--color-purple-accent)',
+		barangay: 'var(--color-purple-accent-light)',
+		business: 'var(--color-cover-raised)',
+		boarding_house: 'var(--color-brass-bright)'
 	};
 
 	const totalUserCredits = $derived(
@@ -73,6 +90,32 @@
 			mostActiveName: mostActiveUser.fallback ? null : mostActiveUser.name
 		})
 	);
+
+	// Headline community stats (mockup screen 10 "Community Statistics")
+	const renewableKwhProduced = $derived(+(totalCommunityCredits * creditToKwh).toFixed(0));
+	const householdsSupported = $derived($communityMembers.length);
+	const carbonReductionTons = $derived(+((renewableKwhProduced * 0.71) / 1000).toFixed(2));
+
+	// Credit distribution across the pool's contributors
+	const distribution = $derived(
+		$sellers.map((seller) => ({
+			label: seller.name.split(' ')[0],
+			value: +seller.credits.toFixed(0)
+		}))
+	);
+
+	// Consumer-type mix across community members, for the donut
+	const consumerTypes = $derived.by(() => {
+		const counts = new Map();
+		for (const user of $communityMembers) {
+			counts.set(user.type, (counts.get(user.type) ?? 0) + 1);
+		}
+		return [...counts.entries()].map(([type, value]) => ({
+			label: typeLabels[type] ?? 'Household',
+			value,
+			color: typeColors[type] ?? 'var(--color-brass)'
+		}));
+	});
 </script>
 
 <section class="space-y-6">
@@ -84,6 +127,36 @@
 			barangays, small businesses, and boarding houses — and the {$sellers.length}
 			contributors feeding the Community Energy Pool, simulating the community-wide view of the network.
 		</p>
+	</div>
+
+	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		<StatTile
+			label="Credits Shared"
+			value={totalTradedCredits.toFixed(0)}
+			unit="credits"
+			icon={Share2}
+			accent="var(--color-brass)"
+		/>
+		<StatTile
+			label="Renewable Energy Produced"
+			value={renewableKwhProduced}
+			unit="kWh"
+			icon={Sun}
+			accent="var(--color-purple-accent)"
+		/>
+		<StatTile
+			label="Households Supported"
+			value={householdsSupported}
+			icon={Home}
+			accent="var(--color-purple-accent)"
+		/>
+		<StatTile
+			label="Carbon Reduction"
+			value={carbonReductionTons}
+			unit="tons"
+			icon={Leaf}
+			accent="var(--color-brass)"
+		/>
 	</div>
 
 	<div class="ledger-strip">
@@ -114,6 +187,20 @@
 			progress={renewableUtilizationRate}
 			subtitle="Share of circulating credits already traded"
 		/>
+	</div>
+
+	<div class="grid gap-4 lg:grid-cols-2">
+		<div class="card-surface p-5">
+			<div class="mb-4 flex items-center justify-between">
+				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Credit Distribution</h2>
+				<span class="text-xs text-[var(--color-ink-soft)]">Credits available per contributor</span>
+			</div>
+			<MiniBarChart data={distribution} caption="Credits available per pool contributor" />
+		</div>
+		<div class="card-surface p-5">
+			<h2 class="mb-4 text-lg font-semibold text-[var(--color-ink)]">Consumer Types</h2>
+			<DonutChart segments={consumerTypes} caption="Community members by consumer type" />
+		</div>
 	</div>
 
 	<div class="grid gap-4 lg:grid-cols-[0.9fr,1.1fr]">

@@ -4,6 +4,18 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			// Apply the stored theme before first paint to avoid a light/dark flash.
+			try {
+				var stored = sessionStorage.getItem('solarlink:theme');
+				var value = stored
+					? JSON.parse(stored)
+					: window.matchMedia('(prefers-color-scheme: dark)').matches
+						? 'dark'
+						: 'light';
+				document.documentElement.dataset.theme = value;
+			} catch (e) {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

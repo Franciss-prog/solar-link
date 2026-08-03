@@ -44,10 +44,19 @@
 		($transactions as Transaction[]).filter((tx) => tx.receiver === user?.name).slice(0, 8)
 	);
 
+	type PurchaseResult = {
+		credits: number;
+		recipient: string;
+		source: string;
+		method: string;
+		energyKwh: number;
+		hash: string;
+	};
+
 	let modalOpen = $state(false);
 	let selectedSeller = $state<Seller | null>(null);
 	let quantity = $state(1);
-	let successMessage = $state('');
+	let purchaseResult = $state<PurchaseResult | null>(null);
 	let errorMessage = $state('');
 	let paymentMethod = $state<PaymentMethod>('coins');
 	let dialogEl = $state<HTMLDivElement | null>(null);
@@ -115,11 +124,18 @@
 		}
 	});
 
+	function makeHash() {
+		const hex = '0123456789ABCDEF';
+		const pick = (n: number) =>
+			Array.from({ length: n }, () => hex[Math.floor(Math.random() * 16)]).join('');
+		return `0x${pick(8)}...${pick(4)}`;
+	}
+
 	function confirmBuy() {
 		if (!selectedSeller || !user) return;
 		if (quantity > maxCreditsBySolar) {
 			errorMessage = `Purchase limit reached. You can only buy up to ${maxCreditsBySolar} credits with the current solar energy.`;
-			successMessage = '';
+			purchaseResult = null;
 			return;
 		}
 
@@ -129,15 +145,24 @@
 
 		if (!result.ok) {
 			errorMessage = result.reason ?? 'Purchase could not be completed.';
-			successMessage = '';
+			purchaseResult = null;
 			return;
 		}
 
 		errorMessage = '';
-		successMessage = `Success: ${user.name} bought +${quantity} credits using ${methodLabel} (simulation only). Suggested energy top-up: ${suggestedEnergyKwh.toFixed(1)} kWh.`;
-		if (result.ok) {
-			closeModal();
-		}
+		purchaseResult = {
+			credits: quantity,
+			recipient: user.name,
+			source: selectedSeller.name,
+			method: methodLabel,
+			energyKwh: suggestedEnergyKwh,
+			hash: makeHash()
+		};
+		closeModal();
+	}
+
+	function dismissResult() {
+		purchaseResult = null;
 	}
 </script>
 
@@ -190,16 +215,54 @@
 			</div>
 		</div>
 
-		{#if successMessage}
-			<p
-				class="flex items-center gap-2 rounded-lg border border-transparent bg-[var(--color-brass)] px-4 py-2 text-sm font-medium text-[var(--color-cover-deep)]"
-			>
-				<span
-					class="seal h-5 w-5 shrink-0 bg-[var(--color-cover-deep)] text-[0.6rem] text-[var(--color-brass)]"
-					>✓</span
+		{#if purchaseResult}
+			<div class="card-surface p-6 text-center">
+				<span class="seal mx-auto flex h-14 w-14 items-center justify-center text-2xl">✓</span>
+				<h2 class="mt-4 text-xl font-bold text-[var(--color-ink)]">Transaction Completed!</h2>
+				<p class="mt-1 text-sm text-[var(--color-ink-soft)]">
+					<span class="ledger-font font-semibold text-[var(--color-ink)]"
+						>{purchaseResult.credits} energy credit{purchaseResult.credits === 1 ? '' : 's'}</span
+					>
+					transferred to
+					<span class="font-semibold text-[var(--color-ink)]">{purchaseResult.recipient}</span>
+					from {purchaseResult.source} via {purchaseResult.method}.
+				</p>
+
+				<div
+					class="mx-auto mt-4 max-w-sm space-y-2 rounded-lg border border-[var(--color-rule)] bg-[var(--color-page-muted)] p-3 text-left text-sm"
 				>
-				{successMessage}
-			</p>
+					<div class="flex items-center justify-between">
+						<span class="text-[var(--color-ink-soft)]">Transaction hash</span>
+						<span class="mono-font text-[var(--color-purple-accent)]">{purchaseResult.hash}</span>
+					</div>
+					<div class="flex items-center justify-between">
+						<span class="text-[var(--color-ink-soft)]">Energy top-up</span>
+						<span class="ledger-font font-semibold text-[var(--color-ink)]"
+							>{purchaseResult.energyKwh.toFixed(1)} kWh</span
+						>
+					</div>
+				</div>
+
+				<p class="mt-3 text-xs text-[var(--color-ink-soft)]">
+					Blockchain verified — credits added to the wallet (simulation only).
+				</p>
+
+				<div class="mx-auto mt-5 flex max-w-sm gap-3">
+					<a
+						href="/ledger"
+						class="flex w-full items-center justify-center gap-1.5 rounded-md bg-[var(--color-brass)] px-4 py-2 text-sm font-semibold text-[var(--color-cover-deep)] transition hover:bg-[var(--color-brass-bright)]"
+					>
+						View Ledger
+					</a>
+					<button
+						type="button"
+						onclick={dismissResult}
+						class="w-full rounded-md border border-[var(--color-rule)] px-4 py-2 text-sm text-[var(--color-ink)]"
+					>
+						Return
+					</button>
+				</div>
+			</div>
 		{/if}
 
 		{#if errorMessage}
@@ -257,12 +320,24 @@
 				onkeydown={trapFocus}
 			>
 				<h2 id="buy-modal-title" class="text-xl font-bold text-[var(--color-ink)]">
-					Confirm Credit Purchase
+					Transfer Credits
 				</h2>
-				<p class="mt-2 text-sm text-[var(--color-ink-soft)]">
-					{user.name} buys credits from the
-					<span class="font-semibold text-[var(--color-ink)]">{selectedSeller.name}</span>.
-				</p>
+
+				<div
+					class="mt-4 rounded-lg border border-[var(--color-rule)] bg-[var(--color-page-muted)] p-3"
+				>
+					<div class="flex items-center justify-between">
+						<span class="text-xs text-[var(--color-ink-soft)]">Recipient</span>
+						<span
+							class="rounded-full border border-[var(--color-rule)] bg-[var(--color-page)] px-2 py-0.5 text-[0.65rem] text-[var(--color-ink-soft)]"
+							>{typeLabels[user.type] ?? 'Household'}</span
+						>
+					</div>
+					<p class="text-sm font-semibold text-[var(--color-ink)]">{user.name}</p>
+					<p class="mt-1 text-xs text-[var(--color-ink-soft)]">
+						Source: <span class="text-[var(--color-ink)]">{selectedSeller.name}</span>
+					</p>
+				</div>
 
 				<label class="mt-4 block text-sm">
 					<span class="mb-1 block text-[var(--color-ink-soft)]">Credits to buy</span>
@@ -298,11 +373,29 @@
 					</p>
 				</label>
 
-				<p class="mt-3 text-sm text-[var(--color-ink-soft)]">
-					Estimated total: <span class="ledger-font font-semibold text-[var(--color-ink)]"
-						>{formatPhp(quantity * selectedSeller.price)}</span
-					>
-				</p>
+				<div class="mt-4 space-y-1.5 text-sm">
+					<div class="flex items-center justify-between">
+						<span class="text-[var(--color-ink-soft)]">Credits</span>
+						<span class="ledger-font font-semibold text-[var(--color-ink)]">{quantity}</span>
+					</div>
+					<div class="flex items-center justify-between">
+						<span class="text-[var(--color-ink-soft)]">Fee</span>
+						<span class="ledger-font font-semibold text-[var(--color-ink)]">0 credits</span>
+					</div>
+					<div class="flex items-center justify-between border-t border-[var(--color-rule)] pt-1.5">
+						<span class="text-[var(--color-ink-soft)]">Estimated total</span>
+						<span class="ledger-font font-semibold text-[var(--color-ink)]"
+							>{formatPhp(quantity * selectedSeller.price)}</span
+						>
+					</div>
+					<div class="flex items-center justify-between">
+						<span class="text-[var(--color-ink-soft)]">Blockchain status</span>
+						<span
+							class="rounded-full border border-[rgba(121,81,216,0.4)] bg-[rgba(121,81,216,0.08)] px-2 py-0.5 text-xs font-semibold text-[var(--color-purple-accent)]"
+							>Pending</span
+						>
+					</div>
+				</div>
 
 				<div
 					class="mt-4 rounded-lg border border-[var(--color-rule)] bg-[var(--color-page-muted)] px-3 py-3 text-sm"
@@ -327,7 +420,7 @@
 						class="w-full rounded-md bg-[var(--color-brass)] px-4 py-2 text-sm font-semibold text-[var(--color-cover-deep)] hover:bg-[var(--color-brass-bright)]"
 						onclick={confirmBuy}
 					>
-						Confirm Buy
+						Confirm Transfer
 					</button>
 				</div>
 			</div>
