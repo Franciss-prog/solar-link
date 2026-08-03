@@ -1,6 +1,8 @@
 // @ts-nocheck
 import { get, writable } from 'svelte/store';
 import { initialSellers, seedTransactions } from '$data/mockTransactions';
+import { sampleUsers } from '$data/mockUsers';
+import { hashBlockContent } from '$data/mockLedger';
 
 const storage = {
 	read(key, fallback) {
@@ -37,12 +39,19 @@ export const walletCredits = createSessionStore('solarlink:walletCredits', 11);
 export const sellers = createSessionStore('solarlink:sellers', initialSellers);
 export const transactions = createSessionStore('solarlink:transactions', seedTransactions);
 export const reservedCredits = createSessionStore('solarlink:reservedCredits', 0);
+export const communityMembers = createSessionStore(
+	'solarlink:communityMembers',
+	sampleUsers.map((user) => ({ ...user }))
+);
+export const shareBlocks = createSessionStore('solarlink:shareBlocks', []);
 
 export function initializeSimulationStores() {
 	walletCredits.initialize();
 	sellers.initialize();
 	transactions.initialize();
 	reservedCredits.initialize();
+	communityMembers.initialize();
+	shareBlocks.initialize();
 }
 
 /**
@@ -98,6 +107,14 @@ function executeCreditPurchase(sellerId, quantity, receiverName) {
 	const receiver = receiverName?.trim() || 'You';
 	if (receiver === 'You') {
 		walletCredits.update((credits) => +(credits + amount).toFixed(1));
+	} else {
+		communityMembers.update((members) =>
+			members.map((member) =>
+				member.name === receiver
+					? { ...member, walletCredits: +(member.walletCredits + amount).toFixed(1) }
+					: member
+			)
+		);
 	}
 
 	const newTransaction = {
@@ -126,4 +143,84 @@ export function buyCredits(sellerId, quantity) {
 
 export function buyCreditsForMember(sellerId, quantity, buyerName) {
 	return executeCreditPurchase(sellerId, quantity, buyerName);
+}
+
+/**
+ * Peer-to-peer credit share between two community members. Moves the
+ * amount directly between wallets (no pool involved) and mints a
+ * content-hashed block so the transfer can be verified on the ledger.
+ */
+export function shareCredits(fromSlug, toSlug, amount) {
+	const value = +Number(amount).toFixed(1);
+	if (!Number.isFinite(value) || value <= 0) {
+		return { ok: false, reason: 'Share amount must be greater than zero.' };
+	}
+	if (fromSlug === toSlug) {
+		return { ok: false, reason: 'Pick two different community members.' };
+	}
+
+	let sender;
+	let receiver;
+
+	communityMembers.update((members) => {
+		sender = members.find((member) => member.slug === fromSlug) ?? null;
+		receiver = members.find((member) => member.slug === toSlug) ?? null;
+
+		if (!sender || !receiver || sender.walletCredits < value) {
+			return members;
+		}
+
+		return members.map((member) => {
+			if (member.slug === sender.slug) {
+				return { ...member, walletCredits: +(member.walletCredits - value).toFixed(1) };
+			}
+			if (member.slug === receiver.slug) {
+				return { ...member, walletCredits: +(member.walletCredits + value).toFixed(1) };
+			}
+			return member;
+		});
+	});
+
+	if (!sender || !receiver) {
+		return { ok: false, reason: 'Could not find one of the selected community members.' };
+	}
+	if (sender.walletCredits < value) {
+		return {
+			ok: false,
+			reason: `${sender.name} does not have enough credits to share that amount.`
+		};
+	}
+
+	const timestamp = new Date().toLocaleString('en-GB', {
+		year: 'numeric',
+		month: '2-digit',
+		day: '2-digit',
+		hour: '2-digit',
+		minute: '2-digit'
+	});
+
+	const block = {
+		id: `share-${Math.floor(Math.random() * 1_000_000)}`,
+		timestamp,
+		sender: sender.name,
+		receiver: receiver.name,
+		credits: value
+	};
+	block.hash = hashBlockContent(block);
+
+	shareBlocks.update((blocks) => [block, ...blocks]);
+	transactions.update((history) => [
+		{
+			id: block.id,
+			timestamp,
+			type: 'SHARE',
+			sender: sender.name,
+			receiver: receiver.name,
+			credits: value,
+			pricePerCredit: 0
+		},
+		...history
+	]);
+
+	return { ok: true, block };
 }

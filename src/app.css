@@ -183,6 +183,28 @@ body {
 	}
 }
 
+.mobile-outer {
+	background: var(--color-page-muted);
+}
+
+.mobile-frame {
+	background: var(--color-page);
+}
+
+.mobile-bottom-nav {
+	background: var(--color-page);
+	border-top: 1px solid var(--color-rule);
+}
+
+.mobile-sidebar {
+	background: var(--color-page);
+	border-right: 1px solid var(--color-rule);
+}
+
+.brand-panel {
+	background: linear-gradient(160deg, var(--color-purple-accent) 0%, var(--color-cover-deep) 100%);
+}
+
 .live-dot {
 	display: inline-block;
 	width: 0.55rem;

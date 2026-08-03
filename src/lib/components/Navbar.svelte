@@ -5,10 +5,10 @@
 	import logo from '$lib/assets/logo.png';
 
 	const navItems = [
-		{ href: '/', label: 'Dashboard' },
 		{ href: '/simulation', label: 'Simulation' },
 		{ href: '/forecast', label: 'Forecast' },
 		{ href: '/community', label: 'Community' },
+		{ href: '/share', label: 'Share' },
 		{ href: '/users', label: 'Users' },
 		{ href: '/ledger', label: 'Ledger' },
 		{ href: '/contracts', label: 'Contracts' }

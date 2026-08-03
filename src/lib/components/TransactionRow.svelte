@@ -11,9 +11,9 @@
 	</div>
 	<div class="text-right">
 		<p
-			class={`ledger-font text-sm font-semibold ${tx.type === 'BUY' ? 'text-[var(--color-purple-accent)]' : 'text-[var(--color-brass)]'}`}
+			class={`ledger-font text-sm font-semibold ${tx.type === 'BUY' || tx.type === 'SHARE' ? 'text-[var(--color-purple-accent)]' : 'text-[var(--color-brass)]'}`}
 		>
-			{tx.type === 'BUY' ? '+' : '-'}{tx.credits} credits
+			{tx.type === 'BUY' || tx.type === 'SHARE' ? '+' : '-'}{tx.credits} credits
 		</p>
 		<p class="text-xs text-[var(--color-ink-soft)]">{tx.type}</p>
 	</div>

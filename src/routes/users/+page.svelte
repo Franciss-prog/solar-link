@@ -1,5 +1,5 @@
 <script>
-	import { sampleUsers } from '$data/mockUsers';
+	import { communityMembers } from '$stores/simulation';
 
 	/** @type {Record<string, string>} */
 	const typeLabels = {
@@ -23,7 +23,7 @@
 	</div>
 
 	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-		{#each sampleUsers as user (user.slug)}
+		{#each $communityMembers as user (user.slug)}
 			<a
 				href={`/users/${user.slug}`}
 				class="card-surface block p-5 transition hover:-translate-y-0.5 hover:border-[var(--color-brass)]"

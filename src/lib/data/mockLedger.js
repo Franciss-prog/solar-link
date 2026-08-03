@@ -29,6 +29,47 @@ export function fakeHash() {
 	).join('');
 }
 
+/**
+ * @param {string} str
+ * @param {number} seed
+ */
+function djb2(str, seed) {
+	let hash = seed;
+	for (let i = 0; i < str.length; i++) {
+		hash = (hash * 33) ^ str.charCodeAt(i);
+		hash = hash >>> 0;
+	}
+	return hash >>> 0;
+}
+
+/**
+ * Deterministic hash over a block's core fields — unlike fakeHash (pure
+ * randomness, for the animated demo chain), this lets a share block's
+ * integrity actually be recomputed and checked against its stored hash.
+ * @param {{ sender: string, receiver: string, credits: number, timestamp: string }} block
+ */
+export function hashBlockContent(block) {
+	const input = `${block.sender}|${block.receiver}|${block.credits}|${block.timestamp}`;
+	const seeds = [5381, 52711, 33179, 104729, 7919];
+	return seeds
+		.map((seed) =>
+			djb2(input + seed, seed)
+				.toString(16)
+				.padStart(8, '0')
+		)
+		.join('')
+		.slice(0, 40);
+}
+
+/**
+ * Recomputes a share block's content hash and compares it to the stored
+ * hash — the "verify on chain" check for credit-share blocks.
+ * @param {{ sender: string, receiver: string, credits: number, timestamp: string, hash: string }} block
+ */
+export function verifyBlock(block) {
+	return hashBlockContent(block) === block.hash;
+}
+
 /** @param {number} minutesAgo */
 function timestampMinutesAgo(minutesAgo) {
 	return new Date(Date.now() - minutesAgo * 60_000).toLocaleTimeString();

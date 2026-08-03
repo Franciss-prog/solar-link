@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { getUserBySlug } from '$data/mockUsers';
 	import { formatPhp } from '$lib/utils/currency';
 	import CreditListing from '$components/CreditListing.svelte';
 	import TransactionRow from '$components/TransactionRow.svelte';
-	import { buyCreditsForMember, sellers, transactions } from '$stores/simulation';
+	import { buyCreditsForMember, communityMembers, sellers, transactions } from '$stores/simulation';
 
 	type Seller = {
 		id: string;
@@ -18,6 +17,8 @@
 		id: string;
 		receiver: string;
 	};
+
+	type Member = { slug: string; name: string; area: string; type: string; walletCredits: number };
 
 	type PaymentMethod = 'coins' | 'gcash' | 'eth';
 	const creditToKwh = 0.85;
@@ -36,7 +37,9 @@
 		{ value: 'eth', label: 'ETH', hint: 'Simulation only' }
 	];
 
-	const user = $derived(getUserBySlug(page.params.slug ?? ''));
+	const user = $derived(
+		($communityMembers as Member[]).find((member) => member.slug === page.params.slug) ?? null
+	);
 	const recentUserTransactions = $derived(
 		($transactions as Transaction[]).filter((tx) => tx.receiver === user?.name).slice(0, 8)
 	);
@@ -163,12 +166,26 @@
 						Buying credits from the Community Energy Pool as a neighborhood user.
 					</p>
 				</div>
-				<div class="cover-chip px-4 py-3 text-right">
-					<p class="text-xs text-[var(--color-cream-muted)]">Area</p>
-					<p class="text-sm font-semibold text-[var(--color-cream-text)]">{user.area}</p>
-					<p class="mt-1 text-xs text-[var(--color-brass)]">
-						{typeLabels[user.type] ?? 'Household'}
-					</p>
+				<div class="flex items-start gap-3">
+					<div class="cover-chip px-4 py-3 text-right">
+						<p class="text-xs text-[var(--color-cream-muted)]">Wallet</p>
+						<p class="ledger-font text-sm font-semibold text-[var(--color-brass)]">
+							{user.walletCredits.toFixed(1)} credits
+						</p>
+						<a
+							href={`/share?from=${user.slug}`}
+							class="mt-1 inline-block text-xs font-semibold text-[var(--color-purple-accent-light)] hover:underline"
+						>
+							Share credits →
+						</a>
+					</div>
+					<div class="cover-chip px-4 py-3 text-right">
+						<p class="text-xs text-[var(--color-cream-muted)]">Area</p>
+						<p class="text-sm font-semibold text-[var(--color-cream-text)]">{user.area}</p>
+						<p class="mt-1 text-xs text-[var(--color-brass)]">
+							{typeLabels[user.type] ?? 'Household'}
+						</p>
+					</div>
 				</div>
 			</div>
 		</div>

@@ -5,9 +5,8 @@
 	import RefreshCw from 'lucide-svelte/icons/refresh-cw';
 	import EnergyCard from '$components/EnergyCard.svelte';
 	import { formatPhp } from '$lib/utils/currency';
-	import { sampleUsers } from '$data/mockUsers';
 	import { generateCommunityInsights } from '$data/mockInsights';
-	import { sellers, transactions } from '$stores/simulation';
+	import { communityMembers, sellers, transactions } from '$stores/simulation';
 
 	const typeLabels = {
 		household: 'Household',
@@ -17,7 +16,9 @@
 		boarding_house: 'Boarding House'
 	};
 
-	const totalUserCredits = $derived(sampleUsers.reduce((sum, user) => sum + user.walletCredits, 0));
+	const totalUserCredits = $derived(
+		$communityMembers.reduce((sum, user) => sum + user.walletCredits, 0)
+	);
 	const totalSellerCredits = $derived($sellers.reduce((sum, seller) => sum + seller.credits, 0));
 	const totalCommunityCredits = $derived(totalUserCredits + totalSellerCredits);
 	const circulationProgress = $derived(Math.min(100, (totalCommunityCredits / 200) * 100));
@@ -35,7 +36,9 @@
 			: 0
 	);
 
-	const leaderboard = $derived([...sampleUsers].sort((a, b) => b.walletCredits - a.walletCredits));
+	const leaderboard = $derived(
+		[...$communityMembers].sort((a, b) => b.walletCredits - a.walletCredits)
+	);
 	const topContributor = $derived(leaderboard[0] ?? null);
 
 	const mostActiveUser = $derived.by(() => {
@@ -77,7 +80,7 @@
 		<p class="text-sm text-[var(--color-cream-muted)]">Community Cooperative Overview</p>
 		<h1 class="ledger-font mt-2 text-3xl font-semibold sm:text-4xl">Community Analytics</h1>
 		<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
-			Aggregated stats across all {sampleUsers.length} sample community members — households, schools,
+			Aggregated stats across all {$communityMembers.length} sample community members — households, schools,
 			barangays, small businesses, and boarding houses — and the {$sellers.length}
 			contributors feeding the Community Energy Pool, simulating the community-wide view of the network.
 		</p>
