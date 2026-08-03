@@ -248,9 +248,7 @@
 	<div class="hero-band p-6">
 		<div class="flex flex-wrap items-center justify-between gap-4">
 			<div>
-				<h1 class="ledger-font text-3xl font-semibold sm:text-4xl">
-					Community Energy Pool Simulation
-				</h1>
+				<h1 class="text-hero">Community Energy Pool Simulation</h1>
 				<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
 					Live model of how households draw shared credits from the Community Energy Pool, fed by
 					multiple local contributors.
@@ -370,7 +368,7 @@
 
 		<div class="space-y-4">
 			<div class="card-surface p-5">
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Demand Snapshot</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">Demand Snapshot</h2>
 				<div class="mt-4 grid grid-cols-2 gap-3 text-sm">
 					<div
 						class="rounded-lg border border-[var(--color-rule)] bg-[var(--color-page-muted)] p-3"
@@ -410,9 +408,7 @@
 			</div>
 
 			<div class="card-surface p-5">
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">
-					Demo: Buy Energy as a Listed User
-				</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">Demo: Buy Energy as a Listed User</h2>
 				<p class="mt-2 text-sm text-[var(--color-ink-soft)]">
 					Use one of the listed mock users to simulate a purchase from the Community Energy Pool.
 				</p>
@@ -506,7 +502,7 @@
 			</div>
 
 			<div class="card-surface p-5">
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Wallet Coverage</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">Wallet Coverage</h2>
 				<p class="mt-2 text-sm text-[var(--color-ink-soft)]">
 					How much of this cycle's demand your current credits can support.
 				</p>
@@ -534,7 +530,7 @@
 			</div>
 
 			<div class="card-surface p-5">
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Recent Demo Purchases</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">Recent Demo Purchases</h2>
 				<div class="mt-3 space-y-2">
 					{#if latestBuys.length === 0}
 						<p class="text-sm text-[var(--color-ink-soft)]">No purchases yet.</p>

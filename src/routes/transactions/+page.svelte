@@ -34,7 +34,7 @@
 
 <section class="space-y-6">
 	<div class="hero-band p-6">
-		<h1 class="ledger-font text-3xl font-semibold sm:text-4xl">Transaction History</h1>
+		<h1 class="text-hero">Transaction History</h1>
 		<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
 			Every credit exchange recorded this session across the Community Energy Pool.
 		</p>

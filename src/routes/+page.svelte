@@ -113,9 +113,7 @@
 				<p class="text-xs tracking-wider text-[var(--color-brass)] uppercase">
 					SDG 7: Affordable & Clean Energy
 				</p>
-				<h1 class="ledger-font mt-2 text-3xl font-semibold sm:text-4xl">
-					Community Energy Dashboard
-				</h1>
+				<h1 class="text-hero mt-2">Community Energy Dashboard</h1>
 				<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
 					Real-time neighborhood simulation for renewable credit exchange through the Community
 					Energy Pool.
@@ -198,7 +196,7 @@
 	<div class="grid gap-4 lg:grid-cols-[1.2fr,0.8fr]">
 		<div class="card-surface p-5">
 			<div class="mb-3 flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Community Transaction Feed</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">Community Transaction Feed</h2>
 			</div>
 			<div>
 				{#each dashboardTransactions as tx (tx.id)}
@@ -208,7 +206,7 @@
 		</div>
 
 		<div class="card-surface p-5">
-			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Pool Status</h2>
+			<h2 class="text-card-title text-[var(--color-ink)]">Pool Status</h2>
 			<p class="mt-2 text-sm text-[var(--color-ink-soft)]">
 				The dashboard is centered on the Community Energy Pool, so this view stays user-neutral.
 			</p>
@@ -227,7 +225,7 @@
 		<div class="card-surface p-5">
 			<div class="mb-3 flex items-center gap-2">
 				<Gauge size={18} class="text-[var(--color-brass)]" />
-				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Community Demand</h2>
+				<h2 class="text-card-title text-[var(--color-ink)]">Community Demand</h2>
 			</div>
 			<div class="flex items-center justify-between">
 				<p class="text-sm text-[var(--color-ink-soft)]">Right now ({demandLevel.hourLabel})</p>
@@ -262,7 +260,7 @@
 			<div class="mb-3 flex items-center justify-between">
 				<div class="flex items-center gap-2">
 					<Lightbulb size={18} class="text-[var(--color-brass)]" />
-					<h2 class="text-lg font-semibold text-[var(--color-ink)]">AI Recommendation</h2>
+					<h2 class="text-card-title text-[var(--color-ink)]">AI Recommendation</h2>
 				</div>
 				<span
 					class="rounded-full border border-[var(--color-rule)] px-2 py-0.5 text-xs tracking-wider text-[var(--color-ink-soft)] uppercase"
@@ -323,7 +321,7 @@
 
 	<div class="card-surface p-5">
 		<div class="mb-3 flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
-			<h2 class="text-lg font-semibold text-[var(--color-ink)]">Energy Insights</h2>
+			<h2 class="text-card-title text-[var(--color-ink)]">Energy Insights</h2>
 			<span
 				class="rounded-full border border-[var(--color-rule)] px-2 py-0.5 text-xs tracking-wider text-[var(--color-ink-soft)] uppercase"
 				>AI Simulated</span

@@ -1,4 +1,5 @@
 <script>
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import LayoutDashboard from 'lucide-svelte/icons/layout-dashboard';
 	import Network from 'lucide-svelte/icons/network';
@@ -36,6 +37,20 @@
 
 	let mobileOpen = $state(false);
 
+	// The collapse-to-rail feature is desktop-only. Below the lg breakpoint the
+	// sidebar is an off-canvas drawer that must always render fully expanded, so
+	// the persisted `navCollapsed` preference only takes effect on wide screens.
+	let isDesktop = $state(false);
+	const collapsed = $derived(isDesktop && $navCollapsed);
+
+	onMount(() => {
+		const mq = window.matchMedia('(min-width: 1024px)');
+		const sync = () => (isDesktop = mq.matches);
+		sync();
+		mq.addEventListener('change', sync);
+		return () => mq.removeEventListener('change', sync);
+	});
+
 	const isActive = (/** @type {string} */ href) =>
 		page.url.pathname === href || (href !== '/' && page.url.pathname.startsWith(href + '/'));
 
@@ -66,11 +81,11 @@
 	<button class="scrim" aria-label="Close navigation" onclick={closeMobile}></button>
 {/if}
 
-<aside class="sidebar" class:collapsed={$navCollapsed} class:open={mobileOpen} aria-label="Primary">
+<aside class="sidebar" class:collapsed class:open={mobileOpen} aria-label="Primary">
 	<div class="rail-head">
 		<a href="/" class="brand" onclick={closeMobile} title="SolarLink">
 			<img src={logo} alt="" class="brand-mark" />
-			{#if !$navCollapsed}
+			{#if !collapsed}
 				<span class="brand-text">
 					<span class="brand-name">SolarLink</span>
 					<span class="brand-sub">Community Credit Network</span>
@@ -91,12 +106,12 @@
 				class="nav-item"
 				class:active
 				aria-current={active ? 'page' : undefined}
-				title={$navCollapsed ? item.label : undefined}
+				title={collapsed ? item.label : undefined}
 				onclick={closeMobile}
 			>
 				<span class="nav-ribbon" aria-hidden="true"></span>
 				<Icon size={20} />
-				{#if !$navCollapsed}<span class="nav-label">{item.label}</span>{/if}
+				{#if !collapsed}<span class="nav-label">{item.label}</span>{/if}
 			</a>
 		{/each}
 	</nav>
@@ -105,15 +120,15 @@
 		<button
 			class="foot-btn"
 			onclick={toggleTheme}
-			title={$navCollapsed ? ($theme === 'dark' ? 'Light mode' : 'Dark mode') : undefined}
+			title={collapsed ? ($theme === 'dark' ? 'Light mode' : 'Dark mode') : undefined}
 		>
 			{#if $theme === 'dark'}<Sun size={20} />{:else}<Moon size={20} />{/if}
-			{#if !$navCollapsed}<span class="foot-label"
+			{#if !collapsed}<span class="foot-label"
 					>{$theme === 'dark' ? 'Light mode' : 'Dark mode'}</span
 				>{/if}
 		</button>
 
-		{#if $navCollapsed}
+		{#if collapsed}
 			<div class="wallet-token" title={`${$walletCredits.toFixed(1)} credits`}>
 				<Zap size={16} />
 				<span class="ledger-font">{$walletCredits.toFixed(1)}</span>
@@ -136,20 +151,20 @@
 			class="nav-item"
 			class:active={isActive('/profile')}
 			aria-current={isActive('/profile') ? 'page' : undefined}
-			title={$navCollapsed ? 'Profile' : undefined}
+			title={collapsed ? 'Profile' : undefined}
 			onclick={closeMobile}
 		>
 			<span class="nav-ribbon" aria-hidden="true"></span>
 			<UserRound size={20} />
-			{#if !$navCollapsed}<span class="nav-label">Profile</span>{/if}
+			{#if !collapsed}<span class="nav-label">Profile</span>{/if}
 		</a>
 
 		<button
 			class="collapse-btn"
 			onclick={toggleNav}
-			aria-label={$navCollapsed ? 'Expand navigation' : 'Collapse navigation'}
+			aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
 		>
-			{#if $navCollapsed}
+			{#if collapsed}
 				<PanelLeftOpen size={18} />
 			{:else}
 				<PanelLeftClose size={18} />
@@ -439,6 +454,11 @@
 		flex: none;
 	}
 
+	/* Collapse-to-rail is a desktop affordance; the mobile drawer is always full. */
+	.collapse-btn {
+		display: none;
+	}
+
 	.nav-item:focus-visible,
 	.foot-btn:focus-visible,
 	.collapse-btn:focus-visible,
@@ -454,6 +474,10 @@
 		.scrim,
 		.mobile-close {
 			display: none;
+		}
+
+		.collapse-btn {
+			display: flex;
 		}
 
 		.sidebar {

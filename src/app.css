@@ -3,6 +3,12 @@
 @plugin '@tailwindcss/typography';
 
 :root {
+	/* Type families — Space Grotesk for display headings, Inter for all UI /
+	   body / value numbers, Fragment Mono kept for hashes, IDs and raw timestamps. */
+	--font-display: 'Space Grotesk', 'Public Sans', system-ui, sans-serif;
+	--font-ui: 'Inter', system-ui, sans-serif;
+	--font-mono: 'Fragment Mono', ui-monospace, monospace;
+
 	/* Cover: cloth-bound chrome (nav, hero bands, footer) — the logo's deep purple */
 	--color-cover-deep: #170a38;
 	--color-cover: #2a0c6d;
@@ -100,8 +106,45 @@ body {
 	min-height: 100%;
 	background: var(--color-cover-deep);
 	color: var(--color-cream-text);
-	font-family: 'Public Sans', system-ui, sans-serif;
+	font-family: var(--font-ui);
 	font-feature-settings: 'tnum' 1;
+}
+
+/* Headings render in the display face; size + weight come from the role
+   classes below or from the utility classes each heading carries. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-display);
+	letter-spacing: -0.02em;
+}
+
+/* Type roles (see DESIGN.md typography scale). */
+.text-hero {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: clamp(3.25rem, 5vw, 4.5rem); /* 52 → 72px */
+	line-height: 1.02;
+	letter-spacing: -0.03em;
+}
+
+.text-section {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: clamp(2rem, 3.2vw, 3rem); /* 32 → 48px */
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+}
+
+.text-card-title {
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 1.375rem; /* 22px */
+	line-height: 1.25;
+	letter-spacing: -0.01em;
 }
 
 @keyframes pulse-soft {
@@ -150,13 +193,16 @@ body {
 	flex-direction: column;
 }
 
+/* Value numbers (credits, peso, block indices) — Inter with tabular figures
+   so columns of digits stay aligned. */
 .ledger-font {
-	font-family: 'Source Serif 4', Georgia, serif;
+	font-family: var(--font-ui);
 	font-variant-numeric: tabular-nums;
+	font-weight: 600;
 }
 
 .mono-font {
-	font-family: 'Fragment Mono', ui-monospace, monospace;
+	font-family: var(--font-mono);
 }
 
 .card-surface {

@@ -18,12 +18,16 @@ colors:
   purple-accent-light: '#916DE1'
   danger: '#B3261E'
 typography:
+  display:
+    fontFamily: 'Space Grotesk, Public Sans, system-ui, sans-serif'
+    fontWeight: 700
   ui:
-    fontFamily: 'Public Sans, system-ui, sans-serif'
-    fontWeight: 500
+    fontFamily: 'Inter, system-ui, sans-serif'
+    fontWeight: 400
   ledger:
-    fontFamily: 'Source Serif 4, Georgia, serif'
+    fontFamily: 'Inter, system-ui, sans-serif'
     fontFeature: 'tnum'
+    fontWeight: 600
   mono:
     fontFamily: 'Fragment Mono, ui-monospace, monospace'
 rounded:
@@ -61,7 +65,7 @@ Density is real but calm: this is a ledger, not a feed. Numbers are precise and 
 
 - Cloth-cover chrome (the logo's deep purple) wrapping plain, near-white ledger pages — the cover/page split is structural, not decorative.
 - Every accent hue is lifted straight from the SolarLink mark: gold/yellow from the sun, purple from the swoosh. Nothing is invented off-palette.
-- Three-family type system, each with an in-world reason: civic-grade UI sans, ledger-numeral serif, typewriter-mono for hashes and IDs.
+- Three-family type system, each with a distinct role: Space Grotesk for display headings, Inter for all UI/body and tabular value numbers, Fragment Mono (typewriter-mono) for hashes and IDs.
 - One authored motion signature — the ink-stamp impress — used at every real confirmation moment (buy, mine block, contract confirms).
 - Surfaces stay flat and textureless by design — no tiled hairline-gradient patterns (grid, ruled-line, or otherwise); depth comes from a soft paper shadow and a real border, not a repeating decorative background.
 
@@ -104,20 +108,22 @@ A two-register palette: the logo's deep purple for structural chrome, a near-whi
 
 ## Typography
 
-**UI Font:** Public Sans (with system-ui, sans-serif fallback)
-**Ledger/Display Font:** Source Serif 4 (with Georgia, serif fallback)
+**Display Font:** Space Grotesk (with Public Sans, system-ui, sans-serif fallback)
+**UI / Body Font:** Inter (with system-ui, sans-serif fallback)
 **Mono Font:** Fragment Mono (with ui-monospace, monospace fallback)
 
-**Character:** Public Sans carries every label, nav item, button, and paragraph — it's the USWDS civic-service typeface, chosen because this product's register is "cooperative/utility," not "startup." Source Serif 4 is reserved for anything that is, functionally, a number of value — credit totals, peso amounts, block indices — set with tabular oldstyle-adjacent figures, evoking engraved banknote numerals. Fragment Mono renders anything that reads as a typewritten ledger entry: transaction IDs, block hashes, contract IDs, timestamps in the raw ledger view.
+**Character:** Space Grotesk carries the headings — hero titles, section headings, and card titles — a geometric grotesque with a slightly technical cut that reads modern and precise without tipping into "crypto." Inter carries everything else: every label, nav item, button, paragraph, and — with tabular figures — every value number (credit totals, peso amounts, block indices), so a column of digits always aligns. Fragment Mono renders anything that reads as a typewritten ledger entry: transaction IDs, block hashes, contract IDs, timestamps in the raw ledger view. Family tokens live in `app.css` as `--font-display`, `--font-ui`, and `--font-mono`.
 
-### Hierarchy
+### Hierarchy (type scale)
 
-- **Display** (Source Serif 4, 600, clamp(2rem, 4vw, 2.75rem), 1.05): page H1s inside the cover-colored hero band.
-- **Ledger Number** (Source Serif 4, 600, 1.5–2rem, 1, tabular-nums): credit/peso totals, the standout number in any stat.
-- **Title** (Public Sans, 600, 1.125rem, 1.3): section/card headings on page surfaces.
-- **Body** (Public Sans, 400–500, 0.875rem, 1.5): all paragraph and label text; measure capped near 70ch where prose appears.
-- **Label** (Public Sans, 600, 0.75rem, 0.02em tracking, sentence case): form labels, small metadata — never uppercase-tracked as a blanket eyebrow.
-- **Ledger Mono** (Fragment Mono, 400, 0.75rem): hashes, transaction/contract IDs, raw timestamps.
+- **Hero Title** (`.text-hero`, Space Grotesk, 700, clamp(3.25rem→4.5rem / 52–72px), 1.02, -0.03em): page H1s inside the cover-colored hero band.
+- **Section Heading** (`.text-section`, Space Grotesk, 700, clamp(2rem→3rem / 32–48px), 1.08, -0.02em): major standalone section dividers.
+- **Card Title** (`.text-card-title`, Space Grotesk, 600, 1.375rem / 22px, 1.25, -0.01em): section/card headings on page surfaces.
+- **Value Number** (`.ledger-font`, Inter, 600–700, size varies, tabular-nums): credit/peso totals, the standout number in any stat.
+- **Body** (Inter, 400, 1rem / 16px, 1.5): all paragraph and label text; measure capped near 70ch where prose appears.
+- **Small / Label** (Inter, 400–600, 0.875rem / 14px): small metadata and form labels — never uppercase-tracked as a blanket eyebrow.
+- **Button** (Inter, 600, 1rem / 16px): primary and secondary control labels.
+- **Ledger Mono** (`.mono-font`, Fragment Mono, 400, 0.75rem): hashes, transaction/contract IDs, raw timestamps.
 
 ### Named Rules
 
@@ -152,7 +158,7 @@ Corners are gently rounded on page content (`rounded-lg`, ~10px) — passbook pa
 ### Buttons
 
 - **Shape:** `rounded-md` (~6–8px), except the seal-styled confirm buttons which may use `rounded-full`.
-- **Primary:** background `brass` (#FCA921), text `cover-deep` (#170A38), `10px 18px` padding, 600 weight Public Sans.
+- **Primary:** background `brass` (#FCA921), text `cover-deep` (#170A38), `10px 18px` padding, 600 weight Inter, 16px.
 - **Hover/Focus:** background shifts to `brass-bright` (#FBC832); focus ring is a 2px brass ring with cover-deep offset, never a glow.
 - **Secondary/Ghost:** transparent background, `rule`-colored 1px border, `ink` text on page / `cream-muted` text on cover.
 - **Disabled ("Sold Out" etc.):** background `page-muted`, text `ink-soft`, no border emphasis — reads as a closed ledger line, not a greyed-out button.
@@ -171,7 +177,7 @@ Small icon containers (e.g. the icon in each `EnergyCard`) are a bordered square
 
 ### Ledger Rows (transaction rows, ledger table rows)
 
-Ruled rows inside a ledger card: 1px `rule` divider between rows, no per-row background or border-radius. Amount right-aligned in Source Serif 4 tabular numerals; sender→receiver in Public Sans; timestamp in Fragment Mono, small and muted.
+Ruled rows inside a ledger card: 1px `rule` divider between rows, no per-row background or border-radius. Amount right-aligned in Inter tabular numerals; sender→receiver in Inter; timestamp in Fragment Mono, small and muted.
 
 ### The Seal (signature component)
 
@@ -197,7 +203,7 @@ Track in `page-muted` (on page) or `cover-raised` (on cover), fill in `brass` fo
 
 - **Do** derive every accent color from the SolarLink logo (gold/yellow sun, purple swoosh) — never invent an off-palette hue.
 - **Do** keep every page's hero band on `cover` and every content surface on `page` — the two-register split is the whole thesis.
-- **Do** render credit/peso amounts in Source Serif 4 with tabular figures, everywhere they appear.
+- **Do** render credit/peso amounts in Inter with tabular figures (`.ledger-font`), everywhere they appear.
 - **Do** keep page surfaces flat and textureless — plain fill, real border, soft shadow; no repeating decorative background pattern.
 - **Do** reuse the Seal motion only at genuine confirmation moments (purchase success, block mined, contract confirmed/executed) — one signature, not decoration.
 - **Do** keep the "AI Simulated" tracked-uppercase badge as the single reserved eyebrow use.

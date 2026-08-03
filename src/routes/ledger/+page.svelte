@@ -44,7 +44,7 @@
 	<div class="hero-band p-6">
 		<div class="flex flex-wrap items-center justify-between gap-4">
 			<div>
-				<h1 class="ledger-font text-3xl font-semibold sm:text-4xl">Blockchain Ledger View</h1>
+				<h1 class="text-hero">Blockchain Ledger View</h1>
 				<p class="mt-2 text-sm text-[var(--color-cream-muted)]">
 					Tamper-resistant simulation of Community Energy Pool records — shared credit transactions,
 					community allocations, and logged AI recommendations.
