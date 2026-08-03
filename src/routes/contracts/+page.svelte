@@ -1,11 +1,26 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
+	import Check from 'lucide-svelte/icons/check';
 	import { seedContracts } from '$data/mockTransactions';
 
 	let contracts = $state(seedContracts.map((contract) => ({ ...contract })));
 
 	const sealedStatuses = ['Confirmed', 'Executed'];
+
+	// The mockup's "Executing Smart Contract" panel: follow one in-flight
+	// agreement and light up each verification step as its progress climbs.
+	const verificationSteps = [
+		{ label: 'Credit Ownership Verified', threshold: 20 },
+		{ label: 'Sender Verified', threshold: 40 },
+		{ label: 'Receiver Verified', threshold: 60 },
+		{ label: 'Credits Available', threshold: 80 },
+		{ label: 'Contract Executed', threshold: 100 }
+	];
+
+	const activeContract = $derived(
+		contracts.find((contract) => contract.status === 'Pending') ?? contracts[0]
+	);
 
 	function isSealed(status: string) {
 		return sealedStatuses.includes(status);
@@ -89,6 +104,59 @@
 			</article>
 		{/each}
 	</div>
+
+	{#if activeContract}
+		<div class="card-surface p-5">
+			<div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+				<h2 class="text-lg font-semibold text-[var(--color-ink)]">Executing Smart Contract</h2>
+				<span class="mono-font text-xs text-[var(--color-ink-soft)]">{activeContract.id}</span>
+			</div>
+			<p class="mb-4 text-sm text-[var(--color-ink)]">{activeContract.parties}</p>
+
+			<ul class="space-y-2">
+				{#each verificationSteps as step (step.label)}
+					{@const done = activeContract.progress >= step.threshold}
+					<li
+						class={`flex items-center gap-3 rounded-lg border px-3 py-2.5 text-sm transition ${
+							done
+								? 'border-[rgba(252,169,33,0.4)] bg-[rgba(252,169,33,0.08)]'
+								: 'border-[var(--color-rule)] bg-[var(--color-page-muted)]'
+						}`}
+					>
+						<span
+							class={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+								done
+									? 'bg-[var(--color-brass)] text-[var(--color-cover-deep)]'
+									: 'border border-[var(--color-rule)] text-[var(--color-ink-soft)]'
+							}`}
+						>
+							{#if done}<Check size={13} strokeWidth={3} />{/if}
+						</span>
+						<span class={done ? 'text-[var(--color-ink)]' : 'text-[var(--color-ink-soft)]'}>
+							{step.label}
+						</span>
+					</li>
+				{/each}
+			</ul>
+
+			<div
+				class="mt-4 h-2.5 w-full rounded-full bg-[var(--color-page-muted)]"
+				role="progressbar"
+				aria-label="Smart contract execution progress"
+				aria-valuenow={activeContract.progress}
+				aria-valuemin="0"
+				aria-valuemax="100"
+			>
+				<div
+					class="h-full rounded-full bg-[var(--color-brass)] transition-all duration-500"
+					style={`width: ${activeContract.progress}%`}
+				></div>
+			</div>
+			<p class="ledger-font mt-2 text-right text-xs text-[var(--color-ink-soft)]">
+				{activeContract.progress}%
+			</p>
+		</div>
+	{/if}
 
 	<div class="card-surface p-5">
 		<h2 class="text-lg font-semibold text-[var(--color-ink)]">Contract Flow</h2>

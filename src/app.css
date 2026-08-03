@@ -38,6 +38,61 @@
 	--color-text-primary: var(--color-ink);
 	--color-text-muted: var(--color-ink-soft);
 	--color-blockchain: var(--color-purple-accent);
+
+	/* Sidebar chrome — its own register so it can read as a white ledger
+	   spine in light and a black-purple cover after hours, independent of
+	   the content page surface. */
+	--color-sidebar: var(--color-page);
+	--color-sidebar-raised: var(--color-page-muted);
+	--color-sidebar-ink: var(--color-ink-soft);
+	--color-sidebar-ink-strong: var(--color-ink);
+	--color-sidebar-border: var(--color-rule);
+	--color-sidebar-seam: rgba(252, 169, 33, 0.9);
+	--color-sidebar-active-wash: rgba(252, 169, 33, 0.1);
+	--color-scrim: rgba(23, 10, 56, 0.42);
+
+	/* Depth cue for page surfaces (flips in dark mode). */
+	--paper-inner-highlight: rgba(255, 255, 255, 0.4);
+	--paper-shadow: 0 6px 16px rgba(23, 10, 56, 0.16);
+	--hero-shadow: 0 8px 24px rgba(23, 10, 56, 0.4);
+}
+
+/* Dark register — "after hours": near-black grounds, deep-purple chrome,
+   the same brass foil and swoosh purple carried straight over from the logo. */
+:root[data-theme='dark'] {
+	--color-cover-deep: #050308;
+	--color-cover: #0c0720;
+	--color-cover-raised: #1c1246;
+
+	--color-page: #120c26;
+	--color-page-muted: #1b1338;
+
+	--color-ink: #ece7fb;
+	--color-ink-soft: #a79ed0;
+	--color-rule: #2b2450;
+
+	--color-cream-text: #f4f0ff;
+	--color-cream-muted: #a79ed0;
+
+	--color-brass: #fcb02f;
+	--color-brass-bright: #fbc832;
+	--color-purple-accent: #a487ee;
+	--color-purple-accent-light: #bda6f4;
+	--color-teal: var(--color-purple-accent);
+	--color-danger: #f0655c;
+
+	--color-sidebar: #0a0518;
+	--color-sidebar-raised: #1a1140;
+	--color-sidebar-ink: #a79ed0;
+	--color-sidebar-ink-strong: #f4f0ff;
+	--color-sidebar-border: #241c4a;
+	--color-sidebar-seam: rgba(252, 176, 47, 0.85);
+	--color-sidebar-active-wash: rgba(252, 176, 47, 0.14);
+	--color-scrim: rgba(3, 1, 8, 0.6);
+
+	--paper-inner-highlight: rgba(255, 255, 255, 0.05);
+	--paper-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+	--hero-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
 }
 
 html,
@@ -108,8 +163,8 @@ body {
 	background: var(--color-page);
 	border: 1px solid var(--color-rule);
 	box-shadow:
-		0 1px 0 rgba(255, 255, 255, 0.4) inset,
-		0 6px 16px rgba(23, 10, 56, 0.16);
+		0 1px 0 var(--paper-inner-highlight) inset,
+		var(--paper-shadow);
 	border-radius: 0.625rem;
 	color: var(--color-ink);
 }
@@ -119,7 +174,7 @@ body {
 	border: 1px solid var(--color-cover-raised);
 	border-bottom: 2px solid rgba(252, 169, 33, 0.55);
 	border-radius: 0.625rem;
-	box-shadow: 0 8px 24px rgba(23, 10, 56, 0.4);
+	box-shadow: var(--hero-shadow);
 	color: var(--color-cream-text);
 }
 
@@ -150,8 +205,8 @@ body {
 	background: var(--color-page);
 	border: 1px solid var(--color-rule);
 	box-shadow:
-		0 1px 0 rgba(255, 255, 255, 0.4) inset,
-		0 6px 16px rgba(23, 10, 56, 0.16);
+		0 1px 0 var(--paper-inner-highlight) inset,
+		var(--paper-shadow);
 	border-radius: 0.625rem;
 	color: var(--color-ink);
 	display: flex;
@@ -190,4 +245,29 @@ body {
 	border-radius: 9999px;
 	background: var(--color-brass);
 	animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+/* Theme change: the new register is revealed by a growing circle clipped onto
+   ::view-transition-new(root) in toggleTheme(); the default cross-fade is
+   disabled so only the circular reveal reads. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+	z-index: 1;
+}
+
+::view-transition-old(root) {
+	z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none !important;
+	}
 }
