@@ -8,13 +8,11 @@
 <div>
 	<div class="flex h-40 items-end gap-2" role="img" aria-label={caption}>
 		{#each data as entry, index (entry.label)}
-			<div class="flex flex-1 flex-col items-center gap-2">
-				<div
-					class={`w-full rounded-t transition-all duration-500 ${peakSet.has(index) ? 'bg-[var(--color-brass)]' : 'bg-[var(--color-purple-accent)]/35'}`}
-					style={`height: ${Math.max(4, (entry.value / maxValue) * 100)}%`}
-					title={`${entry.label}: ${entry.value}`}
-				></div>
-			</div>
+			<div
+				class={`flex-1 rounded-t transition-all duration-500 ${peakSet.has(index) ? 'bg-[var(--color-brass)]' : 'bg-[var(--color-purple-accent)]/35'}`}
+				style={`height: ${Math.max(4, (entry.value / maxValue) * 100)}%`}
+				title={`${entry.label}: ${entry.value}`}
+			></div>
 		{/each}
 	</div>
 	<div class="mt-2 flex gap-2">
