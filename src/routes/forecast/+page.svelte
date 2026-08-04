@@ -97,8 +97,8 @@
 		>
 			{#each hourlyForecast as entry (entry.hour)}
 				<div
-					class={`flex-1 rounded-t transition-all duration-300 ${peakHours.has(entry.hour) ? 'bg-[var(--color-brass)]' : 'bg-[var(--color-purple-accent)]/35'}`}
-					style={`height: ${Math.max(4, (entry.projectedKwh / maxHourlyKwh) * 100)}%`}
+					class={`flex-1 rounded-t ${peakHours.has(entry.hour) ? 'bg-[var(--color-brass)]' : 'bg-[var(--color-purple-accent)]/35'}`}
+					style={`height: ${Math.max(4, (entry.projectedKwh / maxHourlyKwh) * 100)}%; transition: height var(--duration-fill) var(--ease-in-out);`}
 					title={`${entry.label}: ${entry.projectedKwh} kWh projected`}
 				></div>
 			{/each}

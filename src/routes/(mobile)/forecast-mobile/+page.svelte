@@ -4,6 +4,7 @@
 	import Bot from 'lucide-svelte/icons/bot';
 	import CircleCheckBig from 'lucide-svelte/icons/circle-check-big';
 	import { goto } from '$app/navigation';
+	import SegmentedTabs from '$components/SegmentedTabs.svelte';
 	import {
 		generateHourlyForecast,
 		generateWeeklyOutlook,
@@ -17,6 +18,12 @@
 		walletCredits
 	} from '$stores/simulation';
 	import { logActivity } from '$stores/mobile';
+
+	const INSIGHT_HUB = [
+		{ label: 'Forecast', href: '/forecast-mobile' },
+		{ label: 'Community', href: '/community-mobile' },
+		{ label: 'Insights', href: '/insights-mobile' }
+	];
 
 	const hourlyForecast = generateHourlyForecast();
 	const weeklyOutlook = generateWeeklyOutlook();
@@ -80,6 +87,8 @@
 		<h1 class="text-lg font-semibold text-[var(--color-ink)]">Demand Forecast</h1>
 	</div>
 
+	<SegmentedTabs items={INSIGHT_HUB} />
+
 	<div class="mt-5 md:grid md:grid-cols-2 md:items-start md:gap-6">
 		<div>
 			<div class="card-surface p-4">
@@ -87,12 +96,12 @@
 				<div class="mt-3 flex h-28 items-end gap-2">
 					{#each weeklyOutlook.days as day (day.day)}
 						<div
-							class={`flex-1 rounded-t transition-all ${
+							class={`flex-1 rounded-t ${
 								weeklyOutlook.peakDay?.day === day.day
 									? 'bg-[var(--color-brass)]'
 									: 'bg-[var(--color-purple-accent)]/35'
 							}`}
-							style={`height:${Math.max(6, (day.projectedKwh / maxWeeklyKwh) * 100)}%`}
+							style={`height:${Math.max(6, (day.projectedKwh / maxWeeklyKwh) * 100)}%; transition: height var(--duration-fill) var(--ease-in-out);`}
 							title={`${day.day}: ${day.projectedKwh} kWh`}
 						></div>
 					{/each}
@@ -173,7 +182,7 @@
 				<button
 					type="button"
 					onclick={handleReserve}
-					class="mt-3 w-full rounded-full bg-[var(--color-purple-accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-purple-accent-light)]"
+					class="mt-3 w-full rounded-full bg-[var(--color-purple-accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-purple-accent-light)] active:scale-[0.98]"
 				>
 					Reserve Credits
 				</button>

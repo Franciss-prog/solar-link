@@ -38,8 +38,15 @@ function createSessionStore(key, initialValue) {
 
 export const mobileActivityLog = createSessionStore('solarlink:mobileActivityLog', []);
 
+// Handoff for the Transfer Confirmation -> Transaction Success step (screens
+// 12 -> 15): holds the most recently completed transfer so the success
+// screen can render its receiver/credits/hash without threading them
+// through the URL.
+export const lastTransfer = createSessionStore('solarlink:lastTransfer', null);
+
 export function initializeMobileStores() {
 	mobileActivityLog.initialize();
+	lastTransfer.initialize();
 }
 
 export function logActivity(text) {

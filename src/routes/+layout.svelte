@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import { fade } from 'svelte/transition';
+	import { motionFade } from '$lib/utils/motion';
 	import TriangleAlert from 'lucide-svelte/icons/triangle-alert';
 	import { page } from '$app/state';
 	import favicon from '$lib/assets/favicon.svg';
@@ -25,7 +25,15 @@
 		'/generate',
 		'/marketplace',
 		'/ai-matching',
-		'/forecast-mobile'
+		'/forecast-mobile',
+		'/community-mobile',
+		'/insights-mobile',
+		'/transfer',
+		'/contracts-mobile',
+		'/ledger-mobile',
+		'/transaction-success',
+		'/transactions-mobile',
+		'/profile-mobile'
 	];
 	const isMobileFlow = $derived(
 		MOBILE_FLOW_ROUTES.some(
@@ -69,7 +77,11 @@
 
 			<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
 				{#key page.url.pathname}
-					<div in:fade={{ duration: 240 }} out:fade={{ duration: 180 }} class="soft-entrance">
+					<div
+						in:motionFade={{ duration: 240 }}
+						out:motionFade={{ duration: 180 }}
+						class="soft-entrance"
+					>
 						{@render children()}
 					</div>
 				{/key}

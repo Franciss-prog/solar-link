@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { fly } from 'svelte/transition';
+	import { motionFly } from '$lib/utils/motion';
 	import Coins from 'lucide-svelte/icons/coins';
 	import ShieldCheck from 'lucide-svelte/icons/shield-check';
 	import BlockchainBlock from '$components/BlockchainBlock.svelte';
@@ -87,7 +87,7 @@
 		</p>
 		<div class="overflow-x-auto pb-2">
 			{#each blocks as block, i (block.hash)}
-				<div in:fly={{ y: 12, duration: 320 }}>
+				<div in:motionFly={{ y: 12, duration: 320 }}>
 					<BlockchainBlock {block} isLast={i === blocks.length - 1} />
 				</div>
 			{/each}

@@ -16,7 +16,7 @@
 	<button
 		type="button"
 		onclick={continueToNext}
-		class="mt-16 w-full rounded-full bg-[var(--color-purple-accent)] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--color-purple-accent-light)]"
+		class="mt-16 w-full rounded-full bg-[var(--color-purple-accent)] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--color-purple-accent-light)] active:scale-[0.98]"
 	>
 		Get Started
 	</button>

@@ -111,8 +111,8 @@
 				</p>
 				<div class="mt-3 h-2 w-full rounded-full bg-[var(--color-page-muted)]">
 					<div
-						class="h-full rounded-full transition-all duration-500"
-						style={`width:${Math.round(demand.ratio * 100)}%; background:${demandTone}`}
+						class="h-full rounded-full"
+						style={`width:${Math.round(demand.ratio * 100)}%; background:${demandTone}; transition: width var(--duration-fill) var(--ease-in-out);`}
 					></div>
 				</div>
 			</div>
@@ -130,7 +130,7 @@
 				type="button"
 				onclick={approveAllocation}
 				disabled={matches.length === 0}
-				class="mt-5 w-full rounded-full bg-[var(--color-purple-accent)] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--color-purple-accent-light)] disabled:opacity-50"
+				class="mt-5 w-full rounded-full bg-[var(--color-purple-accent)] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--color-purple-accent-light)] active:scale-[0.98] disabled:opacity-50"
 			>
 				Approve AI Allocation
 			</button>

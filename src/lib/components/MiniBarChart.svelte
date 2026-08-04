@@ -9,8 +9,8 @@
 	<div class="flex h-40 items-end gap-2" role="img" aria-label={caption}>
 		{#each data as entry, index (entry.label)}
 			<div
-				class={`flex-1 rounded-t transition-all duration-500 ${peakSet.has(index) ? 'bg-[var(--color-brass)]' : 'bg-[var(--color-purple-accent)]/35'}`}
-				style={`height: ${Math.max(4, (entry.value / maxValue) * 100)}%`}
+				class={`flex-1 rounded-t ${peakSet.has(index) ? 'bg-[var(--color-brass)]' : 'bg-[var(--color-purple-accent)]/35'}`}
+				style={`height: ${Math.max(4, (entry.value / maxValue) * 100)}%; transition: height var(--duration-fill) var(--ease-in-out);`}
 				title={`${entry.label}: ${entry.value}`}
 			></div>
 		{/each}

@@ -79,6 +79,74 @@ export function releaseReservation() {
 	reservedCredits.set(0);
 }
 
+/**
+ * Transfers credits from the current user's wallet to a community member —
+ * the mobile flow's Credit Transfer Confirmation (screen 12) primitive.
+ * Mints a content-hashed block the same way shareCredits() does, so the
+ * transfer can be shown/verified on the ledger and the success screen.
+ */
+export function allocateToMember(toSlug, amount) {
+	const value = +Number(amount).toFixed(1);
+	if (!Number.isFinite(value) || value <= 0) {
+		return { ok: false, reason: 'Amount must be greater than zero.' };
+	}
+
+	const available = get(walletCredits);
+	if (value > available) {
+		return { ok: false, reason: 'Not enough wallet credits to allocate that amount.' };
+	}
+
+	let receiver;
+	communityMembers.update((members) => {
+		receiver = members.find((member) => member.slug === toSlug) ?? null;
+		if (!receiver) return members;
+		return members.map((member) =>
+			member.slug === toSlug
+				? { ...member, walletCredits: +(member.walletCredits + value).toFixed(1) }
+				: member
+		);
+	});
+
+	if (!receiver) {
+		return { ok: false, reason: 'Could not find that community member.' };
+	}
+
+	walletCredits.update((credits) => +(credits - value).toFixed(1));
+
+	const timestamp = new Date().toLocaleString('en-GB', {
+		year: 'numeric',
+		month: '2-digit',
+		day: '2-digit',
+		hour: '2-digit',
+		minute: '2-digit'
+	});
+
+	const block = {
+		id: `share-${Math.floor(Math.random() * 1_000_000)}`,
+		timestamp,
+		sender: 'You',
+		receiver: receiver.name,
+		credits: value
+	};
+	block.hash = hashBlockContent(block);
+
+	shareBlocks.update((blocks) => [block, ...blocks]);
+	transactions.update((history) => [
+		{
+			id: block.id,
+			timestamp,
+			type: 'SHARE',
+			sender: 'You',
+			receiver: receiver.name,
+			credits: value,
+			pricePerCredit: 0
+		},
+		...history
+	]);
+
+	return { ok: true, block };
+}
+
 function executeCreditPurchase(sellerId, quantity, receiverName) {
 	const amount = Number(quantity);
 	if (!Number.isFinite(amount) || amount <= 0) {
