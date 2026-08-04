@@ -94,8 +94,8 @@
 					aria-valuemax="100"
 				>
 					<div
-						class={`h-full rounded-full transition-all duration-500 ${progressBarClasses(contract.status)}`}
-						style={`width: ${contract.progress}%`}
+						class={`h-full rounded-full ${progressBarClasses(contract.status)}`}
+						style={`width: ${contract.progress}%; transition: width var(--duration-fill) var(--ease-in-out);`}
 					></div>
 				</div>
 				<p class="ledger-font mt-2 text-xs text-[var(--color-ink-soft)]">
@@ -148,8 +148,8 @@
 				aria-valuemax="100"
 			>
 				<div
-					class="h-full rounded-full bg-[var(--color-brass)] transition-all duration-500"
-					style={`width: ${activeContract.progress}%`}
+					class="h-full rounded-full bg-[var(--color-brass)]"
+					style={`width: ${activeContract.progress}%; transition: width var(--duration-fill) var(--ease-in-out);`}
 				></div>
 			</div>
 			<p class="ledger-font mt-2 text-right text-xs text-[var(--color-ink-soft)]">

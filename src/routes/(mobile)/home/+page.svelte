@@ -53,7 +53,7 @@
 		{ href: '/generate', label: 'Generate Credits', icon: Sun },
 		{ href: '/marketplace', label: 'Marketplace', icon: Store },
 		{ href: '/ai-matching', label: 'AI Recommendation', icon: Bot },
-		{ href: '/ledger', label: 'Ledger', icon: FileText },
+		{ href: '/ledger-mobile', label: 'Ledger', icon: FileText },
 		{ href: '/forecast-mobile', label: 'Insights', icon: TrendingUp }
 	];
 </script>

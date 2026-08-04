@@ -37,8 +37,8 @@
 		aria-valuemax="100"
 	>
 		<div
-			class="h-full rounded-full transition-all duration-700"
-			style={`width: ${Math.min(progress, 100)}%; background: ${accent};`}
+			class="h-full rounded-full"
+			style={`width: ${Math.min(progress, 100)}%; background: ${accent}; transition: width var(--duration-fill) var(--ease-in-out);`}
 		></div>
 	</div>
 

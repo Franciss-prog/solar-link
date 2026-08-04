@@ -16,24 +16,41 @@
 		'/generate',
 		'/marketplace',
 		'/ai-matching',
-		'/forecast-mobile'
+		'/forecast-mobile',
+		'/community-mobile',
+		'/insights-mobile',
+		'/transactions-mobile',
+		'/ledger-mobile',
+		'/contracts-mobile',
+		'/profile-mobile'
 	]);
 
 	const isAuthScreen = $derived(AUTH_ROUTES.has(page.url.pathname));
 	const showNav = $derived(TAB_ROUTES.has(page.url.pathname));
 
-	// Profile (screen 16) is out of scope for this build — present but inert,
-	// not routed to a real page.
+	// "Transactions" and "Insights" are hubs: each covers a few related
+	// screens (screen 10-14) reached via an in-page SegmentedTabs strip, so
+	// the tab stays highlighted across all of them, not just its own href.
 	const tabs = [
 		{ href: '/home', label: 'Home', icon: House },
 		{ href: '/marketplace', label: 'Marketplace', icon: Store },
-		{ href: '/ledger', label: 'Transactions', icon: FileText },
-		{ href: '/forecast-mobile', label: 'Insights', icon: TrendingUp },
-		{ href: null, label: 'Profile', icon: UserRound }
+		{
+			href: '/transactions-mobile',
+			label: 'Transactions',
+			icon: FileText,
+			hub: ['/transactions-mobile', '/ledger-mobile', '/contracts-mobile']
+		},
+		{
+			href: '/forecast-mobile',
+			label: 'Insights',
+			icon: TrendingUp,
+			hub: ['/forecast-mobile', '/community-mobile', '/insights-mobile']
+		},
+		{ href: '/profile-mobile', label: 'Profile', icon: UserRound }
 	];
 
-	function isActive(href) {
-		return page.url.pathname === href;
+	function isActive(tab) {
+		return tab.hub ? tab.hub.includes(page.url.pathname) : page.url.pathname === tab.href;
 	}
 </script>
 
@@ -70,27 +87,17 @@
 				<span class="ledger-font text-sm font-bold text-[var(--color-ink)]">SolarLink</span>
 			</div>
 			{#each tabs as tab (tab.label)}
-				{#if tab.href}
-					<a
-						href={tab.href}
-						class={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-							isActive(tab.href)
-								? 'bg-[var(--color-page-muted)] text-[var(--color-purple-accent)]'
-								: 'text-[var(--color-ink-soft)] hover:bg-[var(--color-page-muted)] hover:text-[var(--color-ink)]'
-						}`}
-					>
-						<tab.icon size={18} strokeWidth={isActive(tab.href) ? 2.4 : 2} />
-						{tab.label}
-					</a>
-				{:else}
-					<button
-						type="button"
-						class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--color-ink-soft)]"
-					>
-						<tab.icon size={18} />
-						{tab.label}
-					</button>
-				{/if}
+				<a
+					href={tab.href}
+					class={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+						isActive(tab)
+							? 'bg-[var(--color-page-muted)] text-[var(--color-purple-accent)]'
+							: 'text-[var(--color-ink-soft)] hover:bg-[var(--color-page-muted)] hover:text-[var(--color-ink)]'
+					}`}
+				>
+					<tab.icon size={18} strokeWidth={isActive(tab) ? 2.4 : 2} />
+					{tab.label}
+				</a>
 			{/each}
 		</nav>
 
@@ -104,27 +111,17 @@
 					class="mobile-bottom-nav sticky bottom-0 flex items-stretch justify-between px-1 py-2 md:hidden"
 				>
 					{#each tabs as tab (tab.label)}
-						{#if tab.href}
-							<a
-								href={tab.href}
-								class={`flex flex-1 flex-col items-center gap-1 rounded-lg py-1.5 text-[0.65rem] font-medium transition ${
-									isActive(tab.href)
-										? 'text-[var(--color-purple-accent)]'
-										: 'text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]'
-								}`}
-							>
-								<tab.icon size={20} strokeWidth={isActive(tab.href) ? 2.4 : 2} />
-								{tab.label}
-							</a>
-						{:else}
-							<button
-								type="button"
-								class="flex flex-1 flex-col items-center gap-1 rounded-lg py-1.5 text-[0.65rem] font-medium text-[var(--color-ink-soft)]"
-							>
-								<tab.icon size={20} />
-								{tab.label}
-							</button>
-						{/if}
+						<a
+							href={tab.href}
+							class={`flex flex-1 flex-col items-center gap-1 rounded-lg py-1.5 text-[0.65rem] font-medium transition ${
+								isActive(tab)
+									? 'text-[var(--color-purple-accent)]'
+									: 'text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]'
+							}`}
+						>
+							<tab.icon size={20} strokeWidth={isActive(tab) ? 2.4 : 2} />
+							{tab.label}
+						</a>
 					{/each}
 				</nav>
 			{/if}

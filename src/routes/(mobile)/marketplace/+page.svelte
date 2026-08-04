@@ -10,7 +10,6 @@
 	import MapPin from 'lucide-svelte/icons/map-pin';
 	import { goto } from '$app/navigation';
 	import { walletCredits, communityMembers } from '$stores/simulation';
-	import { logActivity } from '$stores/mobile';
 
 	const TYPE_ICON = {
 		household: House,
@@ -76,17 +75,7 @@
 			return;
 		}
 
-		walletCredits.update((credits) => +(credits - member.needs).toFixed(1));
-		communityMembers.update((members) =>
-			members.map((entry) =>
-				entry.slug === member.slug
-					? { ...entry, walletCredits: +(entry.walletCredits + member.needs).toFixed(1) }
-					: entry
-			)
-		);
-		logActivity(`Allocated ${member.needs} credits to ${member.name}.`);
-		feedback = `Allocated ${member.needs} credits to ${member.name}.`;
-		setTimeout(() => (feedback = ''), 3000);
+		goto(`/transfer/${member.slug}?credits=${member.needs}`);
 	}
 </script>
 

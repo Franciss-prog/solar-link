@@ -515,8 +515,8 @@
 					aria-valuemax="100"
 				>
 					<div
-						class="h-full rounded-full bg-[var(--color-purple-accent)] transition-all duration-500"
-						style={`width:${walletCoverage.toFixed(1)}%`}
+						class="h-full rounded-full bg-[var(--color-purple-accent)]"
+						style={`width:${walletCoverage.toFixed(1)}%; transition: width var(--duration-fill) var(--ease-in-out);`}
 					></div>
 				</div>
 				<p class="mt-3 text-sm text-[var(--color-ink-soft)]">
