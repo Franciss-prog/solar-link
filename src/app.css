@@ -114,6 +114,41 @@ body {
 	font-feature-settings: 'tnum' 1;
 }
 
+/* Mobile viewport: hide the scrollbar but keep scrolling. Desktop (lg+) is
+   untouched so the desktop layouts still show a visible scrollbar. */
+@media (max-width: 1023px) {
+	html,
+	body,
+	.mobile-outer,
+	.mobile-frame {
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+
+	/* Kill horizontal page scroll on mobile. `clip` (not `hidden`) so the
+	   sticky bottom tab bar keeps working — `hidden` would turn the element
+	   into a scroll container and break `position: sticky`. */
+	html,
+	body {
+		overflow-x: clip;
+	}
+
+	html::-webkit-scrollbar,
+	body::-webkit-scrollbar,
+	.mobile-outer::-webkit-scrollbar,
+	.mobile-frame::-webkit-scrollbar {
+		display: none;
+		width: 0;
+		height: 0;
+	}
+
+	::-webkit-scrollbar {
+		display: none;
+		width: 0;
+		height: 0;
+	}
+}
+
 /* Headings render in the display face; size + weight come from the role
    classes below or from the utility classes each heading carries. */
 h1,
@@ -334,6 +369,26 @@ h6 {
 
 ::view-transition-old(root) {
 	z-index: 0;
+}
+
+/* ─── Mobile Cupertino tokens (≤ 767 px) ──────────────────────────────────────
+   Sets iOS system background colors on mobile. All tab bar and home page styles
+   are self-contained in their respective Svelte components.
+   Desktop is completely unaffected.
+   ─────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+	html,
+	body {
+		/* iOS systemBackground — pure white */
+		background: #ffffff;
+	}
+
+	/* Outer grouped-list canvas — same cool gray as every page's .ios-page
+	   canvas so scrolling never reveals a mismatched gray band behind the
+	   bottom padding or in the overscroll area. */
+	.mobile-outer {
+		background: #f8f9fc !important;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

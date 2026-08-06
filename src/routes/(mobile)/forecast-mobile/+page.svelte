@@ -1,9 +1,11 @@
 <script>
 	// @ts-nocheck
-	import ArrowLeft from 'lucide-svelte/icons/arrow-left';
 	import Bot from 'lucide-svelte/icons/bot';
+	import TrendingUp from 'lucide-svelte/icons/trending-up';
 	import CircleCheckBig from 'lucide-svelte/icons/circle-check-big';
-	import { goto } from '$app/navigation';
+	import Coins from 'lucide-svelte/icons/coins';
+	import Wallet from 'lucide-svelte/icons/wallet';
+	import CalendarClock from 'lucide-svelte/icons/calendar-clock';
 	import SegmentedTabs from '$components/SegmentedTabs.svelte';
 	import {
 		generateHourlyForecast,
@@ -39,26 +41,32 @@
 		barangay: 'Barangay Halls',
 		boarding_house: 'Boarding Houses'
 	};
-	const PALETTE = [
-		'var(--color-brass)',
-		'var(--color-purple-accent)',
-		'var(--color-brass-bright)',
-		'var(--color-purple-accent-light)',
-		'var(--color-ink-soft)'
-	];
+	// iOS palette — gold for households, purple family for institutions.
+	const TYPE_COLORS = {
+		household: '#fca921',
+		school: '#7951d8',
+		business: '#916de1',
+		barangay: '#534ab7',
+		boarding_house: '#fbc832'
+	};
 
 	const typeBreakdown = $derived.by(() => {
 		const counts = {};
 		for (const member of $communityMembers) counts[member.type] = (counts[member.type] ?? 0) + 1;
 		const total = $communityMembers.length || 1;
-		return Object.entries(counts).map(([type, count], index) => ({
+		return Object.entries(counts).map(([type, count]) => ({
 			type,
 			label: TYPE_LABELS[type] ?? type,
 			count,
 			pct: Math.round((count / total) * 100),
-			color: PALETTE[index % PALETTE.length]
+			color: TYPE_COLORS[type] ?? '#8e8e93'
 		}));
 	});
+
+	// Peak demand relative to today's projected max, for the hero gauge.
+	const peakRatio = $derived(
+		Math.min(100, Math.round(((periods[0]?.avgKwh ?? 0) / maxHourlyKwh) * 100))
+	);
 
 	let feedback = $state('');
 
@@ -68,147 +76,651 @@
 			feedback = result.reason ?? 'Reservation failed.';
 			return;
 		}
-		logActivity(`Reserved ${recommendation.recommendedCredits} credits ahead of peak demand.`);
+		logActivity(
+			`Reserved ${recommendation.recommendedCredits} credits ahead of peak demand.`,
+			'reserve'
+		);
 		feedback = `Reserved ${recommendation.recommendedCredits} credits for the upcoming peak.`;
 		setTimeout(() => (feedback = ''), 3000);
 	}
 </script>
 
-<div class="px-5 pt-6 pb-4 sm:px-8 lg:px-10">
-	<div class="flex items-center gap-3">
-		<button
-			type="button"
-			onclick={() => goto('/home')}
-			aria-label="Back"
-			class="grid h-9 w-9 place-items-center rounded-full border border-[var(--color-rule)] text-[var(--color-ink)]"
-		>
-			<ArrowLeft size={18} />
-		</button>
-		<h1 class="text-lg font-semibold text-[var(--color-ink)]">Demand Forecast</h1>
-	</div>
+<!-- iOS-style page, same canvas as the home and hub screens -->
+<div class="ios-page">
+	<!-- ── Large Title navigation bar — no profile, no bell ── -->
+	<header class="ios-nav-bar">
+		<div class="ios-nav-inner">
+			<div class="ios-nav-identity">
+				<div class="ios-nav-titles">
+					<span class="ios-nav-subtitle">Demand Forecast</span>
+					<h1 class="ios-large-title">Forecast</h1>
+				</div>
+			</div>
+		</div>
+	</header>
 
+	<!-- ── Hub segmented control (Forecast / Community / Insights) ── -->
 	<SegmentedTabs items={INSIGHT_HUB} />
 
-	<div class="mt-5 md:grid md:grid-cols-2 md:items-start md:gap-6">
-		<div>
-			<div class="card-surface p-4">
-				<p class="text-xs text-[var(--color-ink-soft)]">Weekly Forecast (Credits)</p>
-				<div class="mt-3 flex h-28 items-end gap-2">
-					{#each weeklyOutlook.days as day (day.day)}
-						<div
-							class={`flex-1 rounded-t ${
-								weeklyOutlook.peakDay?.day === day.day
-									? 'bg-[var(--color-brass)]'
-									: 'bg-[var(--color-purple-accent)]/35'
-							}`}
-							style={`height:${Math.max(6, (day.projectedKwh / maxWeeklyKwh) * 100)}%; transition: height var(--duration-fill) var(--ease-in-out);`}
-							title={`${day.day}: ${day.projectedKwh} kWh`}
-						></div>
-					{/each}
-				</div>
-				<div class="mt-2 flex gap-2 text-center">
-					{#each weeklyOutlook.days as day (day.day)}
-						<span class="flex-1 text-[0.65rem] text-[var(--color-ink-soft)]">{day.day}</span>
-					{/each}
-				</div>
+	<!-- ── AI Prediction — purple hero card ── -->
+	<section class="ios-section">
+		<div class="ios-hero-forecast">
+			<span class="ios-hero-watermark"
+				><TrendingUp size={120} strokeWidth={1.3} aria-hidden="true" /></span
+			>
+			<div class="ios-hero-label">
+				<Bot size={15} strokeWidth={2} />
+				<span>AI Prediction</span>
 			</div>
+			<p class="ios-hero-title">{periods[0]?.label ?? 'Evening'} peak ahead</p>
+			<p class="ios-hero-caption">
+				Community demand expected to increase during
+				{periods[0]?.label?.toLowerCase() ?? 'the evening'}, averaging
+				{periods[0]?.avgKwh ?? 0} kWh/hour.
+			</p>
+			<div class="ios-hero-progress">
+				<div class="ios-hero-track">
+					<div class="ios-hero-fill" style="width: {peakRatio}%"></div>
+				</div>
+				<span class="ios-hero-pct">{peakRatio}% of peak</span>
+			</div>
+		</div>
+	</section>
 
-			<div class="card-surface mt-4 p-4">
-				<p class="text-xs text-[var(--color-ink-soft)]">
-					Credit Distribution — Today's Hourly Demand
-				</p>
-				<div class="mt-3 flex h-20 items-end gap-0.5">
-					{#each hourlyForecast as entry (entry.hour)}
+	<!-- ── Weekly Forecast — inset grouped card ── -->
+	<section class="ios-section">
+		<h2 class="ios-section-header">Weekly Forecast</h2>
+		<div class="ios-chart-card">
+			<div class="ios-chart-bars ios-chart-bars-week">
+				{#each weeklyOutlook.days as day (day.day)}
+					{@const peak = weeklyOutlook.peakDay?.day === day.day}
+					<div class="ios-chart-col" title={`${day.day}: ${day.projectedKwh} kWh`}>
 						<div
-							class="flex-1 rounded-t bg-[var(--color-purple-accent)]/35"
-							style={`height:${Math.max(4, (entry.projectedKwh / maxHourlyKwh) * 100)}%`}
-							title={`${entry.label}: ${entry.projectedKwh} kWh`}
+							class="ios-bar"
+							class:ios-bar-gold={peak}
+							style={`height:${Math.max(6, (day.projectedKwh / maxWeeklyKwh) * 100)}%`}
 						></div>
-					{/each}
-				</div>
-				<div class="mt-1 flex justify-between text-[0.6rem] text-[var(--color-ink-soft)]">
-					<span>12AM</span>
-					<span>12PM</span>
-					<span>11PM</span>
-				</div>
+						<span class="ios-chart-label" class:ios-chart-label-gold={peak}>{day.day}</span>
+					</div>
+				{/each}
+			</div>
+		</div>
+	</section>
+
+	<!-- ── Hourly demand — inset grouped card ── -->
+	<section class="ios-section">
+		<h2 class="ios-section-header">Today's Hourly Demand</h2>
+		<div class="ios-chart-card">
+			<div class="ios-chart-bars ios-chart-bars-hour">
+				{#each hourlyForecast as entry (entry.hour)}
+					<div
+						class="ios-bar ios-bar-hour"
+						style={`height:${Math.max(4, (entry.projectedKwh / maxHourlyKwh) * 100)}%`}
+						title={`${entry.label}: ${entry.projectedKwh} kWh`}
+					></div>
+				{/each}
+			</div>
+			<div class="ios-chart-axis">
+				<span>12AM</span>
+				<span>12PM</span>
+				<span>11PM</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- ── Reserve for peak — inset grouped list + gold pill ── -->
+	<section class="ios-section">
+		<h2 class="ios-section-header">Reserve for Peak</h2>
+		<div class="ios-group">
+			<div class="ios-row">
+				<span class="ios-tile ios-tile-gold" aria-hidden="true">
+					<Coins size={16} strokeWidth={1.9} />
+				</span>
+				<span class="ios-row-label">Recommended reservation</span>
+				<span class="ios-row-value">{recommendation.recommendedCredits} credits</span>
+			</div>
+			<div class="ios-separator"></div>
+			<div class="ios-row">
+				<span class="ios-tile ios-tile-purple" aria-hidden="true">
+					<Wallet size={16} strokeWidth={1.9} />
+				</span>
+				<span class="ios-row-label">Wallet</span>
+				<span class="ios-row-value">{$walletCredits.toFixed(1)}</span>
+			</div>
+			<div class="ios-separator"></div>
+			<div class="ios-row">
+				<span class="ios-tile ios-tile-gold" aria-hidden="true">
+					<CalendarClock size={16} strokeWidth={1.9} />
+				</span>
+				<span class="ios-row-label">Reserved</span>
+				<span class="ios-row-value">{$reservedCredits.toFixed(1)}</span>
 			</div>
 		</div>
 
-		<div class="mt-4 md:mt-0">
-			<div class="card-surface p-4">
-				<div class="flex items-center gap-2">
-					<Bot size={16} class="text-[var(--color-purple-accent)]" />
-					<p class="text-xs font-semibold text-[var(--color-ink)]">AI Prediction</p>
-				</div>
-				<p class="mt-2 text-sm text-[var(--color-ink-soft)]">
-					Community demand expected to increase during
-					<span class="font-semibold text-[var(--color-ink)]"
-						>{periods[0]?.label ?? 'the evening'}</span
-					>, averaging {periods[0]?.avgKwh ?? 0} kWh/hour.
+		<div class="ios-reserve-wrap">
+			<button type="button" onclick={handleReserve} class="ios-reserve-btn">
+				Reserve Credits
+			</button>
+			{#if feedback}
+				<p class="ios-feedback" role="status">
+					<CircleCheckBig size={15} strokeWidth={2.2} aria-hidden="true" />
+					{feedback}
 				</p>
-				<p class="mt-2 text-sm text-[var(--color-ink-soft)]">{recommendation.reason}</p>
+			{/if}
+		</div>
+	</section>
 
-				<div
-					class="mt-3 flex items-center justify-between rounded-lg bg-[var(--color-page-muted)] p-3"
-				>
-					<span class="text-xs text-[var(--color-ink-soft)]">Recommended reservation</span>
-					<span class="ledger-font text-lg font-bold text-[var(--color-brass)]"
-						>{recommendation.recommendedCredits} Credits</span
-					>
-				</div>
-
-				<div class="mt-3 flex items-center justify-between text-xs text-[var(--color-ink-soft)]">
-					<span
-						>Wallet: <span class="ledger-font font-semibold text-[var(--color-ink)]"
-							>{$walletCredits.toFixed(1)}</span
-						></span
-					>
-					<span
-						>Reserved: <span class="ledger-font font-semibold text-[var(--color-purple-accent)]"
-							>{$reservedCredits.toFixed(1)}</span
-						></span
-					>
-				</div>
-
-				{#if feedback}
-					<p
-						class="mt-3 flex items-center gap-2 rounded-lg bg-[var(--color-brass)] px-3 py-2 text-xs font-medium text-[var(--color-cover-deep)]"
-					>
-						<CircleCheckBig size={14} />
-						{feedback}
-					</p>
-				{/if}
-
-				<button
-					type="button"
-					onclick={handleReserve}
-					class="mt-3 w-full rounded-full bg-[var(--color-purple-accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-purple-accent-light)] active:scale-[0.98]"
-				>
-					Reserve Credits
-				</button>
+	<!-- ── Consumer types — inset grouped card ── -->
+	<section class="ios-section ios-section-last">
+		<h2 class="ios-section-header">Consumer Types</h2>
+		<div class="ios-chart-card">
+			<div class="ios-stack-track">
+				{#each typeBreakdown as segment (segment.type)}
+					<div style={`width:${segment.pct}%; background:${segment.color};`}></div>
+				{/each}
 			</div>
-
-			<div class="card-surface mt-4 p-4">
-				<p class="text-xs text-[var(--color-ink-soft)]">Consumer Types</p>
-				<div class="mt-3 flex h-3 w-full overflow-hidden rounded-full">
-					{#each typeBreakdown as segment (segment.type)}
-						<div style={`width:${segment.pct}%; background:${segment.color}`}></div>
-					{/each}
-				</div>
-				<div class="mt-3 space-y-1.5">
-					{#each typeBreakdown as segment (segment.type)}
-						<div class="flex items-center justify-between text-xs">
-							<span class="flex items-center gap-2 text-[var(--color-ink-soft)]">
-								<span class="h-2 w-2 rounded-full" style={`background:${segment.color}`}></span>
-								{segment.label}
-							</span>
-							<span class="font-semibold text-[var(--color-ink)]"
-								>{segment.pct}% ({segment.count})</span
-							>
-						</div>
-					{/each}
-				</div>
+			<div class="ios-legend">
+				{#each typeBreakdown as segment (segment.type)}
+					<div class="ios-legend-row">
+						<span class="ios-legend-dot" style={`background:${segment.color};`}></span>
+						<span class="ios-legend-label">{segment.label}</span>
+						<span class="ios-legend-value">{segment.pct}% · {segment.count}</span>
+					</div>
+				{/each}
 			</div>
 		</div>
-	</div>
+	</section>
 </div>
+
+<style>
+	/* ─── iOS Cupertino Design Tokens — identical to the hub screens ────────── */
+	.ios-page {
+		/* systemGroupedBackground — soft cool gray canvas, white inset cards */
+		background: #f8f9fc;
+		min-height: 100dvh;
+		padding-bottom: 0;
+		/* System font — SF Pro on Apple, Inter elsewhere */
+		font-family: -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+		-webkit-font-smoothing: antialiased;
+
+		/* Cupertino palette — purple tint + yellow accent */
+		--ios-purple: #7951d8;
+		--ios-purple-light: #916de1;
+		--ios-purple-tint: rgba(121, 81, 216, 0.12);
+		--ios-yellow: #fca921;
+		--ios-yellow-tint: rgba(252, 169, 33, 0.12);
+		--ios-gold-ink: #9a6800;
+
+		/* iOS system semantic colours (light) */
+		--ios-label: #000000;
+		--ios-label-secondary: rgba(60, 60, 67, 0.6);
+		--ios-label-tertiary: rgba(60, 60, 67, 0.3);
+		--ios-separator: rgba(60, 60, 67, 0.12);
+		--ios-fill: rgba(120, 120, 128, 0.12);
+
+		/* Concentric radius: card 12px, icon inside 8px */
+		--ios-card-radius: 12px;
+		--ios-icon-radius: 8px;
+		--ios-pill-radius: 20px;
+	}
+
+	/* ─── Navigation Bar — iOS Large Title style ─────────────────────────────── */
+	.ios-nav-bar {
+		background: transparent;
+		border-bottom: none;
+		padding: max(16px, env(safe-area-inset-top, 0px)) 20px 4px;
+	}
+
+	.ios-nav-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	.ios-nav-identity {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-width: 0;
+		flex: 1;
+	}
+
+	.ios-nav-titles {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		min-width: 0;
+	}
+
+	.ios-nav-subtitle {
+		font-size: 13px;
+		font-weight: 400;
+		color: var(--ios-label-secondary);
+		letter-spacing: 0;
+		line-height: 1.3;
+	}
+
+	.ios-large-title {
+		font-size: 30px;
+		font-weight: 700;
+		letter-spacing: -0.025em;
+		line-height: 1.1;
+		color: var(--ios-label);
+		margin: 0;
+		font-optical-sizing: auto;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	/* ─── Section scaffolding ────────────────────────────────────────────────── */
+	.ios-section {
+		padding: 0 16px;
+		margin-top: 24px;
+	}
+
+	.ios-section-last {
+		margin-bottom: 8px;
+	}
+
+	.ios-section-header {
+		font-size: 13px;
+		font-weight: 400;
+		letter-spacing: 0.005em;
+		text-transform: uppercase;
+		color: var(--ios-label-secondary);
+		margin: 0 0 6px 4px;
+		line-height: 1.4;
+	}
+
+	/* ─── AI Prediction hero — flat purple card ─────────────────────────────── */
+	.ios-hero-forecast {
+		position: relative;
+		overflow: hidden;
+		background: #534ab7;
+		border-radius: 20px;
+		padding: 20px;
+		min-height: 190px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	.ios-hero-watermark {
+		position: absolute;
+		top: 22px;
+		right: -8px;
+		color: #ffffff;
+		opacity: 0.07;
+		transform: rotate(12deg);
+		pointer-events: none;
+		line-height: 0;
+	}
+
+	.ios-hero-label {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 13px;
+		font-weight: 400;
+		color: #cecbf6;
+	}
+
+	.ios-hero-label :global(svg) {
+		color: #ffffff;
+		flex-shrink: 0;
+	}
+
+	.ios-hero-title {
+		margin: 12px 0 0;
+		font-size: 26px;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+		color: #ffffff;
+	}
+
+	.ios-hero-caption {
+		margin: 6px 0 0;
+		max-width: 85%;
+		font-size: 14px;
+		line-height: 1.45;
+		color: #d4d0f7;
+	}
+
+	.ios-hero-progress {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-top: 16px;
+	}
+
+	.ios-hero-track {
+		flex: 1;
+		height: 6px;
+		background: rgba(255, 255, 255, 0.25);
+		border-radius: 999px;
+		overflow: hidden;
+	}
+
+	.ios-hero-fill {
+		height: 100%;
+		background: #fca921;
+		border-radius: 999px;
+		transition: width 700ms ease-out;
+	}
+
+	.ios-hero-pct {
+		font-size: 14px;
+		font-weight: 600;
+		color: #ffffff;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* ─── Chart cards — inset grouped white cards ───────────────────────────── */
+	.ios-chart-card {
+		background: #f2f2f7;
+		border-radius: var(--ios-card-radius);
+		border: none;
+		padding: 14px;
+	}
+
+	.ios-chart-bars {
+		display: flex;
+		align-items: flex-end;
+		gap: 4px;
+		height: 96px;
+	}
+
+	.ios-chart-bars-week {
+		gap: 6px;
+	}
+
+	.ios-chart-col {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		height: 100%;
+	}
+
+	.ios-bar {
+		width: 100%;
+		border-radius: 4px 4px 2px 2px;
+		background: rgba(121, 81, 216, 0.3);
+		transition: height var(--duration-fill, 400ms) ease-out;
+	}
+
+	.ios-bar-gold {
+		background: #fca921;
+	}
+
+	.ios-chart-label {
+		font-size: 10px;
+		color: var(--ios-label-tertiary);
+		white-space: nowrap;
+	}
+
+	.ios-chart-label-gold {
+		color: #9a6800;
+		font-weight: 600;
+	}
+
+	.ios-chart-bars-hour {
+		gap: 2px;
+		height: 72px;
+	}
+
+	.ios-bar-hour {
+		background: rgba(121, 81, 216, 0.35);
+	}
+
+	.ios-chart-axis {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 8px;
+		font-size: 10px;
+		color: var(--ios-label-tertiary);
+	}
+
+	/* ─── Reserve for peak ──────────────────────────────────────────────────── */
+	.ios-group {
+		background: #f2f2f7;
+		border-radius: var(--ios-card-radius);
+		border: none;
+		overflow: hidden;
+	}
+
+	.ios-separator {
+		height: 0.5px;
+		background: var(--ios-separator);
+		margin-left: 58px;
+	}
+
+	.ios-row {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 12px 14px;
+		min-height: 44px; /* iOS minimum touch target */
+	}
+
+	.ios-row-label {
+		flex: 1;
+		min-width: 0;
+		font-size: 17px;
+		font-weight: 400;
+		color: var(--ios-label);
+		line-height: 1.3;
+	}
+
+	.ios-row-value {
+		font-size: 15px;
+		font-weight: 500;
+		color: #3a3a3c;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+
+	.ios-tile {
+		display: grid;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		border-radius: var(--ios-icon-radius);
+		flex-shrink: 0;
+	}
+
+	.ios-tile-purple {
+		background: var(--ios-purple-tint);
+		color: var(--ios-purple);
+	}
+
+	.ios-tile-gold {
+		background: var(--ios-yellow-tint);
+		color: var(--ios-gold-ink);
+	}
+
+	.ios-reserve-wrap {
+		margin-top: 12px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.ios-reserve-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 7px;
+		width: 100%;
+		border: none;
+		border-radius: 999px;
+		background: var(--ios-yellow);
+		color: #170a38;
+		padding: 13px;
+		font-size: 15px;
+		font-weight: 600;
+		font-family: inherit;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		transition:
+			opacity 100ms ease-out,
+			transform 100ms ease-out;
+	}
+
+	.ios-reserve-btn:active {
+		opacity: 0.8;
+		transform: scale(0.98);
+		transition: none;
+	}
+
+	.ios-feedback {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		border-radius: 999px;
+		background: var(--ios-yellow-tint);
+		color: var(--ios-gold-ink);
+		padding: 9px 14px;
+		font-size: 13px;
+		font-weight: 500;
+	}
+
+	.ios-feedback :global(svg) {
+		flex-shrink: 0;
+	}
+
+	/* ─── Consumer types ────────────────────────────────────────────────────── */
+	.ios-stack-track {
+		display: flex;
+		height: 12px;
+		border-radius: 999px;
+		overflow: hidden;
+	}
+
+	.ios-legend {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-top: 14px;
+	}
+
+	.ios-legend-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.ios-legend-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		flex-shrink: 0;
+	}
+
+	.ios-legend-label {
+		flex: 1;
+		font-size: 14px;
+		color: var(--ios-label);
+	}
+
+	.ios-legend-value {
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--ios-label-secondary);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* ─── Reduced motion ────────────────────────────────────────────────────── */
+	@media (prefers-reduced-motion: reduce) {
+		.ios-hero-fill,
+		.ios-bar,
+		.ios-reserve-btn {
+			transition: none;
+		}
+	}
+
+	/* ─── Mobile overscroll ─────────────────────────────────────────────────── */
+	@media (max-width: 767px) {
+		:global(html),
+		:global(body) {
+			background: #f8f9fc;
+		}
+	}
+
+	/* ─── Desktop passthrough — map iOS styles onto app tokens ──────────────── */
+	@media (min-width: 768px) {
+		.ios-page {
+			background: var(--color-page-muted);
+			font-family: var(--font-ui);
+		}
+
+		.ios-nav-bar {
+			background: transparent;
+			border-bottom: none;
+			padding: 24px 20px 0;
+		}
+
+		.ios-nav-subtitle {
+			color: var(--color-ink-soft);
+		}
+
+		.ios-large-title {
+			color: var(--color-ink);
+		}
+
+		.ios-hero-forecast {
+			background: var(--color-purple-accent);
+		}
+
+		.ios-chart-card,
+		.ios-group {
+			background: var(--color-page);
+			border: 1px solid var(--color-rule);
+		}
+
+		.ios-tile-purple {
+			background: var(--color-page-muted);
+			color: var(--color-purple-accent);
+		}
+
+		.ios-tile-gold {
+			background: var(--color-page-muted);
+			color: var(--color-brass);
+		}
+
+		.ios-row-label,
+		.ios-legend-label {
+			color: var(--color-ink);
+		}
+
+		.ios-row-value,
+		.ios-legend-value {
+			color: var(--color-ink-soft);
+		}
+
+		.ios-bar-gold {
+			background: var(--color-brass);
+		}
+
+		.ios-chart-label-gold {
+			color: var(--color-brass);
+		}
+
+		.ios-reserve-btn {
+			background: var(--color-brass);
+			color: var(--color-cover-deep);
+		}
+
+		.ios-feedback {
+			background: var(--color-page-muted);
+			color: var(--color-brass);
+		}
+	}
+</style>
