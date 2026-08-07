@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { motionFade } from '$lib/utils/motion';
 	import TriangleAlert from 'lucide-svelte/icons/triangle-alert';
 	import { page } from '$app/state';
@@ -9,9 +10,41 @@
 	import { initializeAuthStore } from '$stores/auth';
 	import { initializeMobileStores } from '$stores/mobile';
 	import { navCollapsed, initThemePreferences } from '$stores/theme';
+	import { isDesktop, initializeViewportStore } from '$stores/viewport';
 	import '../app.css';
 
 	let { children } = $props();
+
+	const AUTH_ROUTES = new Set(['/', '/onboarding', '/login', '/register']);
+
+	/** @type {Record<string, string>} */
+	const DESKTOP_REDIRECTS = {
+		'/home': '/simulation',
+		'/marketplace': '/simulation',
+		'/generate': '/simulation',
+		'/ai-matching': '/insights',
+		'/forecast-mobile': '/forecast',
+		'/community-mobile': '/community',
+		'/insights-mobile': '/insights',
+		'/transactions-mobile': '/transactions',
+		'/ledger-mobile': '/ledger',
+		'/contracts-mobile': '/contracts',
+		'/profile-mobile': '/profile',
+		'/transaction-success': '/transactions'
+	};
+
+	/** @param {string} pathname */
+	function desktopRedirectTarget(pathname) {
+		if (pathname in DESKTOP_REDIRECTS) return DESKTOP_REDIRECTS[pathname];
+		if (pathname.startsWith('/transfer/')) return '/transactions';
+		return null;
+	}
+
+	$effect(() => {
+		if (!$isDesktop || AUTH_ROUTES.has(page.url.pathname)) return;
+		const target = desktopRedirectTarget(page.url.pathname);
+		if (target) goto(target, { replaceState: true });
+	});
 
 	// Routes owned by the new (mobile) route group render their own
 	// phone-frame shell — this bare root layout only supplies fonts/favicon
@@ -41,11 +74,14 @@
 		)
 	);
 
+	const isDesktopView = $derived(isMobileFlow && $isDesktop && !AUTH_ROUTES.has(page.url.pathname));
+
 	onMount(() => {
 		initializeSimulationStores();
 		initializeAuthStore();
 		initializeMobileStores();
 		initThemePreferences();
+		initializeViewportStore();
 	});
 </script>
 
@@ -59,7 +95,7 @@
 	/>
 </svelte:head>
 
-{#if isMobileFlow}
+{#if isMobileFlow && !isDesktopView}
 	{@render children()}
 {:else}
 	<div class="app-shell" style="--rail-w: {$navCollapsed ? '76px' : '248px'}">
@@ -68,9 +104,9 @@
 		<div class="content-col">
 			<div class="mx-auto mt-4 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
 				<div
-					class="flex items-center gap-2 rounded-lg border border-[rgba(252,169,33,0.3)] bg-[var(--color-cover-raised)] px-4 py-2 text-xs text-[var(--color-cream-muted)] sm:text-sm"
+					class="flex items-center gap-2 rounded-lg border border-[rgba(252,169,33,0.3)] bg-(--color-cover-raised) px-4 py-2 text-xs text-(--color-cream-muted) sm:text-sm"
 				>
-					<TriangleAlert size={16} class="shrink-0 text-[var(--color-brass)]" />
+					<TriangleAlert size={16} class="shrink-0 text-(--color-brass)" />
 					This is a frontend simulation. No real energy or blockchain data is used.
 				</div>
 			</div>
@@ -88,7 +124,7 @@
 			</main>
 
 			<footer
-				class="border-t border-[var(--color-cover-raised)] bg-[var(--color-cover)] px-4 py-4 text-center text-xs text-[var(--color-cream-muted)] sm:text-sm"
+				class="border-t border-(--color-cover-raised) bg-(--color-cover) px-4 py-4 text-center text-xs text-(--color-cream-muted) sm:text-sm"
 			>
 				SolarLink © 2026 — Powering Communities Through Clean Energy
 			</footer>

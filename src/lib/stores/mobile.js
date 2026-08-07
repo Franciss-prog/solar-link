@@ -49,10 +49,13 @@ export function initializeMobileStores() {
 	lastTransfer.initialize();
 }
 
-export function logActivity(text) {
+// `type` drives the icon tile rendered on the home screen's Recent Activity
+// list (generate | transfer | ai | reserve); older stored entries without a
+// type fall back to 'generate' in the UI.
+export function logActivity(text, type = 'generate') {
 	mobileActivityLog.update((log) =>
 		[
-			{ id: `act-${Math.floor(Math.random() * 1_000_000)}`, text, timestamp: Date.now() },
+			{ id: `act-${Math.floor(Math.random() * 1_000_000)}`, text, type, timestamp: Date.now() },
 			...log
 		].slice(0, 8)
 	);
