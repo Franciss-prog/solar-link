@@ -21,6 +21,7 @@
 
 	const hourlyForecast = generateHourlyForecast();
 	const demand = classifyDemandLevel(hourlyForecast);
+	const maxHourlyKwh = Math.max(...hourlyForecast.map((entry) => entry.projectedKwh), 1);
 	const utilizationPct = Math.min(
 		100,
 		Math.round((baseEnergyState.householdConsumed / baseEnergyState.solarGenerated) * 100)
@@ -28,6 +29,18 @@
 
 	const greetingName = $derived($authSession.user?.name ?? 'Guest');
 	const activeConsumers = $derived($communityMembers.length);
+
+	// Same scoring the Marketplace uses, so the numbers line up if the user
+	// follows a card over there — highest-need neighbors first, top 3.
+	function needsFor(member) {
+		return Math.max(1, Math.min(10, Math.round(8 - member.walletCredits)));
+	}
+	const communityNeeds = $derived(
+		[...$communityMembers]
+			.map((member) => ({ ...member, needs: needsFor(member) }))
+			.sort((a, b) => b.needs - a.needs)
+			.slice(0, 3)
+	);
 
 	const creditsToday = $derived(Math.max(1, Math.round($walletCredits * 0.05 * 10) / 10));
 
@@ -165,7 +178,7 @@
 				</div>
 			</section>
 
-			<section class="ios-section ios-section-last">
+			<section class="ios-section">
 				<h2 class="ios-section-header">Quick Actions</h2>
 				<div class="ios-quick-actions">
 					{#each quickActions as action}
@@ -183,10 +196,36 @@
 					{/each}
 				</div>
 			</section>
+
+			<section class="ios-section ios-section-last">
+				<div class="ios-section-head">
+					<h2 class="ios-section-header ios-section-header-inline">Community Needs</h2>
+					<a href="/marketplace" class="ios-see-all">
+						See all
+						<ChevronRight size={14} strokeWidth={2} />
+					</a>
+				</div>
+				<div class="ios-group">
+					{#each communityNeeds as member, i (member.slug)}
+						{#if i > 0}<div class="ios-separator"></div>{/if}
+						<div class="ios-row ios-row-activity">
+							<span class="ios-activity-tile ios-activity-transfer" aria-hidden="true">
+								<Users size={16} strokeWidth={1.9} />
+							</span>
+							<span class="ios-row-label ios-row-label-full">
+								{member.name} needs {member.needs} credits
+							</span>
+							<a href="/transfer/{member.slug}?credits={member.needs}" class="ios-see-all">
+								Send
+							</a>
+						</div>
+					{/each}
+				</div>
+			</section>
 		</div>
 
 		<div class="ios-dashboard-aside">
-			<section class="ios-section ios-section-last">
+			<section class="ios-section">
 				<div class="ios-section-head">
 					<h2 class="ios-section-header ios-section-header-inline">Recent Activity</h2>
 					<a href="/transactions" class="ios-see-all">See All</a>
@@ -213,6 +252,32 @@
 							</div>
 						{/each}
 					{/if}
+				</div>
+			</section>
+
+			<section class="ios-section ios-section-last">
+				<div class="ios-section-head">
+					<h2 class="ios-section-header ios-section-header-inline">Today's Forecast</h2>
+					<a href="/forecast" class="ios-see-all">
+						Details
+						<ChevronRight size={14} strokeWidth={2} />
+					</a>
+				</div>
+				<div class="ios-chart-card">
+					<div class="ios-chart-bars">
+						{#each hourlyForecast as entry (entry.hour)}
+							<div
+								class="ios-bar"
+								style={`height:${Math.max(4, (entry.projectedKwh / maxHourlyKwh) * 100)}%`}
+								title={`${entry.label}: ${entry.projectedKwh} kWh`}
+							></div>
+						{/each}
+					</div>
+					<div class="ios-chart-axis">
+						<span>12AM</span>
+						<span>12PM</span>
+						<span>11PM</span>
+					</div>
 				</div>
 			</section>
 		</div>
@@ -668,6 +733,36 @@
 		padding: 16px 14px;
 		font-size: 14px;
 		color: var(--ios-label-secondary);
+	}
+
+	/* Today's Forecast mini chart — same bar-chart pattern as the Forecast
+	   page, sized down for the aside rail. */
+	.ios-chart-card {
+		background: var(--ios-card);
+		border-radius: 14px;
+		padding: 14px;
+	}
+
+	.ios-chart-bars {
+		display: flex;
+		align-items: flex-end;
+		gap: 2px;
+		height: 72px;
+	}
+
+	.ios-bar {
+		width: 100%;
+		border-radius: 4px 4px 2px 2px;
+		background: rgba(83, 74, 183, 0.35);
+		transition: height var(--duration-fill, 400ms) ease-out;
+	}
+
+	.ios-chart-axis {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 8px;
+		font-size: 10px;
+		color: var(--ios-label-tertiary);
 	}
 
 	/* Desktop — the phone-width column gets room to breathe: a taller hero,
