@@ -730,4 +730,20 @@
 			align-items: start;
 		}
 	}
+
+	/* Very wide screens: the full-bleed main column has room for a third
+	   overview card per row instead of stretching two cards edge to edge. */
+	@media (min-width: 1440px) {
+		.ios-overview-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.ios-overview-span2 {
+			grid-column: span 1;
+		}
+
+		.ios-dashboard-grid {
+			grid-template-columns: minmax(0, 1fr) 420px;
+		}
+	}
 </style>

@@ -186,7 +186,7 @@
 		</header>
 
 		<div
-			class="mx-auto w-full max-w-5xl min-w-0 flex-1 lg:max-w-6xl lg:pb-10 {isHome
+			class="mx-auto w-full max-w-5xl min-w-0 flex-1 lg:max-w-none lg:px-8 lg:pb-10 {isHome
 				? 'pb-6'
 				: 'pb-24'}"
 		>
