@@ -123,94 +123,100 @@
 		</div>
 	</section>
 
-	<section class="ios-section">
-		<div class="ios-section-head">
-			<h2 class="ios-section-header ios-section-header-inline">Overview</h2>
-			<a href="/insights" class="ios-see-all">
-				See all
-				<ChevronRight size={14} strokeWidth={2} />
-			</a>
-		</div>
-		<div class="ios-overview-grid">
-			<div class="ios-overview-card">
-				<div class="ios-card-top-row">
-					<TrendingUp size={18} strokeWidth={1.8} />
+	<div class="ios-dashboard-grid">
+		<div class="ios-dashboard-main">
+			<section class="ios-section">
+				<div class="ios-section-head">
+					<h2 class="ios-section-header ios-section-header-inline">Overview</h2>
+					<a href="/insights" class="ios-see-all">
+						See all
+						<ChevronRight size={14} strokeWidth={2} />
+					</a>
 				</div>
-				<p class="ios-card-label">Community demand</p>
-				<p class="ios-card-value">{demand.label}</p>
-			</div>
-			<div class="ios-overview-card">
-				<div class="ios-card-top-row">
-					<Users size={18} strokeWidth={1.8} />
-				</div>
-				<p class="ios-card-label">Active consumers</p>
-				<p class="ios-card-value">{activeConsumers} online</p>
-			</div>
-			<div class="ios-overview-card ios-overview-span2">
-				<div class="ios-progress-row">
-					<div class="ios-progress-left">
-						<span class="ios-progress-icon" aria-hidden="true">
-							<Leaf size={16} strokeWidth={1.8} />
-						</span>
-						<span>Renewable utilization</span>
+				<div class="ios-overview-grid">
+					<div class="ios-overview-card">
+						<div class="ios-card-top-row">
+							<TrendingUp size={18} strokeWidth={1.8} />
+						</div>
+						<p class="ios-card-label">Community demand</p>
+						<p class="ios-card-value">{demand.label}</p>
 					</div>
-					<span class="ios-progress-value">{utilizationPct}%</span>
-				</div>
-				<div class="ios-progress-track">
-					<div class="ios-progress-fill" style="width: {utilizationPct}%"></div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="ios-section">
-		<h2 class="ios-section-header">Quick Actions</h2>
-		<div class="ios-quick-actions">
-			{#each quickActions as action}
-				{@const Icon = action.icon}
-				<a href={action.href} class="ios-action-item">
-					<span
-						class="ios-action-tile"
-						class:ios-action-tile-primary={action.primary}
-						class:ios-action-tile-secondary={!action.primary}
-					>
-						<Icon size={21} strokeWidth={2} />
-					</span>
-					<span class="ios-action-label">{action.label}</span>
-				</a>
-			{/each}
-		</div>
-	</section>
-
-	<section class="ios-section ios-section-last">
-		<div class="ios-section-head">
-			<h2 class="ios-section-header ios-section-header-inline">Recent Activity</h2>
-			<a href="/transactions" class="ios-see-all">See All</a>
-		</div>
-		<div class="ios-group">
-			{#if $mobileActivityLog.length === 0}
-				<div class="ios-empty-row">
-					<span class="ios-activity-tile ios-activity-generate" aria-hidden="true">
-						<Zap size={16} strokeWidth={1.9} />
-					</span>
-					<span>No activity yet — try generating some credits.</span>
-				</div>
-			{:else}
-				{#each $mobileActivityLog as entry, i (entry.id)}
-					{#if i > 0}<div class="ios-separator"></div>{/if}
-					{@const meta = activityMeta[entry.type] ?? activityMeta.generate}
-					{@const TypeIcon = meta.Icon}
-					<div class="ios-row ios-row-activity">
-						<span class="ios-activity-tile {meta.cls}" aria-hidden="true">
-							<TypeIcon size={16} strokeWidth={1.9} />
-						</span>
-						<span class="ios-row-label ios-row-label-full">{entry.text}</span>
-						<span class="ios-row-meta">{timeAgo(entry.timestamp)}</span>
+					<div class="ios-overview-card">
+						<div class="ios-card-top-row">
+							<Users size={18} strokeWidth={1.8} />
+						</div>
+						<p class="ios-card-label">Active consumers</p>
+						<p class="ios-card-value">{activeConsumers} online</p>
 					</div>
-				{/each}
-			{/if}
+					<div class="ios-overview-card ios-overview-span2">
+						<div class="ios-progress-row">
+							<div class="ios-progress-left">
+								<span class="ios-progress-icon" aria-hidden="true">
+									<Leaf size={16} strokeWidth={1.8} />
+								</span>
+								<span>Renewable utilization</span>
+							</div>
+							<span class="ios-progress-value">{utilizationPct}%</span>
+						</div>
+						<div class="ios-progress-track">
+							<div class="ios-progress-fill" style="width: {utilizationPct}%"></div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="ios-section ios-section-last">
+				<h2 class="ios-section-header">Quick Actions</h2>
+				<div class="ios-quick-actions">
+					{#each quickActions as action}
+						{@const Icon = action.icon}
+						<a href={action.href} class="ios-action-item">
+							<span
+								class="ios-action-tile"
+								class:ios-action-tile-primary={action.primary}
+								class:ios-action-tile-secondary={!action.primary}
+							>
+								<Icon size={21} strokeWidth={2} />
+							</span>
+							<span class="ios-action-label">{action.label}</span>
+						</a>
+					{/each}
+				</div>
+			</section>
 		</div>
-	</section>
+
+		<div class="ios-dashboard-aside">
+			<section class="ios-section ios-section-last">
+				<div class="ios-section-head">
+					<h2 class="ios-section-header ios-section-header-inline">Recent Activity</h2>
+					<a href="/transactions" class="ios-see-all">See All</a>
+				</div>
+				<div class="ios-group">
+					{#if $mobileActivityLog.length === 0}
+						<div class="ios-empty-row">
+							<span class="ios-activity-tile ios-activity-generate" aria-hidden="true">
+								<Zap size={16} strokeWidth={1.9} />
+							</span>
+							<span>No activity yet — try generating some credits.</span>
+						</div>
+					{:else}
+						{#each $mobileActivityLog as entry, i (entry.id)}
+							{#if i > 0}<div class="ios-separator"></div>{/if}
+							{@const meta = activityMeta[entry.type] ?? activityMeta.generate}
+							{@const TypeIcon = meta.Icon}
+							<div class="ios-row ios-row-activity">
+								<span class="ios-activity-tile {meta.cls}" aria-hidden="true">
+									<TypeIcon size={16} strokeWidth={1.9} />
+								</span>
+								<span class="ios-row-label ios-row-label-full">{entry.text}</span>
+								<span class="ios-row-meta">{timeAgo(entry.timestamp)}</span>
+							</div>
+						{/each}
+					{/if}
+				</div>
+			</section>
+		</div>
+	</div>
 </div>
 
 <style>
@@ -689,7 +695,7 @@
 		}
 
 		.ios-overview-grid {
-			grid-template-columns: repeat(4, 1fr);
+			grid-template-columns: repeat(2, 1fr);
 			gap: 14px;
 		}
 
@@ -702,8 +708,7 @@
 		}
 
 		.ios-quick-actions {
-			max-width: 480px;
-			gap: 14px;
+			gap: 18px;
 		}
 
 		.ios-action-tile {
@@ -713,6 +718,16 @@
 
 		.ios-row {
 			padding: 14px 18px;
+		}
+
+		/* Hero stays full width; below it the page splits into a main column
+		   (Overview + Quick Actions) and a persistent Recent Activity rail,
+		   instead of one narrow stacked column with empty space on the right. */
+		.ios-dashboard-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 360px;
+			gap: 0 28px;
+			align-items: start;
 		}
 	}
 </style>
