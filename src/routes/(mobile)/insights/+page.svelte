@@ -9,9 +9,9 @@
 	import { transactions, walletCredits } from '$stores/simulation';
 
 	const INSIGHT_HUB = [
-		{ label: 'Forecast', href: '/forecast-mobile' },
-		{ label: 'Community', href: '/community-mobile' },
-		{ label: 'Insights', href: '/insights-mobile' }
+		{ label: 'Forecast', href: '/forecast' },
+		{ label: 'Community', href: '/community' },
+		{ label: 'Insights', href: '/insights' }
 	];
 
 	// Household baseline, matching screen 6's numbers (Today's Production 48
@@ -437,6 +437,36 @@
 		.ios-card-value,
 		.ios-insight-title {
 			color: var(--color-ink);
+		}
+	}
+
+	/* Desktop — three even columns (the carbon-offset card no longer needs
+	   to span two), and the AI suggestions list becomes a two-column grid. */
+	@media (min-width: 1024px) {
+		.ios-overview-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.ios-overview-span2 {
+			grid-column: auto;
+		}
+
+		.ios-group {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 10px;
+			background: transparent;
+			border: none;
+		}
+
+		.ios-row {
+			border-radius: 12px;
+			border: 1px solid var(--color-rule);
+			background: var(--color-page);
+		}
+
+		.ios-separator {
+			display: none;
 		}
 	}
 </style>

@@ -80,7 +80,7 @@
 			</div>
 
 			<div class="mt-6 flex w-full max-w-xs flex-col gap-3">
-				<button type="button" onclick={() => goto('/ledger-mobile')} class="ios-primary-btn">
+				<button type="button" onclick={() => goto('/ledger')} class="ios-primary-btn">
 					View Ledger
 				</button>
 				<button type="button" onclick={() => goto('/home')} class="ios-secondary-btn">
@@ -338,6 +338,28 @@
 			background: var(--color-page);
 			border: 1px solid var(--color-rule);
 			color: var(--color-ink);
+		}
+	}
+
+	/* Desktop — already a centered flex column; just give the seal, title
+	   and card more room. */
+	@media (min-width: 1024px) {
+		.seal {
+			height: 96px;
+			width: 96px;
+		}
+
+		.ios-title {
+			font-size: 28px;
+		}
+
+		.ios-subtitle {
+			max-width: 380px;
+			font-size: 16px;
+		}
+
+		.ios-card {
+			max-width: 400px;
 		}
 	}
 </style>

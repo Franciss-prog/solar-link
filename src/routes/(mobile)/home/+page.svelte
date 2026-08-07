@@ -65,8 +65,8 @@
 		{ href: '/generate', label: 'Generate', icon: Zap, primary: true },
 		{ href: '/marketplace', label: 'Market', icon: Store, primary: false },
 		{ href: '/ai-matching', label: 'AI Match', icon: Bot, primary: false },
-		{ href: '/ledger-mobile', label: 'Ledger', icon: FileText, primary: false },
-		{ href: '/forecast-mobile', label: 'Insights', icon: TrendingUp, primary: false }
+		{ href: '/ledger', label: 'Ledger', icon: FileText, primary: false },
+		{ href: '/forecast', label: 'Insights', icon: TrendingUp, primary: false }
 	];
 </script>
 
@@ -126,7 +126,7 @@
 	<section class="ios-section">
 		<div class="ios-section-head">
 			<h2 class="ios-section-header ios-section-header-inline">Overview</h2>
-			<a href="/insights-mobile" class="ios-see-all">
+			<a href="/insights" class="ios-see-all">
 				See all
 				<ChevronRight size={14} strokeWidth={2} />
 			</a>
@@ -185,7 +185,7 @@
 	<section class="ios-section ios-section-last">
 		<div class="ios-section-head">
 			<h2 class="ios-section-header ios-section-header-inline">Recent Activity</h2>
-			<a href="/transactions-mobile" class="ios-see-all">See All</a>
+			<a href="/transactions" class="ios-see-all">See All</a>
 		</div>
 		<div class="ios-group">
 			{#if $mobileActivityLog.length === 0}
@@ -662,5 +662,57 @@
 		padding: 16px 14px;
 		font-size: 14px;
 		color: var(--ios-label-secondary);
+	}
+
+	/* Desktop — the phone-width column gets room to breathe: a taller hero,
+	   a wider overview grid, and roomier list rows instead of a stretched
+	   single column. */
+	@media (min-width: 1024px) {
+		.ios-nav-bar {
+			padding: 24px 4px 16px;
+		}
+
+		.ios-large-title {
+			font-size: 34px;
+		}
+
+		.ios-section {
+			padding: 0 4px;
+		}
+
+		.ios-hero-card {
+			height: 240px;
+		}
+
+		.ios-hero-amount {
+			font-size: 68px;
+		}
+
+		.ios-overview-grid {
+			grid-template-columns: repeat(4, 1fr);
+			gap: 14px;
+		}
+
+		.ios-overview-span2 {
+			grid-column: span 2;
+		}
+
+		.ios-overview-card {
+			padding: 18px;
+		}
+
+		.ios-quick-actions {
+			max-width: 480px;
+			gap: 14px;
+		}
+
+		.ios-action-tile {
+			width: 58px;
+			height: 58px;
+		}
+
+		.ios-row {
+			padding: 14px 18px;
+		}
 	}
 </style>

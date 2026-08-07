@@ -655,4 +655,28 @@
 			background: var(--color-purple-accent);
 		}
 	}
+
+	/* Desktop — centered column, wider hero + two-column match list. */
+	@media (min-width: 1024px) {
+		.ios-page {
+			max-width: 640px;
+			margin: 0 auto;
+		}
+
+		.ios-hero-card {
+			padding: 28px;
+		}
+
+		.ios-hero-text {
+			max-width: 36ch;
+			font-size: 26px;
+		}
+
+		.ios-approve-btn {
+			width: auto;
+			min-width: 280px;
+			margin: 0 auto;
+			display: block;
+		}
+	}
 </style>

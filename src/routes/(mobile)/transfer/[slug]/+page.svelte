@@ -929,4 +929,28 @@
 			background: var(--color-purple-accent);
 		}
 	}
+
+	/* Desktop — centered detail column, wider hero, roomier CTA. */
+	@media (min-width: 1024px) {
+		.ios-page {
+			max-width: 640px;
+			margin: 0 auto;
+		}
+
+		.ios-hero-card {
+			min-height: 190px;
+			padding: 28px;
+		}
+
+		.ios-hero-amount {
+			font-size: 62px;
+		}
+
+		.ios-confirm-btn {
+			width: auto;
+			min-width: 260px;
+			margin: 0 auto;
+			display: block;
+		}
+	}
 </style>

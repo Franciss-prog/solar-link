@@ -1,9 +1,6 @@
 // @ts-nocheck
-// Desktop-width detection for the mobile route group. The mobile iOS redesign
-// is phone-first: at true desktop widths (≥1024px — the same breakpoint where
-// the desktop Sidebar becomes a static rail) the mobile-flow pages render the
-// ORIGINAL desktop passbook pages instead of the iOS pages. Phones and tablets
-// below lg keep the new iOS design untouched.
+// Desktop-width detection (≥1024px), for responsive branching inside
+// components that need JS (not just CSS) awareness of the viewport.
 //
 // `isDesktop` is intentionally NOT persisted to sessionStorage — it reflects
 // the live viewport, so it's a plain matchMedia-driven writable.

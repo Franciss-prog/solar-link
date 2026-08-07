@@ -45,18 +45,6 @@
 	--color-text-muted: var(--color-ink-soft);
 	--color-blockchain: var(--color-purple-accent);
 
-	/* Sidebar chrome — its own register so it can read as a white ledger
-	   spine in light and a black-purple cover after hours, independent of
-	   the content page surface. */
-	--color-sidebar: var(--color-page);
-	--color-sidebar-raised: var(--color-page-muted);
-	--color-sidebar-ink: var(--color-ink-soft);
-	--color-sidebar-ink-strong: var(--color-ink);
-	--color-sidebar-border: var(--color-rule);
-	--color-sidebar-seam: rgba(252, 169, 33, 0.9);
-	--color-sidebar-active-wash: rgba(252, 169, 33, 0.1);
-	--color-scrim: rgba(23, 10, 56, 0.42);
-
 	/* Depth cue for page surfaces (flips in dark mode). */
 	--paper-inner-highlight: rgba(255, 255, 255, 0.4);
 	--paper-shadow: 0 6px 16px rgba(23, 10, 56, 0.16);
@@ -91,15 +79,6 @@
 	--color-teal: var(--color-purple-accent);
 	--color-danger: #f0655c;
 
-	--color-sidebar: #0a0518;
-	--color-sidebar-raised: #1a1140;
-	--color-sidebar-ink: #a79ed0;
-	--color-sidebar-ink-strong: #f4f0ff;
-	--color-sidebar-border: #241c4a;
-	--color-sidebar-seam: rgba(252, 176, 47, 0.85);
-	--color-sidebar-active-wash: rgba(252, 176, 47, 0.14);
-	--color-scrim: rgba(3, 1, 8, 0.6);
-
 	--paper-inner-highlight: rgba(255, 255, 255, 0.05);
 	--paper-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
 	--hero-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
@@ -118,25 +97,17 @@ body {
    untouched so the desktop layouts still show a visible scrollbar. */
 @media (max-width: 1023px) {
 	html,
-	body,
-	.mobile-outer,
-	.mobile-frame {
+	body {
 		scrollbar-width: none;
 		-ms-overflow-style: none;
-	}
-
-	/* Kill horizontal page scroll on mobile. `clip` (not `hidden`) so the
-	   sticky bottom tab bar keeps working — `hidden` would turn the element
-	   into a scroll container and break `position: sticky`. */
-	html,
-	body {
+		/* Kill horizontal page scroll on mobile. `clip` (not `hidden`) so the
+		   sticky bottom tab bar keeps working — `hidden` would turn the element
+		   into a scroll container and break `position: sticky`. */
 		overflow-x: clip;
 	}
 
 	html::-webkit-scrollbar,
-	body::-webkit-scrollbar,
-	.mobile-outer::-webkit-scrollbar,
-	.mobile-frame::-webkit-scrollbar {
+	body::-webkit-scrollbar {
 		display: none;
 		width: 0;
 		height: 0;
@@ -224,12 +195,6 @@ h6 {
 		opacity: 1;
 		transform: scale(1) rotate(0deg);
 	}
-}
-
-.app-shell {
-	min-height: 100vh;
-	display: flex;
-	flex-direction: column;
 }
 
 /* Value numbers (credits, peso, block indices) — Inter with tabular figures
@@ -323,24 +288,6 @@ h6 {
 	}
 }
 
-.mobile-outer {
-	background: var(--color-page-muted);
-}
-
-.mobile-frame {
-	background: var(--color-page);
-}
-
-.mobile-bottom-nav {
-	background: var(--color-page);
-	border-top: 1px solid var(--color-rule);
-}
-
-.mobile-sidebar {
-	background: var(--color-page);
-	border-right: 1px solid var(--color-rule);
-}
-
 .brand-panel {
 	background: linear-gradient(160deg, var(--color-purple-accent) 0%, var(--color-cover-deep) 100%);
 }
@@ -381,13 +328,6 @@ h6 {
 	body {
 		/* iOS systemBackground — pure white */
 		background: #ffffff;
-	}
-
-	/* Outer grouped-list canvas — same cool gray as every page's .ios-page
-	   canvas so scrolling never reveals a mismatched gray band behind the
-	   bottom padding or in the overscroll area. */
-	.mobile-outer {
-		background: #f8f9fc !important;
 	}
 }
 

@@ -9,9 +9,9 @@
 	import { seedContracts } from '$data/mockTransactions';
 
 	const TX_HUB = [
-		{ label: 'History', href: '/transactions-mobile' },
-		{ label: 'Ledger', href: '/ledger-mobile' },
-		{ label: 'Contracts', href: '/contracts-mobile' }
+		{ label: 'History', href: '/transactions' },
+		{ label: 'Ledger', href: '/ledger' },
+		{ label: 'Contracts', href: '/contracts' }
 	];
 
 	const sealedStatuses = ['Confirmed', 'Executed'];
@@ -672,6 +672,37 @@
 
 		.ios-flow-card :global(svg) {
 			color: var(--color-ink-soft);
+		}
+	}
+
+	/* Desktop — the hero contract card gets more room, and the sealed/pending
+	   contract list becomes a two-column card grid. */
+	@media (min-width: 1024px) {
+		.ios-hero-contract {
+			padding: 28px;
+			min-height: 200px;
+		}
+
+		.ios-contract-parties {
+			font-size: 20px;
+		}
+
+		.ios-group:has(.ios-contract-row) {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 10px;
+			background: transparent;
+			border: none;
+		}
+
+		.ios-contract-row {
+			border-radius: 12px;
+			border: 1px solid var(--color-rule);
+			background: var(--color-page);
+		}
+
+		.ios-group:has(.ios-contract-row) .ios-separator {
+			display: none;
 		}
 	}
 </style>

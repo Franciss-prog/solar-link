@@ -11,9 +11,9 @@
 	import { transactions } from '$stores/simulation';
 
 	const TX_HUB = [
-		{ label: 'History', href: '/transactions-mobile' },
-		{ label: 'Ledger', href: '/ledger-mobile' },
-		{ label: 'Contracts', href: '/contracts-mobile' }
+		{ label: 'History', href: '/transactions' },
+		{ label: 'Ledger', href: '/ledger' },
+		{ label: 'Contracts', href: '/contracts' }
 	];
 
 	const TYPE_FILTERS = [
@@ -888,6 +888,32 @@
 
 		.ios-tx-amount-share {
 			color: var(--color-purple-accent);
+		}
+	}
+
+	/* Desktop — search row stays a manageable width, each date group's rows
+	   become a two-column card grid instead of one long stretched list. */
+	@media (min-width: 1024px) {
+		.ios-search-row {
+			max-width: 560px;
+		}
+
+		.ios-group {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 10px;
+			background: transparent;
+			border: none;
+		}
+
+		.ios-tx-row {
+			border-radius: 12px;
+			border: 1px solid var(--color-rule);
+			background: var(--color-page);
+		}
+
+		.ios-separator {
+			display: none;
 		}
 	}
 </style>

@@ -726,4 +726,42 @@
 			color: var(--color-ink-soft);
 		}
 	}
+
+	/* Desktop — three-up lifetime stats, and settings rows become a
+	   two-column grid instead of one long stretched list. */
+	@media (min-width: 1024px) {
+		.ios-hero-profile {
+			padding: 28px;
+		}
+
+		.ios-overview-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.ios-overview-span2 {
+			grid-column: auto;
+		}
+
+		.ios-group {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 10px;
+			background: transparent;
+			border: none;
+		}
+
+		.ios-row {
+			border-radius: 12px;
+			border: 1px solid var(--color-rule);
+			background: var(--color-page);
+		}
+
+		.ios-row-danger {
+			grid-column: 1 / -1;
+		}
+
+		.ios-separator {
+			display: none;
+		}
+	}
 </style>

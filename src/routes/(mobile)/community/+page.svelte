@@ -8,9 +8,9 @@
 	import { communityMembers, sellers, transactions } from '$stores/simulation';
 
 	const INSIGHT_HUB = [
-		{ label: 'Forecast', href: '/forecast-mobile' },
-		{ label: 'Community', href: '/community-mobile' },
-		{ label: 'Insights', href: '/insights-mobile' }
+		{ label: 'Forecast', href: '/forecast' },
+		{ label: 'Community', href: '/community' },
+		{ label: 'Insights', href: '/insights' }
 	];
 
 	const creditToKwh = 0.85;
@@ -130,55 +130,57 @@
 		</div>
 	</section>
 
-	<!-- ── Credit Distribution — inset grouped card with bars ── -->
-	<section class="ios-section">
-		<h2 class="ios-section-header">Credit Distribution</h2>
-		<div class="ios-chart-card">
-			<p class="ios-chart-caption">Credits available per pool contributor</p>
-			<div class="ios-dist-bars">
-				{#each distribution as d, i (d.label + i)}
-					<div class="ios-dist-col" title={`${d.label}: ${d.value} credits`}>
-						<div
-							class="ios-bar"
-							style={`height:${Math.max(8, (d.value / maxDistribution) * 100)}%`}
-						></div>
-						<span class="ios-chart-label">{d.label}</span>
-					</div>
-				{/each}
-			</div>
-		</div>
-	</section>
-
-	<!-- ── Consumer Types — inset grouped card with donut ── -->
-	<section class="ios-section ios-section-last">
-		<h2 class="ios-section-header">Consumer Types</h2>
-		<div class="ios-chart-card">
-			<div class="ios-donut-wrap">
-				<div
-					class="ios-donut"
-					style={`background: conic-gradient(${donutStops
-						.map((s) => `${s.color} ${s.start}% ${s.end}%`)
-						.join(', ')});`}
-					role="img"
-					aria-label="Community members by consumer type"
-				>
-					<div class="ios-donut-hole">
-						<span class="ios-donut-total">{consumerTotal}</span>
-						<span class="ios-donut-caption">members</span>
-					</div>
+	<div class="ios-charts-row">
+		<!-- ── Credit Distribution — inset grouped card with bars ── -->
+		<section class="ios-section">
+			<h2 class="ios-section-header">Credit Distribution</h2>
+			<div class="ios-chart-card">
+				<p class="ios-chart-caption">Credits available per pool contributor</p>
+				<div class="ios-dist-bars">
+					{#each distribution as d, i (d.label + i)}
+						<div class="ios-dist-col" title={`${d.label}: ${d.value} credits`}>
+							<div
+								class="ios-bar"
+								style={`height:${Math.max(8, (d.value / maxDistribution) * 100)}%`}
+							></div>
+							<span class="ios-chart-label">{d.label}</span>
+						</div>
+					{/each}
 				</div>
 			</div>
-			<div class="ios-legend">
-				{#each consumerTypes as segment (segment.label)}
-					<div class="ios-legend-row">
-						<span class="ios-legend-dot" style={`background:${segment.color};`}></span>
-						<span class="ios-legend-label">{segment.label}</span>
-						<span class="ios-legend-value">{segment.value}</span>
+		</section>
+
+		<!-- ── Consumer Types — inset grouped card with donut ── -->
+		<section class="ios-section ios-section-last">
+			<h2 class="ios-section-header">Consumer Types</h2>
+			<div class="ios-chart-card">
+				<div class="ios-donut-wrap">
+					<div
+						class="ios-donut"
+						style={`background: conic-gradient(${donutStops
+							.map((s) => `${s.color} ${s.start}% ${s.end}%`)
+							.join(', ')});`}
+						role="img"
+						aria-label="Community members by consumer type"
+					>
+						<div class="ios-donut-hole">
+							<span class="ios-donut-total">{consumerTotal}</span>
+							<span class="ios-donut-caption">members</span>
+						</div>
 					</div>
-				{/each}
+				</div>
+				<div class="ios-legend">
+					{#each consumerTypes as segment (segment.label)}
+						<div class="ios-legend-row">
+							<span class="ios-legend-dot" style={`background:${segment.color};`}></span>
+							<span class="ios-legend-label">{segment.label}</span>
+							<span class="ios-legend-value">{segment.value}</span>
+						</div>
+					{/each}
+				</div>
 			</div>
-		</div>
-	</section>
+		</section>
+	</div>
 </div>
 
 <style>
@@ -525,6 +527,35 @@
 
 		.ios-donut-hole {
 			background: var(--color-page);
+		}
+	}
+
+	/* Desktop — headline stats spread across four columns, and distribution
+	   + consumer-type charts sit side by side with a bigger donut. */
+	@media (min-width: 1024px) {
+		.ios-overview-grid {
+			grid-template-columns: repeat(4, 1fr);
+		}
+
+		.ios-charts-row {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 16px;
+			align-items: start;
+		}
+
+		.ios-dist-bars {
+			height: 140px;
+		}
+
+		.ios-donut {
+			width: 180px;
+			height: 180px;
+		}
+
+		.ios-donut-hole {
+			width: 118px;
+			height: 118px;
 		}
 	}
 </style>

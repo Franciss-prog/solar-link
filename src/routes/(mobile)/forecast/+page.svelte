@@ -22,9 +22,9 @@
 	import { logActivity } from '$stores/mobile';
 
 	const INSIGHT_HUB = [
-		{ label: 'Forecast', href: '/forecast-mobile' },
-		{ label: 'Community', href: '/community-mobile' },
-		{ label: 'Insights', href: '/insights-mobile' }
+		{ label: 'Forecast', href: '/forecast' },
+		{ label: 'Community', href: '/community' },
+		{ label: 'Insights', href: '/insights' }
 	];
 
 	const hourlyForecast = generateHourlyForecast();
@@ -127,46 +127,48 @@
 		</div>
 	</section>
 
-	<!-- ── Weekly Forecast — inset grouped card ── -->
-	<section class="ios-section">
-		<h2 class="ios-section-header">Weekly Forecast</h2>
-		<div class="ios-chart-card">
-			<div class="ios-chart-bars ios-chart-bars-week">
-				{#each weeklyOutlook.days as day (day.day)}
-					{@const peak = weeklyOutlook.peakDay?.day === day.day}
-					<div class="ios-chart-col" title={`${day.day}: ${day.projectedKwh} kWh`}>
-						<div
-							class="ios-bar"
-							class:ios-bar-gold={peak}
-							style={`height:${Math.max(6, (day.projectedKwh / maxWeeklyKwh) * 100)}%`}
-						></div>
-						<span class="ios-chart-label" class:ios-chart-label-gold={peak}>{day.day}</span>
-					</div>
-				{/each}
+	<div class="ios-charts-row">
+		<!-- ── Weekly Forecast — inset grouped card ── -->
+		<section class="ios-section">
+			<h2 class="ios-section-header">Weekly Forecast</h2>
+			<div class="ios-chart-card">
+				<div class="ios-chart-bars ios-chart-bars-week">
+					{#each weeklyOutlook.days as day (day.day)}
+						{@const peak = weeklyOutlook.peakDay?.day === day.day}
+						<div class="ios-chart-col" title={`${day.day}: ${day.projectedKwh} kWh`}>
+							<div
+								class="ios-bar"
+								class:ios-bar-gold={peak}
+								style={`height:${Math.max(6, (day.projectedKwh / maxWeeklyKwh) * 100)}%`}
+							></div>
+							<span class="ios-chart-label" class:ios-chart-label-gold={peak}>{day.day}</span>
+						</div>
+					{/each}
+				</div>
 			</div>
-		</div>
-	</section>
+		</section>
 
-	<!-- ── Hourly demand — inset grouped card ── -->
-	<section class="ios-section">
-		<h2 class="ios-section-header">Today's Hourly Demand</h2>
-		<div class="ios-chart-card">
-			<div class="ios-chart-bars ios-chart-bars-hour">
-				{#each hourlyForecast as entry (entry.hour)}
-					<div
-						class="ios-bar ios-bar-hour"
-						style={`height:${Math.max(4, (entry.projectedKwh / maxHourlyKwh) * 100)}%`}
-						title={`${entry.label}: ${entry.projectedKwh} kWh`}
-					></div>
-				{/each}
+		<!-- ── Hourly demand — inset grouped card ── -->
+		<section class="ios-section">
+			<h2 class="ios-section-header">Today's Hourly Demand</h2>
+			<div class="ios-chart-card">
+				<div class="ios-chart-bars ios-chart-bars-hour">
+					{#each hourlyForecast as entry (entry.hour)}
+						<div
+							class="ios-bar ios-bar-hour"
+							style={`height:${Math.max(4, (entry.projectedKwh / maxHourlyKwh) * 100)}%`}
+							title={`${entry.label}: ${entry.projectedKwh} kWh`}
+						></div>
+					{/each}
+				</div>
+				<div class="ios-chart-axis">
+					<span>12AM</span>
+					<span>12PM</span>
+					<span>11PM</span>
+				</div>
 			</div>
-			<div class="ios-chart-axis">
-				<span>12AM</span>
-				<span>12PM</span>
-				<span>11PM</span>
-			</div>
-		</div>
-	</section>
+		</section>
+	</div>
 
 	<!-- ── Reserve for peak — inset grouped list + gold pill ── -->
 	<section class="ios-section">
@@ -721,6 +723,34 @@
 		.ios-feedback {
 			background: var(--color-page-muted);
 			color: var(--color-brass);
+		}
+	}
+
+	/* Desktop — weekly + hourly charts sit side by side and grow taller;
+	   the hero prediction card gets more room. */
+	@media (min-width: 1024px) {
+		.ios-hero-forecast {
+			min-height: 220px;
+			padding: 28px;
+		}
+
+		.ios-hero-title {
+			font-size: 32px;
+		}
+
+		.ios-charts-row {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 16px;
+			align-items: start;
+		}
+
+		.ios-chart-bars {
+			height: 140px;
+		}
+
+		.ios-chart-bars-hour {
+			height: 120px;
 		}
 	}
 </style>

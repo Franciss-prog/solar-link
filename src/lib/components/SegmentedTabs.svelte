@@ -14,9 +14,9 @@
 	// their own `icon` prop.
 	/** @type {Record<string, any>} */
 	const HUB_ICONS = {
-		'/transactions-mobile': Clock,
-		'/ledger-mobile': FileText,
-		'/contracts-mobile': FileCheck2
+		'/transactions': Clock,
+		'/ledger': FileText,
+		'/contracts': FileCheck2
 	};
 
 	// Module-level so the pill can genuinely glide from the previously-active

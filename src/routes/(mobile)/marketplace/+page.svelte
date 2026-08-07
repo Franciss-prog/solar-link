@@ -749,4 +749,40 @@
 			background: var(--color-purple-accent);
 		}
 	}
+
+	/* Desktop — member list becomes a two-column card grid instead of a
+	   single stretched column of rows. */
+	@media (min-width: 1024px) {
+		.ios-section {
+			padding: 0 4px;
+		}
+
+		.ios-large-title {
+			font-size: 34px;
+		}
+
+		.ios-search-row {
+			max-width: 480px;
+		}
+
+		.ios-group {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 12px;
+			background: transparent;
+			border: none;
+		}
+
+		.ios-row-member {
+			align-items: flex-start;
+			border-radius: 14px;
+			border: 1px solid var(--color-rule);
+			background: var(--color-page);
+			padding: 16px;
+		}
+
+		.ios-separator {
+			display: none;
+		}
+	}
 </style>

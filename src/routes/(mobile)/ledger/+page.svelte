@@ -17,9 +17,9 @@
 	import { sellers, transactions } from '$stores/simulation';
 
 	const TX_HUB = [
-		{ label: 'History', href: '/transactions-mobile' },
-		{ label: 'Ledger', href: '/ledger-mobile' },
-		{ label: 'Contracts', href: '/contracts-mobile' }
+		{ label: 'History', href: '/transactions' },
+		{ label: 'Ledger', href: '/ledger' },
+		{ label: 'Contracts', href: '/contracts' }
 	];
 
 	const hourlyForecast = generateHourlyForecast();
@@ -78,72 +78,74 @@
 	<!-- ── Hub segmented control (History / Ledger / Contracts) ── -->
 	<SegmentedTabs items={TX_HUB} />
 
-	<!-- ── Overview — inset grouped list ── -->
-	<section class="ios-section">
-		<h2 class="ios-section-header">Overview</h2>
-		<div class="ios-group">
-			<div class="ios-row">
-				<span class="ios-tile ios-tile-purple" aria-hidden="true">
-					<ArrowLeftRight size={16} strokeWidth={1.9} />
-				</span>
-				<span class="ios-row-label">Transactions</span>
-				<span class="ios-row-value">{typeCounts.transaction}</span>
+	<div class="ios-overview-chain-row">
+		<!-- ── Overview — inset grouped list ── -->
+		<section class="ios-section">
+			<h2 class="ios-section-header">Overview</h2>
+			<div class="ios-group">
+				<div class="ios-row">
+					<span class="ios-tile ios-tile-purple" aria-hidden="true">
+						<ArrowLeftRight size={16} strokeWidth={1.9} />
+					</span>
+					<span class="ios-row-label">Transactions</span>
+					<span class="ios-row-value">{typeCounts.transaction}</span>
+				</div>
+				<div class="ios-separator"></div>
+				<div class="ios-row">
+					<span class="ios-tile ios-tile-purple" aria-hidden="true">
+						<Share2 size={16} strokeWidth={1.9} />
+					</span>
+					<span class="ios-row-label">Allocations</span>
+					<span class="ios-row-value">{typeCounts.allocation}</span>
+				</div>
+				<div class="ios-separator"></div>
+				<div class="ios-row">
+					<span class="ios-tile ios-tile-gold" aria-hidden="true">
+						<Lightbulb size={16} strokeWidth={1.9} />
+					</span>
+					<span class="ios-row-label">AI Logs</span>
+					<span class="ios-row-value">{typeCounts['ai-log']}</span>
+				</div>
 			</div>
-			<div class="ios-separator"></div>
-			<div class="ios-row">
-				<span class="ios-tile ios-tile-purple" aria-hidden="true">
-					<Share2 size={16} strokeWidth={1.9} />
-				</span>
-				<span class="ios-row-label">Allocations</span>
-				<span class="ios-row-value">{typeCounts.allocation}</span>
-			</div>
-			<div class="ios-separator"></div>
-			<div class="ios-row">
-				<span class="ios-tile ios-tile-gold" aria-hidden="true">
-					<Lightbulb size={16} strokeWidth={1.9} />
-				</span>
-				<span class="ios-row-label">AI Logs</span>
-				<span class="ios-row-value">{typeCounts['ai-log']}</span>
-			</div>
-		</div>
-	</section>
+		</section>
 
-	<!-- ── Chain — depth + Mine Block ── -->
-	<section class="ios-section">
-		<h2 class="ios-section-header">Chain</h2>
-		<div class="ios-chain-card">
-			<div class="ios-row">
-				<span class="ios-tile ios-tile-gold" aria-hidden="true">
-					<Coins size={16} strokeWidth={1.9} />
-				</span>
-				<span class="ios-row-label">Chain depth</span>
-				<span class="ios-row-value">{blocks.length} blocks</span>
+		<!-- ── Chain — depth + Mine Block ── -->
+		<section class="ios-section">
+			<h2 class="ios-section-header">Chain</h2>
+			<div class="ios-chain-card">
+				<div class="ios-row">
+					<span class="ios-tile ios-tile-gold" aria-hidden="true">
+						<Coins size={16} strokeWidth={1.9} />
+					</span>
+					<span class="ios-row-label">Chain depth</span>
+					<span class="ios-row-value">{blocks.length} blocks</span>
+				</div>
+				<div class="ios-separator"></div>
+				<div class="ios-row">
+					<span class="ios-tile ios-tile-purple" aria-hidden="true">
+						<ShieldCheck size={16} strokeWidth={1.9} />
+					</span>
+					<span class="ios-row-label">Integrity</span>
+					<span class="ios-row-value ios-row-value-muted">Immutable</span>
+				</div>
+				<div class="ios-mine-wrap">
+					<button
+						type="button"
+						onclick={mineNewBlock}
+						class="ios-mine-btn"
+						class:ios-mine-btn-mined={justMined}
+					>
+						{#if justMined}
+							<Check size={16} strokeWidth={2.6} aria-hidden="true" />
+							Mined!
+						{:else}
+							Mine Block
+						{/if}
+					</button>
+				</div>
 			</div>
-			<div class="ios-separator"></div>
-			<div class="ios-row">
-				<span class="ios-tile ios-tile-purple" aria-hidden="true">
-					<ShieldCheck size={16} strokeWidth={1.9} />
-				</span>
-				<span class="ios-row-label">Integrity</span>
-				<span class="ios-row-value ios-row-value-muted">Immutable</span>
-			</div>
-			<div class="ios-mine-wrap">
-				<button
-					type="button"
-					onclick={mineNewBlock}
-					class="ios-mine-btn"
-					class:ios-mine-btn-mined={justMined}
-				>
-					{#if justMined}
-						<Check size={16} strokeWidth={2.6} aria-hidden="true" />
-						Mined!
-					{:else}
-						Mine Block
-					{/if}
-				</button>
-			</div>
-		</div>
-	</section>
+		</section>
+	</div>
 
 	<!-- ── Blocks — inset grouped list ── -->
 	<section class="ios-section ios-section-list">
@@ -575,6 +577,35 @@
 		.ios-mine-btn {
 			background: var(--color-brass);
 			color: var(--color-cover-deep);
+		}
+	}
+
+	/* Desktop — Overview and Chain sit side by side, and mined blocks become
+	   a two-column card grid instead of one long stretched list. */
+	@media (min-width: 1024px) {
+		.ios-overview-chain-row {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 16px;
+			align-items: start;
+		}
+
+		.ios-group {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 10px;
+			background: transparent;
+			border: none;
+		}
+
+		.ios-block-row {
+			border-radius: 12px;
+			border: 1px solid var(--color-rule);
+			background: var(--color-page);
+		}
+
+		.ios-section-list .ios-separator {
+			display: none;
 		}
 	}
 </style>

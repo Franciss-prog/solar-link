@@ -2,14 +2,13 @@
 import { get, writable } from 'svelte/store';
 
 /**
- * Theme + sidebar chrome state. Persisted through the same sessionStorage
- * convention as simulation.js so a demo resets between sessions (never
- * localStorage). All storage + DOM access is guarded for SSR, since routes
- * render on the server first.
+ * Theme state. Persisted through the same sessionStorage convention as
+ * simulation.js so a demo resets between sessions (never localStorage). All
+ * storage + DOM access is guarded for SSR, since routes render on the server
+ * first.
  */
 
 const THEME_KEY = 'solarlink:theme';
-const RAIL_KEY = 'solarlink:navCollapsed';
 
 function readSession(key, fallback) {
 	if (typeof window === 'undefined') return fallback;
@@ -29,11 +28,7 @@ function writeSession(key, value) {
 /** 'light' | 'dark' — the passbook read under a white desk lamp, or after hours. */
 export const theme = writable('light');
 
-/** Desktop rail collapsed to icon-only. */
-export const navCollapsed = writable(false);
-
 theme.subscribe((value) => writeSession(THEME_KEY, value));
-navCollapsed.subscribe((value) => writeSession(RAIL_KEY, value));
 
 function applyThemeAttribute(value) {
 	if (typeof document === 'undefined') return;
@@ -65,11 +60,6 @@ export function initThemePreferences() {
 
 	theme.set(resolved);
 	applyThemeAttribute(resolved);
-	navCollapsed.set(readSession(RAIL_KEY, false));
-}
-
-export function toggleNav() {
-	navCollapsed.update((value) => !value);
 }
 
 /**
