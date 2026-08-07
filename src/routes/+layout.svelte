@@ -160,7 +160,7 @@
 	     content column widens with viewport. -->
 	<div class="flex min-h-screen w-full flex-col lg:bg-(--color-page-muted)">
 		<header
-			class="sticky top-0 z-40 hidden items-center gap-6 border-b border-(--color-rule) bg-(--color-page) px-0 py-3 lg:flex"
+			class="sticky top-0 z-40 hidden items-center gap-6 border-b border-(--color-rule) bg-(--color-page) px-6 py-3 lg:flex"
 		>
 			<a href="/home" class="flex shrink-0 items-center gap-2">
 				<img src={logo} alt="SolarLink" class="h-8 w-8 object-contain" />
@@ -186,7 +186,7 @@
 		</header>
 
 		<div
-			class="mx-auto w-full max-w-5xl min-w-0 flex-1 lg:max-w-none lg:px-0 lg:pb-10 {isHome
+			class="mx-auto w-full max-w-5xl min-w-0 flex-1 lg:max-w-none lg:px-6 lg:pb-10 {isHome
 				? 'pb-6'
 				: 'pb-24'}"
 		>

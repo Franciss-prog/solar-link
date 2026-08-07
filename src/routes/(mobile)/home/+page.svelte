@@ -765,6 +765,16 @@
 		color: var(--ios-label-tertiary);
 	}
 
+	/* Tablet/desktop passthrough — same background swap every other page
+	   already does at this breakpoint, so Home's canvas doesn't seam
+	   against the shared layout's lg:bg-page-muted wrapper. Phone width
+	   (below 768px) keeps the iOS off-white untouched. */
+	@media (min-width: 768px) {
+		.ios-page {
+			background: var(--color-page-muted);
+		}
+	}
+
 	/* Desktop — the phone-width column gets room to breathe: a taller hero,
 	   a wider overview grid, and roomier list rows instead of a stretched
 	   single column. */
