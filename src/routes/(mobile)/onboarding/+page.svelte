@@ -233,8 +233,8 @@
 		display: flex;
 		flex-direction: column;
 		width: 100%;
-		min-height: 100vh;
-		min-height: 100dvh;
+		height: 100vh;
+		height: 100dvh;
 		background: #ffffff;
 		overflow: hidden;
 	}
@@ -264,7 +264,7 @@
 	.stage {
 		position: relative;
 		width: 100%;
-		height: clamp(500px, 62vh, 580px);
+		height: clamp(300px, 50vh, 560px);
 		overflow: hidden;
 		z-index: 5;
 		flex-shrink: 0;
@@ -286,17 +286,17 @@
 
 	/* Per-slide circle position: right -> center (full coverage) -> left */
 	.stage[data-slide='0'] .blob {
-		top: -230px;
+		top: calc(clamp(300px, 50vh, 560px) - 720px);
 		left: 130px;
 	}
 
 	.stage[data-slide='1'] .blob {
-		top: -200px;
+		top: calc(clamp(300px, 50vh, 560px) - 700px);
 		left: -145px;
 	}
 
 	.stage[data-slide='2'] .blob {
-		top: -230px;
+		top: calc(clamp(300px, 50vh, 560px) - 720px);
 		left: -420px;
 	}
 
@@ -331,8 +331,15 @@
 	.content {
 		position: relative;
 		z-index: 1;
-		padding: 26px 30px 0;
+		flex: 1 1 auto;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 12px 28px;
 		text-align: center;
+		overflow-y: auto;
 	}
 
 	.icon-wrap {
@@ -340,6 +347,10 @@
 		width: 60px;
 		height: 60px;
 		margin: 0 auto 14px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
 	}
 
 	/* Only the active slide's icon is in the DOM — one icon per screen,
@@ -413,14 +424,13 @@
 
 	/* ---------- Footer / nav ---------- */
 	.footer {
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: 34px;
+		position: relative;
+		flex-shrink: 0;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 0 26px;
+		padding: 0 26px calc(24px + env(safe-area-inset-bottom, 0px));
+		margin-top: 8px;
 	}
 
 	.nav-btn {
